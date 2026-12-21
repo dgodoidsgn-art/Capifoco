@@ -16,7 +16,7 @@ final class PiPTimer: NSObject, AVPictureInPictureControllerDelegate, AVPictureI
     private var snap = Store.load()
     private var format: CMVideoFormatDescription?
     private var pool: CVPixelBufferPool?
-    private let size = CGSize(width: 540, height: 200)   // janelinha baixa e larga: só o tempo
+    private let size = CGSize(width: 600, height: 200)   // janelinha 3:1, baixa e larga: só o tempo (o iPad decide o tamanho pela proporção)
     private(set) var isActive = false
     /// cópia para o sistema ler fora da fila principal
     nonisolated(unsafe) private var pausedFlag = true
@@ -40,8 +40,10 @@ final class PiPTimer: NSObject, AVPictureInPictureControllerDelegate, AVPictureI
         c.requiresLinearPlayback = true
         // janelinha limpa, só com o tempo: esconde os botões de vídeo (play, ±10 s) que o iPad desenha por cima.
         // (ajuste interno do iPad; como o app não vai para a App Store, pode ser usado)
-        let sel = NSSelectorFromString("setControlsStyle:")
-        if c.responds(to: sel) { c.setValue(1, forKey: "controlsStyle") }
+        // 1 = sem play/pausa, sem ±10 s e sem barra; sobra só o X e o "voltar ao app" quando você toca nela (igual ao TickTick)
+        if c.responds(to: NSSelectorFromString("setControlsStyle:")) || c.responds(to: NSSelectorFromString("controlsStyle")) {
+            c.setValue(1, forKey: "controlsStyle")
+        }
         c.canStartPictureInPictureAutomaticallyFromInline = snap.running
         controller = c
         render()
@@ -175,21 +177,22 @@ enum PiPArt {
         f.scale = 1; f.opaque = true
         let img = UIGraphicsImageRenderer(size: size, format: f).image { r in
             let c = r.cgContext
-            UIColor(red: 0.055, green: 0.055, blue: 0.06, alpha: 1).setFill()
+            // preto fosco do app novo; verde no foco, azul na pausa
+            UIColor(red: 0.043, green: 0.043, blue: 0.047, alpha: 1).setFill()
             c.fill(CGRect(origin: .zero, size: size))
 
-            let acc = s.isBreak ? UIColor(red: 0.45, green: 0.86, blue: 0.78, alpha: 1) : UIColor(red: 0.32, green: 0.86, blue: 0.6, alpha: 1)
+            let acc = s.isBreak ? UIColor(red: 0.616, green: 0.733, blue: 1.0, alpha: 1) : UIColor(red: 0.243, green: 0.835, blue: 0.596, alpha: 1)
             let dim = UIColor(white: 1, alpha: 0.28)
 
             // o tempo
             let time = Snap.clock(s.value())
-            var ts = size.height * 0.62
+            var ts = size.height * 0.66
             var ta: [NSAttributedString.Key: Any] = [.font: font("Poppins-SemiBold", ts, .semibold),
                                                       .foregroundColor: UIColor(white: 1, alpha: s.running ? 1 : 0.55), .kern: -2]
-            let maxW = size.width - 70
+            let maxW = size.width - 90
             while (time as NSString).size(withAttributes: ta).width > maxW && ts > 40 { ts -= 4; ta[.font] = font("Poppins-SemiBold", ts, .semibold) }
             let tsz = (time as NSString).size(withAttributes: ta)
-            let dot: CGFloat = 14, gap: CGFloat = 16
+            let dot: CGFloat = 22, gap: CGFloat = 18
             let total = dot + gap + tsz.width
             let x0 = (size.width - total) / 2
             let ty = (size.height - tsz.height) / 2 - 6
@@ -200,7 +203,7 @@ enum PiPArt {
             c.fillEllipse(in: CGRect(x: x0, y: size.height / 2 - dot / 2 - 4, width: dot, height: dot))
 
             // linha fina do quanto falta (cheia no começo, esvazia até o fim)
-            let lw: CGFloat = 5, pad: CGFloat = 28, y = size.height - 22
+            let lw: CGFloat = 6, pad: CGFloat = 34, y = size.height - 18
             c.setLineCap(.round); c.setLineWidth(lw)
             c.setStrokeColor(UIColor(white: 1, alpha: 0.10).cgColor)
             c.move(to: CGPoint(x: pad, y: y)); c.addLine(to: CGPoint(x: size.width - pad, y: y)); c.strokePath()

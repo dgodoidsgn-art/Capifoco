@@ -393,6 +393,69 @@ html.a30-vtt::view-transition-new(root){animation:a30reveal .8s cubic-bezier(.4,
 #a30 .mi small{display:block;font-size:12px;color:var(--mute)}
 #a30 .menu hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
 
+/* nova fase */
+#a30 .lens{transition:transform .6s cubic-bezier(.34,1.35,.5,1),width .6s cubic-bezier(.34,1.35,.5,1),background-color .5s,opacity .35s}
+#a30 .phs{display:flex;align-items:center;gap:14px;width:100%;flex:none;padding:14px 18px 14px 14px;border-radius:24px;text-align:left;transition:background-color .5s,box-shadow .5s,scale .35s cubic-bezier(.34,1.56,.64,1)}
+#a30 .phs[hidden]{display:none}
+#a30 .phs:active{scale:.97;transition-duration:.08s}
+#a30 .phs .pt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+#a30 .phs .pt b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#a30 .phs .pt small{font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#a30 .phs .pd{display:flex;flex-direction:column;align-items:flex-end;flex:none;gap:3px}
+#a30 .phs .pd small{font-size:10.5px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.07em}
+#a30 .phs .pd b{display:flex;height:1em;line-height:1;font-size:28px;font-weight:600;letter-spacing:-.02em;color:var(--g2)}
+#a30.dark .phs .pd b{color:var(--lk)}
+#a30 .fchip{display:flex;align-items:center;gap:9px;min-height:40px;padding:8px 16px 8px 14px;border-radius:14px;background:var(--gt);font-size:14px;font-weight:600;min-width:0;max-width:calc(100% - 56px);transition:background-color .5s}
+#a30 .fchip [data-fname]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#a30 .fchip .cdot{background:var(--g);animation:a30ping 2.4s ease-out infinite}
+#a30 .fed{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--bg);color:var(--ink2);transition:background-color .5s,scale .35s cubic-bezier(.34,1.56,.64,1)}
+#a30 .fed svg{width:19px;height:19px}
+#a30 .fed:active{scale:.9}
+#a30 .fdial .arc{transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+#a30 .fdial .knr{transition:transform 1.6s cubic-bezier(.2,.8,.2,1),opacity .5s}
+#a30 .fdial .aura{opacity:1;animation:a30aura 4s ease-in-out infinite}
+#a30 .fdial .time{font-size:calc(min(300px,94cqh,100cqw)*.3);margin:2px 0 6px}
+#a30 .fdial .time.long{font-size:calc(min(300px,94cqh,100cqw)*.17)}
+#a30.P .fdial .time{font-size:calc(min(380px,94cqh,100cqw)*.28)}
+#a30.P .fdial .time.long{font-size:calc(min(380px,94cqh,100cqw)*.16)}
+#a30 .fdial .dc small{font-size:15px}
+#a30 .fnx{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(460px,100%);padding:14px 18px;border-radius:18px;background:var(--bg);font-size:14px;font-weight:600;margin-top:6px;transition:background-color .5s}
+#a30 .fnx[hidden]{display:none}
+#a30 .fnx em{font-style:normal;font-weight:500;font-size:13px;color:var(--mute);white-space:nowrap}
+#a30 .fmiles .sec{margin-bottom:14px}
+#a30 .fmiles .sec small{font-size:12.5px;color:var(--mute);font-weight:500}
+#a30 .mls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+#a30 .ml{position:relative;overflow:hidden;aspect-ratio:1/1;border-radius:14px;background:var(--bg);color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;animation:a30rise .5s cubic-bezier(.2,.8,.2,1) backwards;transition:background-color .6s,color .6s,box-shadow .6s}
+#a30 .ml b{position:relative;display:block;font-size:17px;font-weight:600;line-height:1.1;letter-spacing:-.01em;margin:0;color:inherit}
+#a30 .ml small{position:relative;font-size:10px;font-weight:500;color:inherit;opacity:.85}
+#a30 .ml.ok{background:var(--gt);color:var(--g2)}
+#a30.dark .ml.ok{color:var(--lk)}
+#a30 .ml.nx{color:var(--ink);box-shadow:inset 0 0 0 2px var(--g)}
+#a30 .ml.nx::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--p,0) * 100%);background:var(--gt);transition:height 1.4s cubic-bezier(.2,.8,.2,1)}
+#a30 .ml.pop{animation:a30pop .6s cubic-bezier(.3,1.5,.5,1)}
+#a30 .stat b.fel{display:flex;font-size:22px;height:1.25em;line-height:1.25;white-space:nowrap}
+#a30 .fel .co,#a30 .phs .pd .co{width:auto;line-height:inherit;white-space:pre}
+#a30 .fel .od{height:1.25em}#a30 .fel .od>span>span{height:1.25em;line-height:1.25em}
+#a30 .fhist .sec{margin-top:4px}
+#a30 .fh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;margin-bottom:8px;border-radius:18px;background:var(--card);box-shadow:var(--sh);font-size:14px;font-weight:500}
+#a30 .fh em{font-style:normal;color:var(--mute);white-space:nowrap}
+#a30 .fnew{padding:28px 30px;display:flex;flex-direction:column;justify-content:center}
+#a30 .fnew h1{font-size:26px;font-weight:600;letter-spacing:-.02em;text-align:center;margin:8px 0 0}
+#a30 .fdesc{color:var(--mute);font-size:14px;text-align:center;margin:6px auto 6px;max-width:380px}
+#a30 .fsun{width:160px;margin:0 auto}
+#a30 .fsun svg{display:block;width:100%;overflow:visible}
+#a30 .fss{animation:a30sun 1.5s cubic-bezier(.2,.8,.2,1) .2s backwards}
+@keyframes a30sun{from{transform:translateY(34px)}}
+#a30 .fsr{transform-box:view-box;transform-origin:60px 56px;stroke:#3ED598;stroke-width:3.2;stroke-linecap:round;fill:none;opacity:.75;animation:a30rot 48s linear infinite,a30fade 1.2s ease .9s backwards}
+#a30 .fhz{stroke:var(--line);stroke-width:3.2;stroke-linecap:round;fill:none}
+#a30 .fnew .cta.sm{width:100%;margin-top:24px}
+#a30 .delb.fres{display:block;height:auto;margin:18px 0 0;padding:4px 0}
+#a30 .fres+.sbtns{margin-top:14px}
+#a30 .cat input[type=datetime-local]{border:0;background:transparent;font:600 13px P30,Poppins,system-ui,sans-serif;color:inherit;width:182px}
+#a30.S .fnew{padding:22px 18px}#a30.S .fnew h1{font-size:22px}#a30.S .fsun{width:130px}
+#a30.S .mls{gap:6px}#a30.S .ml{border-radius:12px}#a30.S .ml b{font-size:15px}
+#a30.S .fchip{font-size:13px}
+#a30.short .phs{padding:10px 14px 10px 12px}#a30.short .phs .pd b{font-size:24px}
 /* telas mais baixas (iPad com barras do navegador) */
 /* Windows: sem barra de título do sistema — o topo arrasta a janela e os botões de fechar/minimizar ficam livres */
 #a30.dsk{--sat:22px}
