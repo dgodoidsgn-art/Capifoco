@@ -83,9 +83,10 @@ final class Hub {
         Notifier.reschedule(s)
         LiveTimer.shared.sync(s)
         PiPTimer.shared.update(s)
-        // widgets: o relógio deles corre sozinho; só recarrega quando o estado muda (com folga de 1 s)
-        if Date().timeIntervalSince(lastWidgetReload) > 1 { lastWidgetReload = Date(); WidgetCenter.shared.reloadAllTimelines() }
-        else { DispatchQueue.main.asyncAfter(deadline: .now() + 1.1) { WidgetCenter.shared.reloadAllTimelines() } }
+        // widgets: o relógio deles corre sozinho; quando o estado muda, eles buscam de novo no servidor
+        // (com uma folga para o site terminar de salvar lá)
+        lastWidgetReload = Date()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { WidgetCenter.shared.reloadAllTimelines() }
     }
 
     /// widget / Live Activity / timer flutuante mudaram o estado
@@ -133,12 +134,12 @@ final class Hub {
     func open(_ url: URL) {
         guard url.scheme == "capifoco" else { return }
         let last = url.lastPathComponent
-        if url.host == "cmd" { Engine.command(last) }
+        if url.host == "cmd" { Task { await Engine.command(last) } }
         else if url.host == "open" {
             let map = ["tarefas": "task", "respirar": "breath", "flow": "flow", "timer": "pomodoro"]
             if let c = map[last] { send(c) } else if last == "nova" { send("task") }
         }
     }
 
-    func playPauseFromPiP() { Engine.command("toggle") }
+    func playPauseFromPiP() { Task { await Engine.command("toggle") } }
 }

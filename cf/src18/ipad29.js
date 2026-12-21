@@ -64,10 +64,20 @@ if(IPX){(function(){
   more.innerHTML='<div class="ipx-scrim" data-close="1"></div><div class="ipx-sheet ipx-glass" role="dialog" aria-label="Todas as telas"><i class="ipx-grab"></i>'+
     GROUPS.map(gr=>'<div class="ipx-mgrp"><small>'+gr.n+'</small><div class="ipx-mgrid">'+gr.items.map(([v,l])=>'<button type="button" data-go="'+v+'">'+svg(IC[v]||IC.mais)+'<span>'+l+'</span></button>').join('')+'</div></div>').join('')+
     '<div class="ipx-mgrp"><small>App</small><div class="ipx-mgrid"><button type="button" data-proxy="gTheme">'+svg(IC.moon)+'<span>Tema</span></button><button type="button" data-proxy="gSet">'+svg(IC.gear)+'<span>Ajustes</span></button>'+
+    (window.CapiIOS?'<button type="button" data-wcode="1">'+svg('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>')+'<span>Conectar widgets</span></button>':'')+
     (window.CapiIOS?'<button type="button" data-pip="1">'+svg('<rect x="3" y="5" width="18" height="14" rx="3"/><rect x="12" y="11" width="6.5" height="5.5" rx="1.4" fill="currentColor" stroke="none"/>')+'<span>Timer flutuante</span></button>':'')+
     '</div></div></div>';
   document.body.appendChild(more);
   function moreOpen(o){if(o){more.hidden=false;requestAnimationFrame(()=>more.classList.add('on'))}else{more.classList.remove('on');setTimeout(()=>{if(!more.classList.contains('on'))more.hidden=true},380)}}
+
+  /* ---------- conectar widgets: mostra um código de 6 dígitos ---------- */
+  async function showWidgetCode(){let d=$('#ipxCode');if(!d){d=el('div','');d.id='ipxCode';document.body.appendChild(d)}
+    d.innerHTML='<div class="ipx-scrim"></div><div class="ipx-codebox ipx-glass" role="dialog" aria-label="Conectar widgets"><small>Conectar widgets</small><b>…</b>'+
+      '<p>Na tela inicial, toque e segure o widget do CapiFoco › <em>Editar widget</em> e digite este código. Vale por 10 minutos e só precisa ser feito uma vez.</p><button type="button">Fechar</button></div>';
+    d.hidden=false;requestAnimationFrame(()=>d.classList.add('on'));
+    const close=()=>{d.classList.remove('on');setTimeout(()=>{d.hidden=true},300)};d.querySelector('button').onclick=close;d.querySelector('.ipx-scrim').onclick=close;
+    const code=window.__capiWidgetCode?await window.__capiWidgetCode():null;
+    const bb=d.querySelector('b');bb.classList.toggle('err',!code);bb.textContent=code?code.slice(0,3)+' '+code.slice(3):'Sem conexão com a conta. Confira a internet e tente de novo.'}
 
   /* ---------- cabeçalho: título da tela + conquistas ---------- */
   const head=el('div','');head.id='ipxHead';
@@ -144,6 +154,7 @@ if(IPX){(function(){
     const m=e.target.closest&&e.target.closest('#ipxTabs [data-more]');if(m){moreOpen(more.hidden);return}
     const c=e.target.closest&&e.target.closest('#ipxMore [data-close]');if(c){moreOpen(false);return}
     const px=e.target.closest&&e.target.closest('[data-proxy]');if(px){moreOpen(false);const o=document.getElementById(px.dataset.proxy);if(o)o.click();return}
+    const wc=e.target.closest&&e.target.closest('#ipxMore [data-wcode]');if(wc){moreOpen(false);showWidgetCode();return}
     const pp=e.target.closest&&e.target.closest('#ipxMore [data-pip]');if(pp){moreOpen(false);try{window.CapiIOS.pip()}catch(_){}}});
   $('#ipxCollapse').onclick=()=>{H.classList.toggle('ipx-rail');try{localStorage.setItem('capifoco:ipxRail',H.classList.contains('ipx-rail')?'1':'0')}catch(e){}setTimeout(()=>syncNav(true),360)};
   try{if(localStorage.getItem('capifoco:ipxRail')==='1')H.classList.add('ipx-rail')}catch(e){}

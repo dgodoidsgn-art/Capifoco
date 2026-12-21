@@ -21,9 +21,13 @@ if(window.CapiIOS){document.documentElement.classList.add('ios-app');
      (o app pode ter ficado parado; pausar/continuar vale a partir daquele instante) */
   window.__capiIOSCmd=function(c,at,id){try{
       const atJ=Math.min(now(),(Number(at)||Date.now())+skew);
-      if(!FL.on&&T&&c==='toggle'){
-        if(T.running){putTimer({...T,running:false,remaining:Math.max(0,T.endsAt-atJ)});try{wake(false)}catch(e){}}
-        else{const rem=T.remaining;start();if(T&&T.running)putTimer({...T,endsAt:atJ+rem})}}
+      const doPause=()=>{putTimer({...T,running:false,remaining:Math.max(0,T.endsAt-atJ)});try{wake(false)}catch(e){}};
+      const doStart=()=>{const rem=T.remaining;start();if(T&&T.running)putTimer({...T,endsAt:atJ+rem})};
+      /* iniciar e pausar são "idempotentes": o servidor recebe o mesmo comando e os dois chegam no mesmo lugar */
+      if(!FL.on&&T&&c==='toggle'){if(T.running)doPause();else doStart()}
+      else if(!FL.on&&T&&c==='pause'){if(T.running)doPause()}
+      else if(!FL.on&&T&&c==='start'){if(!T.running)doStart()}
+      else if(FL.on&&(c==='start'||c==='pause')){if((c==='start')!==!!FL.running)g22Cmd('toggle')}
       else g22Cmd(c)}
     catch(e){console.warn(e)}
     finally{if(id)iosAck=Math.max(iosAck,Number(id)||0);setTimeout(()=>iosSync(true),80)}};
@@ -33,6 +37,16 @@ if(window.CapiIOS){document.documentElement.classList.add('ios-app');
   setTimeout(()=>iosSync(true),1200);
   /* cópia semanal: vai para a pasta CapiFoco no app Arquivos do iPad */
   {const _s=g23Saver;g23Saver=function(){if(window.CapiIOS.saveBackup)return (n,txt)=>window.CapiIOS.saveBackup(n,txt);return _s()}}
+  /* chave do aparelho: o app usa para pausar/continuar direto no servidor (widget, timer flutuante)
+     sem depender desta página estar aberta. Gerada sozinha uma vez, depois de entrar na conta. */
+  async function iosPair(){try{const sb=window.CAPIFOCO_SB;if(!sb)return null;const ss=await sb.auth.getSession();if(!ss||!ss.data||!ss.data.session)return null;
+      const code=String(Math.floor(100000+Math.random()*900000));const r=await sb.from('pairs').insert({code});if(r.error)return null;
+      const p=await sb.rpc('garmin_pair',{p_code:code});const tk=p&&p.data&&p.data.token;return tk||null}catch(e){return null}}
+  async function iosEnsureToken(){try{const has=await window.CapiIOS.hasToken();if(has)return true;const tk=await iosPair();if(tk){await window.CapiIOS.setToken(tk);return true}}catch(e){}return false}
+  [4000,20000,90000].forEach(ms=>setTimeout(iosEnsureToken,ms));
+  /* código de 6 dígitos para conectar um widget (vale 10 minutos, uma vez) */
+  window.__capiWidgetCode=async function(){try{const sb=window.CAPIFOCO_SB;if(!sb)return null;const code=String(Math.floor(100000+Math.random()*900000));
+      const r=await sb.from('pairs').insert({code});return r.error?null:code}catch(e){return null}};
   /* o timer flutuante do app (nativo) substitui o da web: o botão de mini timer abre o nativo
      e a web não tenta abrir o dela ao sair do app */
   try{if(typeof autoMiniOn==='function')autoMiniOn=function(){return false}}catch(e){}

@@ -175,7 +175,7 @@ html.ipx.ipx-rail #ipxLvlSlot{display:none}
 @media (max-width:620px){#ipxTabs [data-go],#ipxTabs [data-more]{min-width:0;flex:1;padding:0 8px;height:56px}#ipxTabs{left:12px;right:12px;transform:none}}
 
 /* folha "Mais" */
-#ipxMore{position:fixed;inset:0;z-index:60}
+#ipxMore{position:fixed;inset:0;z-index:390}
 #ipxMore .ipx-scrim{position:absolute;inset:0;background:rgba(5,30,20,.18);opacity:0;transition:opacity .35s}
 #ipxMore .ipx-sheet{position:absolute;left:50%;bottom:calc(var(--ipx-sab) + 14px);width:min(560px,calc(100vw - 28px));transform:translate(-50%,110%);padding:12px 20px 22px;box-sizing:border-box;
   border-radius:34px!important;background:var(--ipx-glass-solid)!important;transition:transform .55s var(--ipx-spring)}
@@ -485,3 +485,16 @@ html.g18.ipx body .task.ipx-completing,html.g18.ipx body .g-nt.ipx-completing{ba
 html.g18.ipx body section#gNow.panel{background:var(--ipx-glass)!important;border-color:var(--ipx-edge)!important}
 html.g18.ipx[data-theme="dark"] body #gNow .g-btn.ghost{border:0!important;background:transparent!important;color:var(--ipx-acc)!important}
 html.g18.ipx[data-theme="dark"] body .task{background:rgba(255,255,255,.04)!important;border-color:rgba(255,255,255,.06)!important}
+
+/* código para conectar widgets */
+#ipxCode{position:fixed;inset:0;z-index:400;display:grid;place-items:center}
+#ipxCode .ipx-scrim{position:absolute;inset:0;background:rgba(0,0,0,.25);opacity:0;transition:opacity .3s}
+#ipxCode.on .ipx-scrim{opacity:1}
+#ipxCode .ipx-codebox{position:relative;width:min(420px,calc(100vw - 40px));padding:26px 26px 20px;box-sizing:border-box;text-align:center;background:var(--ipx-glass-solid)!important;
+  transform:scale(.94);opacity:0;transition:transform .45s var(--ipx-spring),opacity .25s}
+#ipxCode.on .ipx-codebox{transform:none;opacity:1}
+#ipxCode small{display:block;font:600 12px var(--ipx-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ipx-mute)}
+#ipxCode b{display:block;margin:14px 0 10px;font:600 46px var(--ipx-display);letter-spacing:.08em;color:var(--ipx-ink);font-variant-numeric:tabular-nums}
+#ipxCode p{margin:0 0 18px;font:500 14px/1.45 var(--ipx-body);color:var(--ipx-ink2)}
+#ipxCode button{height:44px;padding:0 26px;border:0;border-radius:999px;background:var(--ipx-acc);color:#fff;font:600 15px var(--ipx-body)}
+#ipxCode b.err{font:600 17px/1.4 var(--ipx-body);letter-spacing:0;color:var(--ipx-ink2)}

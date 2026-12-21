@@ -24,27 +24,61 @@ struct Entry: TimelineEntry {
     let date: Date
     let snap: Snap
     var ended = false
+    var linked = true
 }
 
-struct Provider: TimelineProvider {
-    func placeholder(in c: Context) -> Entry { Entry(date: Date(), snap: .sample) }
-    func getSnapshot(in c: Context, completion: @escaping (Entry) -> Void) {
-        let s = Store.load()
-        completion(Entry(date: Date(), snap: s.updated > 0 ? s : .sample))
+/// "Editar widget": o código de 6 dígitos (app › Mais › Conectar widgets). Só precisa uma vez.
+struct WidgetSetup: WidgetConfigurationIntent {
+    static var title: LocalizedStringResource = "Conectar ao CapiFoco"
+    static var description = IntentDescription("Abra o CapiFoco › Mais › Conectar widgets e digite aqui o código de 6 dígitos. Só precisa uma vez.")
+    @Parameter(title: "Código de 6 dígitos") var code: String?
+    init() {}
+}
+
+enum Feed {
+    /// estado mais recente: servidor (funciona sem a pasta compartilhada e acompanha o PC); se falhar, o que o app guardou
+    static func load(code: String?) async -> (Snap, Bool) {
+        if Token.load() == nil, let c = code, let t = await Server.pair(code: c) { Token.save(t) }
+        if Token.load() != nil, let s = await Server.state() { Store.save(s); return (s, true) }
+        let local = Store.load()
+        if local.updated > 0 { return (local, true) }
+        return (Snap(), Token.load() != nil)
     }
-    func getTimeline(in c: Context, completion: @escaping (Timeline<Entry>) -> Void) {
-        let s = Store.load(), now = Date()
+
+    static func timeline(_ s: Snap, linked: Bool) -> Timeline<Entry> {
+        let now = Date()
         var list: [Entry] = []
         if s.running && !s.up && s.endsAt > now.timeIntervalSince1970 {
             // uma entrada por minuto: o anel desenhado acompanha; o número corre sozinho
             var t = now
-            while t < s.endDate && list.count < 180 { list.append(Entry(date: t, snap: s)); t = t.addingTimeInterval(60) }
-            list.append(Entry(date: s.endDate, snap: s, ended: true))
-            completion(Timeline(entries: list, policy: .after(s.endDate.addingTimeInterval(15 * 60))))
-        } else {
-            list.append(Entry(date: now, snap: s))
-            completion(Timeline(entries: list, policy: .after(now.addingTimeInterval(30 * 60))))
+            while t < s.endDate && list.count < 180 { list.append(Entry(date: t, snap: s, linked: linked)); t = t.addingTimeInterval(60) }
+            list.append(Entry(date: s.endDate, snap: s, ended: true, linked: linked))
+            return Timeline(entries: list, policy: .after(s.endDate.addingTimeInterval(60)))
         }
+        list.append(Entry(date: now, snap: s, linked: linked))
+        // sem nada rodando, confere de vez em quando (pega um foco iniciado no PC)
+        return Timeline(entries: list, policy: .after(now.addingTimeInterval(15 * 60)))
+    }
+}
+
+struct Provider: AppIntentTimelineProvider {
+    func placeholder(in c: Context) -> Entry { Entry(date: Date(), snap: .sample) }
+    func snapshot(for cfg: WidgetSetup, in c: Context) async -> Entry {
+        if c.isPreview { return Entry(date: Date(), snap: .sample) }
+        let (s, linked) = await Feed.load(code: cfg.code)
+        return Entry(date: Date(), snap: s, linked: linked)
+    }
+    func timeline(for cfg: WidgetSetup, in c: Context) async -> Timeline<Entry> {
+        let (s, linked) = await Feed.load(code: cfg.code)
+        return Feed.timeline(s, linked: linked)
+    }
+}
+
+struct QuickProvider: TimelineProvider {
+    func placeholder(in c: Context) -> Entry { Entry(date: Date(), snap: .sample) }
+    func getSnapshot(in c: Context, completion: @escaping (Entry) -> Void) { completion(Entry(date: Date(), snap: .sample)) }
+    func getTimeline(in c: Context, completion: @escaping (Timeline<Entry>) -> Void) {
+        completion(Timeline(entries: [Entry(date: Date(), snap: .sample)], policy: .never))
     }
 }
 
@@ -158,6 +192,17 @@ struct TimerWidgetView: View {
 
     var body: some View {
         let s = e.snap
+        if !e.linked && family != .accessoryInline && family != .accessoryCircular && family != .accessoryRectangular {
+            VStack(alignment: .leading, spacing: 6) {
+                Image(systemName: "link").font(.system(size: 18, weight: .semibold)).foregroundStyle(Ink.mint)
+                Text("Conectar o widget").font(Ink.pop(14)).foregroundStyle(.white)
+                Text("No app: Mais › Conectar widgets. Depois toque e segure aqui › Editar widget e digite o código.")
+                    .font(Ink.pop(11, .medium)).foregroundStyle(.white.opacity(0.65)).fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading).padding(14)
+            .modifier(Glass(brk: false))
+        } else {
         switch family {
         case .accessoryCircular:
             ZStack {
@@ -197,6 +242,7 @@ struct TimerWidgetView: View {
             large(s)
         default:
             medium(s)
+        }
         }
     }
 
@@ -276,7 +322,7 @@ struct TimerWidgetView: View {
 
 struct TimerWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "CapiTimer", provider: Provider()) { e in
+        AppIntentConfiguration(kind: "CapiTimer", intent: WidgetSetup.self, provider: Provider()) { e in
             TimerWidgetView(e: e)
         }
         .configurationDisplayName("Timer")
@@ -324,7 +370,7 @@ struct QuickView: View {
 
 struct QuickWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "CapiQuick", provider: Provider()) { e in QuickView(e: e) }
+        StaticConfiguration(kind: "CapiQuick", provider: QuickProvider()) { e in QuickView(e: e) }
             .configurationDisplayName("Atalhos")
             .description("Foco, Flow, nova tarefa e respiração com um toque.")
             .supportedFamilies([.systemSmall])

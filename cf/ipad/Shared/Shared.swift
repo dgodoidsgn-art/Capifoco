@@ -24,22 +24,33 @@ enum AppGroup {
         return FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
     }
 
+    /// a equipe (Team ID) que assinou esta instalação
+    static let teamID: String? = {
+        for p in profiles() { if let t = (p["TeamIdentifier"] as? [String])?.first { return t } }
+        return nil
+    }()
+
     private static func provisioned() -> [String] {
+        var out: [String] = []
+        for p in profiles() {
+            if let ent = p["Entitlements"] as? [String: Any], let groups = ent["com.apple.security.application-groups"] as? [String] { out.append(contentsOf: groups) }
+        }
+        return out
+    }
+
+    private static func profiles() -> [[String: Any]] {
         var urls: [URL] = []
         if let u = Bundle.main.url(forResource: "embedded", withExtension: "mobileprovision") { urls.append(u) }
         // numa extensão, o app que a contém fica duas pastas acima (CapiFoco.app/PlugIns/X.appex)
         let host = Bundle.main.bundleURL.deletingLastPathComponent().deletingLastPathComponent()
         urls.append(host.appendingPathComponent("embedded.mobileprovision"))
-        var out: [String] = []
+        var out: [[String: Any]] = []
         for u in urls {
             guard let data = try? Data(contentsOf: u),
                   let s = data.range(of: Data("<?xml".utf8)),
                   let e = data.range(of: Data("</plist>".utf8), in: s.lowerBound..<data.endIndex) else { continue }
             let plist = data[s.lowerBound..<e.upperBound]
-            guard let obj = try? PropertyListSerialization.propertyList(from: plist, format: nil) as? [String: Any],
-                  let ent = obj["Entitlements"] as? [String: Any],
-                  let groups = ent["com.apple.security.application-groups"] as? [String] else { continue }
-            out.append(contentsOf: groups)
+            if let obj = try? PropertyListSerialization.propertyList(from: plist, format: nil) as? [String: Any] { out.append(obj) }
         }
         return out
     }
@@ -204,15 +215,32 @@ enum Engine {
     nonisolated(unsafe) static var onChange: ((Snap, _ cmdId: Int?, _ cmd: String?) -> Void)?
     static let darwinName = "app.capifoco.changed"
 
-    static func command(_ cmd: String) {
+    /// play/pausa vindo do widget, do timer flutuante ou da Live Activity.
+    /// Vale a partir de agora: grava no servidor (a mesma conta do site e do PC) e avisa o site do app.
+    static func command(_ cmd: String) async {
+        let at = Date().timeIntervalSince1970 * 1000
         var s = Store.load()
-        if cmd == "toggle" { s.toggle() }
+        let fresh = onChange != nil && Date().timeIntervalSince1970 - s.updated < 6 * 3600
+        // no widget (ou com o app fechado há muito tempo) quem sabe o estado é o servidor
+        if !s.up, !fresh, Token.load() != nil, let srv = await Server.state() { s = srv }
+        var action = cmd
+        if cmd == "toggle" {
+            if s.up { action = "toggle" } else { action = s.running ? "pause" : "start" }
+            s.toggle()
+        }
         Store.save(s)
-        let id = Store.enqueue(cmd)
+        let id = Store.enqueue(action)
         Notifier.reschedule(s)
-        WidgetCenter.shared.reloadAllTimelines()
         CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(),
                                              CFNotificationName(darwinName as CFString), nil, nil, true)
-        onChange?(s, id, cmd)
+        onChange?(s, id, action)
+        WidgetCenter.shared.reloadAllTimelines()
+        if !s.up, action == "start" || action == "pause", Token.load() != nil {
+            if let n = await Server.act(action, at: at) {
+                var m = n; m.tasks = n.tasks.isEmpty ? s.tasks : n.tasks
+                Store.save(m)
+            }
+            WidgetCenter.shared.reloadAllTimelines()
+        }
     }
 }

@@ -16,7 +16,7 @@ final class PiPTimer: NSObject, AVPictureInPictureControllerDelegate, AVPictureI
     private var snap = Store.load()
     private var format: CMVideoFormatDescription?
     private var pool: CVPixelBufferPool?
-    private let size = CGSize(width: 720, height: 405)   // 16:9
+    private let size = CGSize(width: 540, height: 200)   // janelinha baixa e larga: só o tempo
     private(set) var isActive = false
     /// cópia para o sistema ler fora da fila principal
     nonisolated(unsafe) private var pausedFlag = true
@@ -155,7 +155,8 @@ final class PiPLayerView: UIView {
     var displayLayer: AVSampleBufferDisplayLayer { layer as! AVSampleBufferDisplayLayer }
 }
 
-/// a arte da janelinha: fundo verde-escuro profundo, anel de relógio que abre conforme o tempo passa
+/// a arte da janelinha: só o tempo, grande e limpo, sobre preto fosco.
+/// Um pontinho diz o estado (verde = foco, verde-água = pausa, cinza = pausado) e uma linha fina embaixo mostra o quanto falta.
 enum PiPArt {
     /// Poppins com algarismos de largura fixa (o tempo não "dança")
     static func font(_ name: String, _ size: CGFloat, _ w: UIFont.Weight) -> UIFont {
@@ -170,63 +171,40 @@ enum PiPArt {
         f.scale = 1; f.opaque = true
         let img = UIGraphicsImageRenderer(size: size, format: f).image { r in
             let c = r.cgContext
-            let brk = s.isBreak
-            // fundo: verde profundo (foco) ou verde-água mais leve (pausa)
-            // fundo preto fosco, sem verde (o verde fica só no anel)
-            let top = UIColor(red: 0.085, green: 0.085, blue: 0.09, alpha: 1)
-            let bot = UIColor(red: 0.04, green: 0.04, blue: 0.045, alpha: 1)
-            let g = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [top.cgColor, bot.cgColor] as CFArray, locations: [0, 1])!
-            c.drawLinearGradient(g, start: .zero, end: CGPoint(x: size.width * 0.4, y: size.height), options: [])
-            let cx = size.height * 0.5 + 28, cy = size.height * 0.5
+            UIColor(red: 0.055, green: 0.055, blue: 0.06, alpha: 1).setFill()
+            c.fill(CGRect(origin: .zero, size: size))
 
-            // anel
-            let R = size.height * 0.36, lw: CGFloat = 16
-            c.setLineCap(.round)
-            c.setLineWidth(lw)
-            c.setStrokeColor(UIColor(white: 1, alpha: 0.10).cgColor)
-            c.addArc(center: CGPoint(x: cx, y: cy), radius: R, startAngle: 0, endAngle: .pi * 2, clockwise: false)
-            c.strokePath()
-            let frac = s.up ? (s.value().truncatingRemainder(dividingBy: 3600) / 3600) : s.fraction()
-            if frac > 0.002 {
-                let acc = brk ? UIColor(red: 0.55, green: 0.92, blue: 0.82, alpha: 1) : UIColor(red: 0.32, green: 0.86, blue: 0.6, alpha: 1)
-                c.setStrokeColor(acc.cgColor)
-                let start = -CGFloat.pi / 2
-                c.addArc(center: CGPoint(x: cx, y: cy), radius: R, startAngle: start, endAngle: start + CGFloat(frac) * .pi * 2, clockwise: false)
-                c.strokePath()
-            }
-            // 12 marcas de relógio
-            c.setLineWidth(3)
-            for i in 0..<12 {
-                let a = CGFloat(i) / 12 * .pi * 2
-                let r1 = R - lw - 10, r2 = R - lw - (i % 3 == 0 ? 24 : 16)
-                c.setStrokeColor(UIColor(white: 1, alpha: i % 3 == 0 ? 0.45 : 0.2).cgColor)
-                c.move(to: CGPoint(x: cx + cos(a) * r1, y: cy + sin(a) * r1))
-                c.addLine(to: CGPoint(x: cx + cos(a) * r2, y: cy + sin(a) * r2))
-                c.strokePath()
-            }
-            // ícone de estado no centro do anel
-            let st = s.running ? (brk ? "☕︎" : "●") : "❚❚"
-            let stA: [NSAttributedString.Key: Any] = [.font: font("Poppins-SemiBold", 30, .semibold), .foregroundColor: UIColor(white: 1, alpha: 0.85)]
-            let stS = (st as NSString).size(withAttributes: stA)
-            (st as NSString).draw(at: CGPoint(x: cx - stS.width / 2, y: cy - stS.height / 2), withAttributes: stA)
+            let acc = s.isBreak ? UIColor(red: 0.45, green: 0.86, blue: 0.78, alpha: 1) : UIColor(red: 0.32, green: 0.86, blue: 0.6, alpha: 1)
+            let dim = UIColor(white: 1, alpha: 0.28)
 
-            // textos à direita
-            let x0 = cx + R + 44
-            let w = size.width - x0 - 30
-            let label = (s.title + (s.running ? "" : " · pausado")).uppercased()
-            let la: [NSAttributedString.Key: Any] = [.font: font("Poppins-SemiBold", 24, .semibold), .foregroundColor: UIColor(red: 0.6, green: 0.9, blue: 0.75, alpha: 1), .kern: 3]
-            (label as NSString).draw(at: CGPoint(x: x0, y: 70), withAttributes: la)
-
+            // o tempo
             let time = Snap.clock(s.value())
-            var ts: CGFloat = 150
-            var ta: [NSAttributedString.Key: Any] = [.font: font("Poppins-SemiBold", ts, .semibold), .foregroundColor: UIColor.white, .kern: -4]
-            while (time as NSString).size(withAttributes: ta).width > w && ts > 60 { ts -= 6; ta[.font] = font("Poppins-SemiBold", ts, .semibold) }
-            (time as NSString).draw(at: CGPoint(x: x0 - 4, y: 100), withAttributes: ta)
+            var ts = size.height * 0.62
+            var ta: [NSAttributedString.Key: Any] = [.font: font("Poppins-SemiBold", ts, .semibold),
+                                                      .foregroundColor: UIColor(white: 1, alpha: s.running ? 1 : 0.55), .kern: -2]
+            let maxW = size.width - 70
+            while (time as NSString).size(withAttributes: ta).width > maxW && ts > 40 { ts -= 4; ta[.font] = font("Poppins-SemiBold", ts, .semibold) }
+            let tsz = (time as NSString).size(withAttributes: ta)
+            let dot: CGFloat = 14, gap: CGFloat = 16
+            let total = dot + gap + tsz.width
+            let x0 = (size.width - total) / 2
+            let ty = (size.height - tsz.height) / 2 - 6
+            (time as NSString).draw(at: CGPoint(x: x0 + dot + gap, y: ty), withAttributes: ta)
 
-            let sub = s.task.isEmpty ? (brk ? "Respire, levante, beba água" : "Sem tarefa escolhida") : s.task
-            let p = NSMutableParagraphStyle(); p.lineBreakMode = .byWordWrapping; p.lineSpacing = 2
-            let sa: [NSAttributedString.Key: Any] = [.font: font("Poppins-Medium", 26, .medium), .foregroundColor: UIColor(white: 1, alpha: 0.72), .paragraphStyle: p]
-            (sub as NSString).draw(with: CGRect(x: x0, y: 100 + ts * 1.12, width: w, height: 72), options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], attributes: sa, context: nil)
+            // pontinho de estado
+            (s.running ? acc : dim).setFill()
+            c.fillEllipse(in: CGRect(x: x0, y: size.height / 2 - dot / 2 - 4, width: dot, height: dot))
+
+            // linha fina do quanto falta (cheia no começo, esvazia até o fim)
+            let lw: CGFloat = 5, pad: CGFloat = 28, y = size.height - 22
+            c.setLineCap(.round); c.setLineWidth(lw)
+            c.setStrokeColor(UIColor(white: 1, alpha: 0.10).cgColor)
+            c.move(to: CGPoint(x: pad, y: y)); c.addLine(to: CGPoint(x: size.width - pad, y: y)); c.strokePath()
+            let frac = s.up ? 1 : s.fraction()
+            if frac > 0.003 {
+                c.setStrokeColor((s.running ? acc : dim).cgColor)
+                c.move(to: CGPoint(x: pad, y: y)); c.addLine(to: CGPoint(x: pad + (size.width - 2 * pad) * CGFloat(frac), y: y)); c.strokePath()
+            }
         }
         return img.cgImage
     }

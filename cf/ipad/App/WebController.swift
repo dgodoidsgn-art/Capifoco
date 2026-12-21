@@ -1,6 +1,7 @@
 import SwiftUI
 import UIKit
 import WebKit
+import WidgetKit
 
 struct WebScreen: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> WebController { WebController() }
@@ -132,6 +133,11 @@ final class WebController: UIViewController, WKNavigationDelegate, WKUIDelegate,
         case "pip":
             PiPTimer.shared.toggle()
             return (true, nil)
+        case "hasToken":
+            return (Token.load() != nil, nil)
+        case "setToken":
+            if let t = d["token"] as? String, t.count >= 16 { Token.save(t); WidgetCenter.shared.reloadAllTimelines() }
+            return (true, nil)
         case "pipState":
             return (PiPTimer.shared.isActive, nil)
         case "saveBackup":
@@ -163,7 +169,9 @@ final class WebController: UIViewController, WKNavigationDelegate, WKUIDelegate,
         pipState:function(){return h({fn:'pipState'})},
         saveBackup:function(n,t){return h({fn:'saveBackup',name:n,text:t})},
         haptic:function(k){h({fn:'haptic',kind:k||'tick'})},
-        share:function(t){h({fn:'share',text:t})}
+        share:function(t){h({fn:'share',text:t})},
+        hasToken:function(){return h({fn:'hasToken'})},
+        setToken:function(t){return h({fn:'setToken',token:t})}
       };
       document.documentElement.classList.add('ios-app');
     })();

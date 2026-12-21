@@ -1884,6 +1884,9 @@ body[data-view="foco"] .timer .ring-bg,body[data-view="foco"] .timer .ring-fg{st
 
 
 
+
+
+
 /*@@V18-CSS*/
 /* ===================== v18: Glass claro/escuro, 3 guias (Foco · Saúde · Alma) ===================== */
 :root{
@@ -3155,7 +3158,7 @@ html.ipx.ipx-rail #ipxLvlSlot{display:none}
 @media (max-width:620px){#ipxTabs [data-go],#ipxTabs [data-more]{min-width:0;flex:1;padding:0 8px;height:56px}#ipxTabs{left:12px;right:12px;transform:none}}
 
 /* folha "Mais" */
-#ipxMore{position:fixed;inset:0;z-index:60}
+#ipxMore{position:fixed;inset:0;z-index:390}
 #ipxMore .ipx-scrim{position:absolute;inset:0;background:rgba(5,30,20,.18);opacity:0;transition:opacity .35s}
 #ipxMore .ipx-sheet{position:absolute;left:50%;bottom:calc(var(--ipx-sab) + 14px);width:min(560px,calc(100vw - 28px));transform:translate(-50%,110%);padding:12px 20px 22px;box-sizing:border-box;
   border-radius:34px!important;background:var(--ipx-glass-solid)!important;transition:transform .55s var(--ipx-spring)}
@@ -3465,6 +3468,19 @@ html.g18.ipx body .task.ipx-completing,html.g18.ipx body .g-nt.ipx-completing{ba
 html.g18.ipx body section#gNow.panel{background:var(--ipx-glass)!important;border-color:var(--ipx-edge)!important}
 html.g18.ipx[data-theme="dark"] body #gNow .g-btn.ghost{border:0!important;background:transparent!important;color:var(--ipx-acc)!important}
 html.g18.ipx[data-theme="dark"] body .task{background:rgba(255,255,255,.04)!important;border-color:rgba(255,255,255,.06)!important}
+
+/* código para conectar widgets */
+#ipxCode{position:fixed;inset:0;z-index:400;display:grid;place-items:center}
+#ipxCode .ipx-scrim{position:absolute;inset:0;background:rgba(0,0,0,.25);opacity:0;transition:opacity .3s}
+#ipxCode.on .ipx-scrim{opacity:1}
+#ipxCode .ipx-codebox{position:relative;width:min(420px,calc(100vw - 40px));padding:26px 26px 20px;box-sizing:border-box;text-align:center;background:var(--ipx-glass-solid)!important;
+  transform:scale(.94);opacity:0;transition:transform .45s var(--ipx-spring),opacity .25s}
+#ipxCode.on .ipx-codebox{transform:none;opacity:1}
+#ipxCode small{display:block;font:600 12px var(--ipx-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ipx-mute)}
+#ipxCode b{display:block;margin:14px 0 10px;font:600 46px var(--ipx-display);letter-spacing:.08em;color:var(--ipx-ink);font-variant-numeric:tabular-nums}
+#ipxCode p{margin:0 0 18px;font:500 14px/1.45 var(--ipx-body);color:var(--ipx-ink2)}
+#ipxCode button{height:44px;padding:0 26px;border:0;border-radius:999px;background:var(--ipx-acc);color:#fff;font:600 15px var(--ipx-body)}
+#ipxCode b.err{font:600 17px/1.4 var(--ipx-body);letter-spacing:0;color:var(--ipx-ink2)}
 
 /*@@V18-CSS-END*/
 </style>
@@ -6648,6 +6664,9 @@ function renderBody(){if(view!=='corpo')return;let p=$('#bodyPanel');
 
 
 
+
+
+
 /*@@V18-JS*/
 /* ===================== v18: três guias (Foco · Saúde · Alma), vidro, gamificação ===================== */
 document.documentElement.classList.add('g18');
@@ -7692,9 +7711,13 @@ if(window.CapiIOS){document.documentElement.classList.add('ios-app');
      (o app pode ter ficado parado; pausar/continuar vale a partir daquele instante) */
   window.__capiIOSCmd=function(c,at,id){try{
       const atJ=Math.min(now(),(Number(at)||Date.now())+skew);
-      if(!FL.on&&T&&c==='toggle'){
-        if(T.running){putTimer({...T,running:false,remaining:Math.max(0,T.endsAt-atJ)});try{wake(false)}catch(e){}}
-        else{const rem=T.remaining;start();if(T&&T.running)putTimer({...T,endsAt:atJ+rem})}}
+      const doPause=()=>{putTimer({...T,running:false,remaining:Math.max(0,T.endsAt-atJ)});try{wake(false)}catch(e){}};
+      const doStart=()=>{const rem=T.remaining;start();if(T&&T.running)putTimer({...T,endsAt:atJ+rem})};
+      /* iniciar e pausar são "idempotentes": o servidor recebe o mesmo comando e os dois chegam no mesmo lugar */
+      if(!FL.on&&T&&c==='toggle'){if(T.running)doPause();else doStart()}
+      else if(!FL.on&&T&&c==='pause'){if(T.running)doPause()}
+      else if(!FL.on&&T&&c==='start'){if(!T.running)doStart()}
+      else if(FL.on&&(c==='start'||c==='pause')){if((c==='start')!==!!FL.running)g22Cmd('toggle')}
       else g22Cmd(c)}
     catch(e){console.warn(e)}
     finally{if(id)iosAck=Math.max(iosAck,Number(id)||0);setTimeout(()=>iosSync(true),80)}};
@@ -7704,6 +7727,16 @@ if(window.CapiIOS){document.documentElement.classList.add('ios-app');
   setTimeout(()=>iosSync(true),1200);
   /* cópia semanal: vai para a pasta CapiFoco no app Arquivos do iPad */
   {const _s=g23Saver;g23Saver=function(){if(window.CapiIOS.saveBackup)return (n,txt)=>window.CapiIOS.saveBackup(n,txt);return _s()}}
+  /* chave do aparelho: o app usa para pausar/continuar direto no servidor (widget, timer flutuante)
+     sem depender desta página estar aberta. Gerada sozinha uma vez, depois de entrar na conta. */
+  async function iosPair(){try{const sb=window.CAPIFOCO_SB;if(!sb)return null;const ss=await sb.auth.getSession();if(!ss||!ss.data||!ss.data.session)return null;
+      const code=String(Math.floor(100000+Math.random()*900000));const r=await sb.from('pairs').insert({code});if(r.error)return null;
+      const p=await sb.rpc('garmin_pair',{p_code:code});const tk=p&&p.data&&p.data.token;return tk||null}catch(e){return null}}
+  async function iosEnsureToken(){try{const has=await window.CapiIOS.hasToken();if(has)return true;const tk=await iosPair();if(tk){await window.CapiIOS.setToken(tk);return true}}catch(e){}return false}
+  [4000,20000,90000].forEach(ms=>setTimeout(iosEnsureToken,ms));
+  /* código de 6 dígitos para conectar um widget (vale 10 minutos, uma vez) */
+  window.__capiWidgetCode=async function(){try{const sb=window.CAPIFOCO_SB;if(!sb)return null;const code=String(Math.floor(100000+Math.random()*900000));
+      const r=await sb.from('pairs').insert({code});return r.error?null:code}catch(e){return null}};
   /* o timer flutuante do app (nativo) substitui o da web: o botão de mini timer abre o nativo
      e a web não tenta abrir o dela ao sair do app */
   try{if(typeof autoMiniOn==='function')autoMiniOn=function(){return false}}catch(e){}
@@ -7777,10 +7810,20 @@ if(IPX){(function(){
   more.innerHTML='<div class="ipx-scrim" data-close="1"></div><div class="ipx-sheet ipx-glass" role="dialog" aria-label="Todas as telas"><i class="ipx-grab"></i>'+
     GROUPS.map(gr=>'<div class="ipx-mgrp"><small>'+gr.n+'</small><div class="ipx-mgrid">'+gr.items.map(([v,l])=>'<button type="button" data-go="'+v+'">'+svg(IC[v]||IC.mais)+'<span>'+l+'</span></button>').join('')+'</div></div>').join('')+
     '<div class="ipx-mgrp"><small>App</small><div class="ipx-mgrid"><button type="button" data-proxy="gTheme">'+svg(IC.moon)+'<span>Tema</span></button><button type="button" data-proxy="gSet">'+svg(IC.gear)+'<span>Ajustes</span></button>'+
+    (window.CapiIOS?'<button type="button" data-wcode="1">'+svg('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>')+'<span>Conectar widgets</span></button>':'')+
     (window.CapiIOS?'<button type="button" data-pip="1">'+svg('<rect x="3" y="5" width="18" height="14" rx="3"/><rect x="12" y="11" width="6.5" height="5.5" rx="1.4" fill="currentColor" stroke="none"/>')+'<span>Timer flutuante</span></button>':'')+
     '</div></div></div>';
   document.body.appendChild(more);
   function moreOpen(o){if(o){more.hidden=false;requestAnimationFrame(()=>more.classList.add('on'))}else{more.classList.remove('on');setTimeout(()=>{if(!more.classList.contains('on'))more.hidden=true},380)}}
+
+  /* ---------- conectar widgets: mostra um código de 6 dígitos ---------- */
+  async function showWidgetCode(){let d=$('#ipxCode');if(!d){d=el('div','');d.id='ipxCode';document.body.appendChild(d)}
+    d.innerHTML='<div class="ipx-scrim"></div><div class="ipx-codebox ipx-glass" role="dialog" aria-label="Conectar widgets"><small>Conectar widgets</small><b>…</b>'+
+      '<p>Na tela inicial, toque e segure o widget do CapiFoco › <em>Editar widget</em> e digite este código. Vale por 10 minutos e só precisa ser feito uma vez.</p><button type="button">Fechar</button></div>';
+    d.hidden=false;requestAnimationFrame(()=>d.classList.add('on'));
+    const close=()=>{d.classList.remove('on');setTimeout(()=>{d.hidden=true},300)};d.querySelector('button').onclick=close;d.querySelector('.ipx-scrim').onclick=close;
+    const code=window.__capiWidgetCode?await window.__capiWidgetCode():null;
+    const bb=d.querySelector('b');bb.classList.toggle('err',!code);bb.textContent=code?code.slice(0,3)+' '+code.slice(3):'Sem conexão com a conta. Confira a internet e tente de novo.'}
 
   /* ---------- cabeçalho: título da tela + conquistas ---------- */
   const head=el('div','');head.id='ipxHead';
@@ -7857,6 +7900,7 @@ if(IPX){(function(){
     const m=e.target.closest&&e.target.closest('#ipxTabs [data-more]');if(m){moreOpen(more.hidden);return}
     const c=e.target.closest&&e.target.closest('#ipxMore [data-close]');if(c){moreOpen(false);return}
     const px=e.target.closest&&e.target.closest('[data-proxy]');if(px){moreOpen(false);const o=document.getElementById(px.dataset.proxy);if(o)o.click();return}
+    const wc=e.target.closest&&e.target.closest('#ipxMore [data-wcode]');if(wc){moreOpen(false);showWidgetCode();return}
     const pp=e.target.closest&&e.target.closest('#ipxMore [data-pip]');if(pp){moreOpen(false);try{window.CapiIOS.pip()}catch(_){}}});
   $('#ipxCollapse').onclick=()=>{H.classList.toggle('ipx-rail');try{localStorage.setItem('capifoco:ipxRail',H.classList.contains('ipx-rail')?'1':'0')}catch(e){}setTimeout(()=>syncNav(true),360)};
   try{if(localStorage.getItem('capifoco:ipxRail')==='1')H.classList.add('ipx-rail')}catch(e){}

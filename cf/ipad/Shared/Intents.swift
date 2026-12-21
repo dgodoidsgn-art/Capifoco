@@ -38,7 +38,7 @@ struct ToggleTimerIntent: LiveActivityIntent {
     init() {}
 
     func perform() async throws -> some IntentResult {
-        Engine.command("toggle")
+        await Engine.command("toggle")
         return .result()
     }
 }
