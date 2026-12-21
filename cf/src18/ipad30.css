@@ -1,0 +1,85 @@
+/* =====================================================================
+   ipad30 · acabamento: superfícies lisas, um só verde, um só raio, alinhamento
+   ===================================================================== */
+html.ipx{padding-top:0!important;padding-bottom:0!important; /* o .wrap já desconta a barra de status: antes contava duas vezes */
+  --x-card:#F6F6F7;--x-fill:rgba(0,0,0,.05);--x-line:rgba(0,0,0,.08);--x-ring:rgba(0,0,0,.24)}
+html.ipx[data-theme="dark"]{--x-card:#161618;--x-fill:rgba(255,255,255,.07);--x-line:rgba(255,255,255,.08);--x-ring:rgba(255,255,255,.32)}
+@media (prefers-color-scheme:dark){html.ipx:not([data-theme="light"]){--x-card:#161618;--x-fill:rgba(255,255,255,.07);--x-line:rgba(255,255,255,.08);--x-ring:rgba(255,255,255,.32)}}
+
+/* sem o fio de luz nas bordas, sem halo */
+html.g18.ipx body .panel:not(.timer)::before,html.g18.ipx body .panel:not(.timer)::after,html.g18.ipx body section.report::before,html.g18.ipx body section.report::after,
+html.g18.ipx body .g-btn::before,html.g18.ipx body .sub-btn::before,html.g18.ipx body .main-btn:not(#toggle)::before,html.g18.ipx body .t-play::before,html.g18.ipx body .tool::before,
+html.g18.ipx body .g-pill::before,html.g18.ipx body .g-seg2::before,html.g18.ipx body .t-tabs::before,html.g18.ipx body .br-opt::before,html.g18.ipx body .bd-card::before,html.g18.ipx body .kpi::before,
+html.g18.ipx body .br-pace::before,html.g18.ipx body .rp-card::before{content:none!important}
+html.g18.ipx body section.panel:not(.timer):not(#tasksPanel),html.g18.ipx body .report>.panel,html.g18.ipx body .g-view>.panel{background:var(--x-card)!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:26px!important}
+/* a moldura em volta de vários cartões some: cartão dentro de cartão não */
+html.g18.ipx body section.report{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;border-radius:0!important}
+
+/* ---------- timer ---------- */
+html.g18.ipx body #g21Dial{filter:none!important}
+html.g18.ipx body #g21Dial .d-face,html.g18.ipx[data-theme="dark"] body #g21Dial .d-face{fill:var(--x-card)!important;stroke:none!important}
+html.g18.ipx body #g21Dial .d-sector{fill:transparent!important}
+html.g18.ipx body #g21Dial .d-hand circle{stroke:var(--x-card)!important}
+html.g18.ipx body #g21Mode,html.g18.ipx body #tasksPanel .t-tabs,html.g18.ipx body .br-tabs,html.g18.ipx body .g-seg2,html.g18.ipx body .br-pace{background:var(--x-fill)!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.g18.ipx body .panel.timer .sub-btn.ic-btn{background:var(--x-fill)!important;border:0!important;box-shadow:none!important}
+html.g18.ipx body #toggle{background:var(--ipx-acc)!important;box-shadow:none!important}
+html.g18.ipx[data-phase="break"] body #toggle{background:var(--ipx-sea)!important}
+html.g18.ipx[data-theme="dark"] body #toggle{color:#06251A!important}
+html.g18.ipx body #toggle::after,html.g18.ipx body #toggle svg{color:inherit}
+html.g18.ipx body #current button,html.g18.ipx body #current strong,html.g18.ipx body #current #curDone,html.g18.ipx body #g21Dz .g21-dzb{background:var(--x-fill)!important;border:0!important;box-shadow:none!important}
+html.g18.ipx body .panel.timer .t-toolbar .tool{border:0!important;box-shadow:none!important}
+
+/* tarefas ao lado do timer */
+html.g18.ipx body section#gNow.panel{background:var(--x-card)!important;border:0!important;padding:22px 24px 12px!important}
+html.g18.ipx body #gNow .g-h{align-items:center!important;margin:0 0 8px!important}
+html.g18.ipx body #gNow .g-btn.ghost,html.g18.ipx[data-theme="dark"] body #gNow .g-btn.ghost{background:none!important;border:0!important;box-shadow:none!important;height:44px!important;padding:0!important;color:var(--ipx-acc)!important;font:600 15px var(--ipx-body)!important}
+html.g18.ipx body #gNow .g-nt{align-items:center!important;min-height:56px!important;padding:12px 0!important;border-color:var(--x-line)!important}
+html.g18.ipx body #gNow .g-nt span{font-weight:500!important;font-size:16px!important;padding:0!important}
+html.g18.ipx body #gNow .g-nt.cur span{font-weight:600!important;color:var(--ipx-acc)!important}
+html.g18.ipx body #gNow .g-ntc,html.g18.ipx[data-theme="dark"] body #gNow .g-ntc{width:24px!important;height:24px!important;background:transparent!important;border:2px solid var(--x-ring)!important;box-shadow:none!important;margin:0!important}
+html.g18.ipx body #gNow .g-nt.cur .g-ntc{border-color:var(--ipx-acc)!important}
+.x-empty{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0 14px}
+.x-empty p{margin:0;font:500 15px/1.4 var(--ipx-body);color:var(--ipx-mute)}
+.x-empty button{flex:none;height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--x-fill);color:var(--ipx-ink);font:600 15px var(--ipx-body);cursor:pointer}
+
+/* ---------- lista de tarefas ---------- */
+html.g18.ipx body #tasksPanel .card-h{align-items:center!important;margin-bottom:16px!important}
+html.g18.ipx body #tasksPanel .t-tabs button[aria-selected="true"],html.g18.ipx body .br-tabs button[aria-selected="true"],html.g18.ipx body .g-seg2 button[aria-pressed="true"],html.g18.ipx body .br-pace button[aria-pressed="true"]{background:var(--ipx-paper)!important;color:var(--ipx-ink)!important;box-shadow:none!important}
+html.g18.ipx[data-theme="dark"] body #tasksPanel .t-tabs button[aria-selected="true"],html.g18.ipx[data-theme="dark"] body .br-tabs button[aria-selected="true"],html.g18.ipx[data-theme="dark"] body .g-seg2 button[aria-pressed="true"],html.g18.ipx[data-theme="dark"] body .br-pace button[aria-pressed="true"]{background:rgba(255,255,255,.14)!important}
+html.g18.ipx body #addToggle{height:44px!important;padding:0 20px!important;border:0!important;border-radius:999px!important;background:var(--ipx-acc)!important;color:#fff!important;box-shadow:none!important;font:600 15px var(--ipx-body)!important}
+html.g18.ipx[data-theme="dark"] body #addToggle{color:#06251A!important}
+html.g18.ipx body[data-view="tarefas"] #tasksPanel .task,html.g18.ipx[data-theme="dark"] body[data-view="tarefas"] #tasksPanel .task{background:transparent!important;border:0!important;border-bottom:1px solid var(--x-line)!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:12px 0!important;min-height:68px!important}
+html.g18.ipx body .tasks>li.task .check{width:26px!important;height:26px!important;min-width:26px!important;border-radius:50%!important;border:0!important;box-shadow:inset 0 0 0 2px var(--x-ring)!important;background:transparent!important}
+html.g18.ipx body .tasks>li.task.done .check,html.g18.ipx body .tasks>li.task.gDone .check,html.g18.ipx body .tasks>li.task.ipx-completing .check{background:var(--ipx-acc)!important;box-shadow:none!important}
+html.g18.ipx body .task .t-title{font-weight:500!important;font-size:17px!important}
+html.g18.ipx body .task .t-play{width:44px!important;height:44px!important;background:var(--x-fill)!important;border:0!important;box-shadow:none!important;color:var(--ipx-acc)!important}
+
+/* ---------- respirar ---------- */
+html.g18.ipx body #breath .br-opts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+html.g18.ipx body #breath .br-opt{background:var(--x-fill)!important;border:0!important;box-shadow:none!important;border-radius:18px!important;padding:14px!important}
+html.g18.ipx body .br-circle{background:var(--ipx-acc)!important;box-shadow:none!important}
+html.g18.ipx[data-theme="dark"] body .br-center,html.g18.ipx[data-theme="dark"] body .br-center *{color:#06251A!important;text-shadow:none!important}
+html.g18.ipx body .main-btn.br-go{background:var(--ipx-acc)!important;box-shadow:none!important;border:0!important;height:52px!important}
+html.g18.ipx[data-theme="dark"] body .main-btn.br-go{color:#06251A!important}
+
+/* ---------- navegação ---------- */
+html.ipx #ipxTabs,html.ipx #ipxSide{box-shadow:none!important;border:1px solid var(--x-line)!important}
+html.ipx #ipxSide .ipx-brand{border-bottom:0}
+html.ipx #ipxSide .ipx-brand .mk{background:var(--ipx-acc);box-shadow:none}
+html.ipx #ipxSide .ipx-nav .ipx-grp:first-child small{display:none!important}
+@media not all and (min-width:1000px) and (orientation:landscape){
+  /* o conteúdo que passa por baixo da barra de abas some aos poucos */
+  html.ipx body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(var(--ipx-sab) + 110px);z-index:39;pointer-events:none;background:linear-gradient(to top,var(--ipx-paper) 35%,transparent)}
+  html.ipx body.tmax-on::after{display:none}
+  html.g18.ipx body[data-view="foco"] .panel.timer .ring-box{width:min(500px,64vw,40vh)!important}
+  html.g18.ipx body[data-view="foco"] #gNow{width:min(640px,100%)!important}}
+/* brilhos e fios do vidro antigo: desligados na fonte */
+html.g18.ipx body{--gl-hi:transparent;--gl-lo:transparent;--gl-rim:none;--glow:0 0 0 0 transparent;--glow-s:0 0 0 0 transparent;--ipx-shadow:0 0 0 0 transparent;--ipx-shadow-lo:0 0 0 0 transparent}
+html.g18.ipx body section.report[data-v],html.g18.ipx[data-theme] body section.report[data-v],html.g18.ipx body .rp-kpi,html.g18.ipx body .wk-stats>*{box-shadow:none!important}
+html.g18.ipx body .main-btn.br-go:not(#toggle){background:var(--ipx-acc)!important;box-shadow:none!important}
+html.g18.ipx body #rpKpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html.g18.ipx body .gl-wrap .g-btn{height:44px!important}
+/* a alça de arrastar tem a sua própria coluna, com área de toque de verdade */
+html.g18.ipx body[data-view="tarefas"] #tasks>.task,html.g18.ipx[data-theme="dark"] body[data-view="tarefas"] #tasksPanel #tasks>.task{padding-left:30px!important}
+html.g18.ipx body #tasks>.task .t-grip{left:-6px;width:32px;height:44px;opacity:.45}
+html.ipx[data-theme="dark"] #ipxCode button{color:#06251A}
