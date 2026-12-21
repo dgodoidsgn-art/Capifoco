@@ -18,13 +18,26 @@ android {
         applicationId = "app.capifoco.phone"
         minSdk = 29
         targetSdk = 35
-        versionCode = 8
-        versionName = "2.6"
+        // no GitHub, cada versão nova sobe o número sozinha (-PcapiCode / -PcapiName)
+        versionCode = (project.findProperty("capiCode") as String?)?.toIntOrNull() ?: 8
+        versionName = (project.findProperty("capiName") as String?) ?: "2.6"
+    }
+
+    // assinatura fixa: toda versão nova instala por cima da anterior, sem perder nada
+    signingConfigs {
+        create("capi") {
+            storeFile = rootProject.file("capifoco-release.jks")
+            storeType = "pkcs12"
+            storePassword = "capifoco-apk"
+            keyAlias = "capifoco"
+            keyPassword = "capifoco-apk"
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("capi")
         }
     }
     compileOptions {
@@ -33,6 +46,10 @@ android {
     }
     kotlinOptions {
         jvmTarget = "17"
+    }
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
     }
     buildFeatures {
         compose = true

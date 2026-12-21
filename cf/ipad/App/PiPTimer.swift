@@ -38,6 +38,10 @@ final class PiPTimer: NSObject, AVPictureInPictureControllerDelegate, AVPictureI
         let c = AVPictureInPictureController(contentSource: src)
         c.delegate = self
         c.requiresLinearPlayback = true
+        // janelinha limpa, só com o tempo: esconde os botões de vídeo (play, ±10 s) que o iPad desenha por cima.
+        // (ajuste interno do iPad; como o app não vai para a App Store, pode ser usado)
+        let sel = NSSelectorFromString("setControlsStyle:")
+        if c.responds(to: sel) { c.setValue(1, forKey: "controlsStyle") }
         c.canStartPictureInPictureAutomaticallyFromInline = snap.running
         controller = c
         render()

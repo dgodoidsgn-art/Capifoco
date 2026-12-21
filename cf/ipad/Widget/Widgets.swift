@@ -248,15 +248,16 @@ struct TimerWidgetView: View {
 
     func small(_ s: Snap) -> some View {
         ZStack {
-            Dial(s: s, date: e.date, ended: e.ended, line: 10)
-            VStack(spacing: 2) {
-                Text(modeLine(s, ended: e.ended).uppercased()).font(Ink.pop(9, .semibold)).kerning(1.2).foregroundStyle(Ink.mint)
-                TimeText(s: s, ended: e.ended).font(Ink.pop(30)).foregroundStyle(.white).minimumScaleFactor(0.6)
-                    .multilineTextAlignment(.center).frame(maxWidth: 110)
-                Text("\(s.poms)/\(s.goal)").font(Ink.pop(10, .medium)).foregroundStyle(.white.opacity(0.55))
+            Dial(s: s, date: e.date, ended: e.ended, line: 8)
+            VStack(spacing: 1) {
+                Text(modeLine(s, ended: e.ended).uppercased()).font(Ink.pop(8, .semibold)).kerning(1).foregroundStyle(Ink.mint)
+                    .lineLimit(1).minimumScaleFactor(0.7)
+                TimeText(s: s, ended: e.ended).font(Ink.pop(26)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.5)
+                    .multilineTextAlignment(.center).frame(maxWidth: 86)
+                Text("\(s.poms)/\(s.goal)").font(Ink.pop(9, .medium)).foregroundStyle(.white.opacity(0.5))
             }
         }
-        .padding(2)
+        .padding(16)                       // o anel fica inteiro dentro do widget (sem cortar nas bordas)
         .widgetURL(URL(string: "capifoco://open/timer"))
         .modifier(Glass(brk: s.isBreak))
     }
@@ -285,6 +286,7 @@ struct TimerWidgetView: View {
                 Text("\(s.poms)/\(s.goal)").font(Ink.pop(11, .medium)).foregroundStyle(.white.opacity(0.6)).fixedSize()
             }
         }
+        .padding(16)
         .widgetURL(URL(string: "capifoco://open/timer"))
         .modifier(Glass(brk: s.isBreak))
     }
@@ -315,6 +317,7 @@ struct TimerWidgetView: View {
             }
             Spacer(minLength: 0)
         }
+        .padding(18)
         .widgetURL(URL(string: "capifoco://open/timer"))
         .modifier(Glass(brk: s.isBreak))
     }

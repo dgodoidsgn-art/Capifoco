@@ -1,19 +1,28 @@
-# Gera o app do iPad (CapiFoco.ipa) a cada mudança e publica num "Release" do GitHub.
-# No iPad: SideStore › Fontes › + › https://github.com/<você>/<repositório>/releases/latest/download/sidestore.json
-name: App do iPad
+# Gera os 3 apps do CapiFoco a cada mudança e publica tudo num só "Release" do GitHub:
+#   CapiFoco.ipa (iPad, instalar com o Sideloadly) · CapiFoco.apk (Android) · CapiFoco-Setup.exe (Windows)
+# Links fixos da última versão:
+#   https://github.com/<você>/<repositório>/releases/latest/download/CapiFoco.apk
+#   https://github.com/<você>/<repositório>/releases/latest/download/CapiFoco-Setup.exe
+#   https://github.com/<você>/<repositório>/releases/latest/download/CapiFoco.ipa
+name: Apps do CapiFoco
 
 on:
   push:
     branches: [main]
-    paths: ["cf/ipad/**", "cf/web/**", ".github/workflows/ipad.yml"]
+    paths: ["cf/web/**", "cf/ipad/**", "cf/celular/**", "cf/desktop/**", "tools/**", ".github/workflows/**"]
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: apps-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build:
-    runs-on: macos-15
+  ipad:
+    name: iPad
+    runs-on: macos-26-intel
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -55,7 +64,7 @@ jobs:
           zip -qry CapiFoco.ipa Payload
           ls -la CapiFoco.ipa
 
-      - name: Fonte do SideStore (atualizações automáticas)
+      - name: Fonte do SideStore (se um dia usar)
         working-directory: cf/ipad
         env:
           REPO: ${{ github.repository }}
@@ -66,20 +75,18 @@ jobs:
           import json, os, datetime
           repo, run, br = os.environ['REPO'], os.environ['RUN'], os.environ['BRANCH']
           size = os.path.getsize('CapiFoco.ipa')
-          tag = f'ipad-{run}'
+          icon = f"https://raw.githubusercontent.com/{repo}/{br}/cf/ipad/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png"
           src = {
             "name": "CapiFoco", "identifier": "app.capifoco.source", "subtitle": "Foco, tarefas e respiração",
-            "iconURL": f"https://raw.githubusercontent.com/{repo}/{br}/cf/ipad/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
-            "tintColor": "007D5A",
+            "iconURL": icon, "tintColor": "12A46C",
             "apps": [{
               "name": "CapiFoco", "bundleIdentifier": "app.capifoco.ipad", "developerName": "Douglas",
               "subtitle": "Pomodoro, Flow, tarefas e Wim Hof", "localizedDescription": "O CapiFoco do Douglas no iPad, com widgets, timer flutuante e avisos.",
-              "iconURL": f"https://raw.githubusercontent.com/{repo}/{br}/cf/ipad/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
-              "tintColor": "007D5A", "category": "productivity",
+              "iconURL": icon, "tintColor": "12A46C", "category": "productivity",
               "versions": [{
                 "version": f"1.0.{run}", "buildVersion": run, "date": datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
                 "size": size, "minOSVersion": "17.0",
-                "downloadURL": f"https://github.com/{repo}/releases/download/{tag}/CapiFoco.ipa",
+                "downloadURL": f"https://github.com/{repo}/releases/download/v{run}/CapiFoco.ipa",
                 "localizedDescription": f"Versão 1.0.{run}"
               }],
               "appPermissions": {"entitlements": ["com.apple.security.application-groups"], "privacy": {}}
@@ -89,12 +96,116 @@ jobs:
           json.dump(src, open('sidestore.json', 'w'), ensure_ascii=False, indent=1)
           PY
 
-      - name: Publicar
-        uses: softprops/action-gh-release@v2
+      - uses: actions/upload-artifact@v4
         with:
-          tag_name: ipad-${{ github.run_number }}
-          name: CapiFoco iPad 1.0.${{ github.run_number }}
-          make_latest: true
-          files: |
+          name: ipad
+          path: |
             cf/ipad/CapiFoco.ipa
             cf/ipad/sidestore.json
+
+  android:
+    name: Android
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Site dentro do app (funciona sem internet)
+        run: |
+          rm -rf cf/celular/app/src/main/assets/site
+          mkdir -p cf/celular/app/src/main/assets
+          cp -R cf/web cf/celular/app/src/main/assets/site
+          python3 tools/manifest.py cf/celular/app/src/main/assets/site
+
+      - name: Compilar APK
+        working-directory: cf/celular
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease \
+            -PcapiCode=$((100 + ${{ github.run_number }})) -PcapiName="2.7.${{ github.run_number }}"
+          cp app/build/outputs/apk/release/app-release.apk CapiFoco.apk
+          ls -la CapiFoco.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: cf/celular/CapiFoco.apk
+
+  windows:
+    name: Windows
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: cf/desktop/capifoco-desktop/package-lock.json
+
+      - name: Dependências
+        working-directory: cf/desktop/capifoco-desktop
+        run: npm ci --no-audit --no-fund
+
+      - name: Site dentro do app (funciona sem internet)
+        run: |
+          D=cf/desktop/capifoco-desktop/src/site
+          rm -rf "$D" && cp -R cf/web "$D"
+          python tools/manifest.py "$D"
+
+      - name: Gerar instalador
+        working-directory: cf/desktop/capifoco-desktop
+        run: |
+          npm version "2.1.${{ github.run_number }}" --no-git-tag-version --allow-same-version
+          npx electron-builder --win nsis --x64 --publish never
+          cp dist/*.exe CapiFoco-Setup.exe
+          ls -la CapiFoco-Setup.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: cf/desktop/capifoco-desktop/CapiFoco-Setup.exe
+
+  publicar:
+    name: Publicar
+    needs: [ipad, android, windows]
+    # publica o que ficou pronto, mesmo se um dos três falhar
+    if: ${{ !cancelled() && (needs.ipad.result == 'success' || needs.android.result == 'success' || needs.windows.result == 'success') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+
+      - run: ls -la out
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: CapiFoco ${{ github.run_number }}
+          make_latest: true
+          fail_on_unmatched_files: false
+          body: |
+            **Android (POCO F7):** abra no celular e instale o CapiFoco.apk
+            **Windows:** baixe e rode o CapiFoco-Setup.exe
+            **iPad:** instale o CapiFoco.ipa pelo Sideloadly no PC
+            Resultado: iPad ${{ needs.ipad.result }} · Android ${{ needs.android.result }} · Windows ${{ needs.windows.result }}
+          files: |
+            out/CapiFoco.ipa
+            out/sidestore.json
+            out/CapiFoco.apk
+            out/CapiFoco-Setup.exe

@@ -32,6 +32,9 @@ if(window.CapiIOS){document.documentElement.classList.add('ios-app');
     catch(e){console.warn(e)}
     finally{if(id)iosAck=Math.max(iosAck,Number(id)||0);setTimeout(()=>iosSync(true),80)}};
   setInterval(()=>iosSync(false),1000);
+  /* respiração ao vivo do relógio aberta: a tela do iPad não apaga até terminar */
+  {let blOn=false;setInterval(()=>{const b=document.getElementById('brLive');const on=!!(b&&!b.hidden);if(on===blOn)return;blOn=on;
+    try{if(on)window.CapiIOS.keepScreen(true);else iosSync(true)}catch(e){}},1500)}
   {const _r=render;render=function(){const o=_r.apply(this,arguments);iosSync(false);return o}}
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>iosSync(true),60)});
   setTimeout(()=>iosSync(true),1200);
