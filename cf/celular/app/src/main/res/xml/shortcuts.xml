@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- segure o ícone do app: atalhos diretos -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="flow" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_flow">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="app.capifoco.phone" android:targetClass="app.capifoco.phone.MainActivity" android:data="capifoco://cmd/flow"/>
+    </shortcut>
+    <shortcut android:shortcutId="breath" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_breath">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="app.capifoco.phone" android:targetClass="app.capifoco.phone.MainActivity" android:data="capifoco://cmd/breath"/>
+    </shortcut>
+    <shortcut android:shortcutId="task" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_task">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="app.capifoco.phone" android:targetClass="app.capifoco.phone.MainActivity" android:data="capifoco://cmd/task"/>
+    </shortcut>
+    <shortcut android:shortcutId="health" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_health">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="app.capifoco.phone" android:targetClass="app.capifoco.phone.HealthActivity"/>
+    </shortcut>
+</shortcuts>

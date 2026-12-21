@@ -1,0 +1,11 @@
+Para a NOTA DO SONO do Galaxy Watch:
+
+1. Baixe o "Samsung Health Data SDK" em https://developer.samsung.com/health/data/process.html
+   (precisa entrar com uma conta Samsung).
+2. Dentro do .zip baixado, procure o arquivo samsung-health-data-api-1.1.0.aar
+   (o número da versão pode mudar).
+3. Copie esse arquivo .aar para ESTA pasta (app/libs).
+4. No Android Studio: File → Sync Project with Gradle Files, e rode o app de novo.
+
+Sem o arquivo, o app funciona igual: só não traz a nota do sono do Galaxy
+(as horas e as fases do sono continuam vindo pelo Health Connect).

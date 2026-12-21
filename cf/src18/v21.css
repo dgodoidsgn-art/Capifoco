@@ -1,0 +1,281 @@
+/* =====================================================================
+   v21 · claro e limpo: mostrador de relógio, fonte mais firme, Flow, respiração configurável
+   ===================================================================== */
+:root.g18{--dial:#FFFFFF;--dial-edge:rgba(0,42,29,.08);--dial-ink:#011D13;--dial-sub:#839A90;--sector:color-mix(in srgb,var(--acc) 13%,transparent)}
+:root.g18[data-theme="dark"]{--dial:#081C14;--dial-edge:rgba(255,255,255,.08);--dial-ink:#EFF8F4;--dial-sub:#779186;--sector:color-mix(in srgb,var(--acc) 22%,transparent)}
+@media (prefers-color-scheme:dark){:root.g18:not([data-theme="light"]){--dial:#081C14;--dial-edge:rgba(255,255,255,.08);--dial-ink:#EFF8F4;--dial-sub:#779186;--sector:color-mix(in srgb,var(--acc) 22%,transparent)}}
+
+/* fonte mais firme em tudo */
+html.g18 body{font-weight:500}
+html.g18 body .g-subs button,html.g18 body .g-guide,html.g18 body .g-pill,html.g18 body .g-q b,html.g18 body .g-nt,html.g18 body .t-title,html.g18 body .g-btn{font-weight:650!important}
+html.g18 h1,html.g18 h2,html.g18 h3{font-weight:750!important}
+html.g18 body small,html.g18 body .g-q small,html.g18 body .t-sub{font-weight:550!important}
+
+/* ---------- o mostrador (sem neon: papel, tinta e um setor azul) ---------- */
+html.g18 body .ring-box>svg:not(#g21Dial),html.g18 body #g19Head,html.g18 body .g19-tk{display:none!important}
+html.g18 body .ring-mid::before,html.g18 body .ring-mid::after{display:none!important}
+html.g18 body .panel.timer .ring-box{width:min(500px,74vw,54vh)!important;container-type:inline-size}
+#g21Dial{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 26px 40px rgba(0,37,25,.14)) drop-shadow(0 2px 4px rgba(0,37,25,.06))}
+#g21Dial .d-face{fill:var(--dial);stroke:var(--dial-edge);stroke-width:.35}
+#g21Dial .d-inner{fill:none;stroke:var(--dial-edge);stroke-width:.3}
+#g21Dial .d-track{fill:none;stroke:var(--c-off);stroke-width:.5}
+#g21Dial .d-sector{fill:var(--sector);transition:d .9s linear}
+#g21Dial .d-arc{fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;transition:d .9s linear}
+#g21Dial .d-ticks line{stroke:var(--dial-sub);stroke-width:.45;stroke-linecap:round;opacity:.55;transition:stroke .6s,opacity .6s}
+#g21Dial .d-ticks line.mj{stroke:var(--dial-ink);stroke-width:.85;opacity:.8}
+#g21Dial .d-ticks line.in{stroke:var(--acc);opacity:1}
+#g21Dial .d-nums text{fill:var(--dial-sub);font:650 4.1px var(--body);text-anchor:middle;dominant-baseline:middle;letter-spacing:-.02em}
+#g21Dial .d-hand{transition:transform .9s linear}
+#g21Dial .d-hand line{stroke:var(--acc);stroke-width:1.1;stroke-linecap:round}
+#g21Dial .d-hand circle{fill:var(--dial);stroke:var(--acc);stroke-width:1.3}
+#g21Dial .d-sec{transition:transform 1s linear;opacity:0}
+#g21Dial .d-sec circle{fill:var(--hot)}
+#g21Dial.run .d-sec{opacity:1;transition:transform 1s linear,opacity .6s}
+html.g18 body .ring-mid{z-index:1}
+html.g18 body .time{font-weight:650!important;font-size:19cqi!important;letter-spacing:-.045em!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--dial-ink)!important;margin:.8cqi 0 .6cqi!important}
+html.g18 body .time .d,html.g18 body .time .c{color:var(--dial-ink)!important;background:none!important;-webkit-background-clip:border-box!important}
+html.g18 body .time .c{opacity:.35!important;width:.22em!important}
+html.g18 body .time.long-t{font-size:14.5cqi!important}
+html.g18 body .mode-pick{color:var(--acc)!important;font-size:2.7cqi!important}
+html.g18 body .mode-pick::before{background:var(--acc)!important;box-shadow:0 0 0 3px var(--acc-soft)!important}
+html.g18 body .cycle{font-size:clamp(11.5px,2.7cqi,15px)!important;color:var(--dial-sub)!important;font-weight:600!important;max-width:56cqi}
+/* orbe sem brilho de neon: azul sólido com volume discreto */
+html.g18 body #toggle.main-btn{background:linear-gradient(180deg,#008D66,var(--acc))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 28px -14px rgba(0,90,64,.55),0 0 0 6px color-mix(in srgb,var(--acc) 10%,transparent)!important}
+html.g18 body.running #toggle.main-btn{background:linear-gradient(180deg,#008D66,var(--acc))!important}
+html.g18 #gAura i{opacity:calc(var(--aura-o)*.38)!important}
+/* no Flow, o ↺ vira ■ (encerrar e salvar) */
+html.g18 body.flow #reset svg{display:none}
+html.g18 body.flow #reset::before{content:"";width:16px;height:16px;border-radius:4px;background:currentColor}
+
+/* ---------- seletor Pomodoro · Flow ---------- */
+.g21-mode{position:relative;display:inline-flex;margin:0 auto 6px;padding:4px;border-radius:999px;background:var(--gl-in);box-shadow:inset 0 0 0 1px var(--c-line2)}
+.g21-mode button{position:relative;z-index:1;border:0;background:transparent;font:inherit;font-size:13.5px;font-weight:650;color:var(--c-muted);padding:8px 18px;border-radius:999px;cursor:pointer;transition:color .3s}
+.g21-mode button[aria-selected="true"]{color:var(--c-ink)}
+.g21-ind{position:absolute;z-index:0;top:4px;bottom:4px;left:0;border-radius:999px;background:var(--dial);box-shadow:0 4px 12px -6px rgba(0,37,25,.35),inset 0 0 0 1px var(--c-line2);transition:transform .45s cubic-bezier(.2,.9,.25,1.05),width .45s cubic-bezier(.2,.9,.25,1.05)}
+html.g18 body .panel.timer{display:flex!important;flex-direction:column;align-items:center}
+html.g18 body .panel.timer>.t-toolbar{align-self:stretch}
+
+/* ---------- anotar distração ---------- */
+.g21-dz{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:10px;width:min(420px,92%)}
+.g21-dzb{display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;color:var(--c-muted);font:inherit;font-size:13px;font-weight:600;padding:6px 10px;border-radius:999px;cursor:pointer;transition:color .2s,background .2s}
+.g21-dzb:hover{color:var(--c-ink);background:var(--c-hover)}
+.g21-dzb svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.g21-dz form{width:100%;animation:g21Drop .35s cubic-bezier(.2,.9,.25,1)}
+.g21-dz input{width:100%;padding:12px 14px;font:inherit;font-size:14px}
+@keyframes g21Drop{from{opacity:0;transform:translateY(-6px)}}
+
+/* ---------- resumo do flow ---------- */
+.g21-sum{position:fixed;inset:0;z-index:130;display:grid;place-items:center;background:rgba(1,29,19,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:g21Fade .3s ease}
+.g21-sum.out{animation:g21Fade .3s ease reverse forwards}
+.g21-card{width:min(360px,88vw);padding:26px;border-radius:28px;text-align:center;background:var(--dial);box-shadow:0 40px 80px -30px rgba(0,31,20,.45);animation:g21Pop .5s cubic-bezier(.2,1.2,.4,1)}
+.g21-big{font-size:52px;font-weight:700;letter-spacing:-.04em;margin:6px 0 4px;color:var(--c-ink)}
+.g21-card p{color:var(--c-muted);margin:0 0 18px;font-weight:550}
+@keyframes g21Fade{from{opacity:0}}@keyframes g21Pop{from{opacity:0;transform:translateY(14px) scale(.96)}}
+
+/* nível: um brilho curto no cartão quando algo conta */
+html.g18 .g-lvbub.g21-glow{animation:g21Glow 1.2s ease}
+@keyframes g21Glow{30%{box-shadow:inset 0 1px 0 var(--gl-hi),0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}}
+
+/* ---------- respiração configurável ---------- */
+html.g18 body .br-opts{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;width:min(640px,100%);margin:6px auto 16px}
+html.g18 body .br-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:16px;background:var(--gl-in);box-shadow:inset 0 0 0 1px var(--c-line2);font-weight:600;font-size:14px}
+html.g18 body .br-pace,html.g18 body .br-presets{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--gl-in);box-shadow:inset 0 0 0 1px var(--c-line2)}
+html.g18 body .br-pace button,html.g18 body .br-presets button{border:0;background:transparent;font:inherit;font-size:13px;font-weight:650;color:var(--c-muted);padding:7px 12px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s}
+html.g18 body .br-pace button[aria-pressed="true"],html.g18 body .br-presets button[aria-pressed="true"]{background:var(--dial);color:var(--c-ink);box-shadow:0 4px 12px -6px rgba(0,37,25,.35)}
+.br-pat{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(640px,100%);margin:0 auto 16px}
+.br-tip{margin:0;color:var(--c-muted);font-size:13.5px;font-weight:550;text-align:center;max-width:46ch}
+.br-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:8px;width:100%}
+.br-st{display:flex;align-items:center;justify-content:space-between;gap:8px;white-space:nowrap;padding:9px 12px;border-radius:16px;background:var(--gl-in);box-shadow:inset 0 0 0 1px var(--c-line2);font-size:13.5px;font-weight:600;transition:opacity .3s}
+.br-st.off{opacity:.55}
+html.g18 body .stepper output{min-width:34px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+/* Box: o círculo vira quadrado (quatro lados = quatro tempos) */
+html.g18 body #breath.m478 #f78Circle{transition-property:transform,border-radius!important}
+html.g18 body.g21-box #f78Circle{border-radius:22%!important}
+
+/* ---------- telas grandes e verticais ---------- */
+@media (min-width:960px) and (min-aspect-ratio:1/1){html.g18 body .panel.timer .ring-box{width:min(500px,40vw,56vh)!important}}
+@media (min-width:960px) and (max-aspect-ratio:4/5){html.g18 body .panel.timer .ring-box{width:min(620px,70vw,42vh)!important}}
+@media (min-width:1800px){html.g18 body .panel.timer .ring-box{width:min(620px,34vw,58vh)!important}}
+html.g18 body .ring-box>#g21Dial{transform:none!important}
+html.g18 body .g21-dz{display:none}
+html.g18 body.running .g21-dz{display:flex}
+@media (min-width:960px) and (min-aspect-ratio:1/1){html.g18 body .panel.timer .ring-box{width:min(480px,40vw,50vh)!important}}
+/* celular: o + entra no fim da barra, sem cobrir nada da tela */
+@media (max-width:959px){
+  html.g18 body #gBottom .g-fab{position:static!important;flex:none!important;width:48px!important;height:48px!important;margin:0 2px 0 4px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px -8px var(--acc)!important}
+  html.g18 body #gBottom .g-fab svg{width:22px;height:22px}
+}
+/* monitor vertical / tablet em pé com tela grande: tudo numa coluna, o relógio grande em cima e as metas embaixo */
+@media (min-width:960px) and (max-aspect-ratio:4/5){
+  html.g18 body[data-view="foco"] .wrap>.grid{grid-template-columns:minmax(0,1fr)!important;max-width:980px!important;margin:0 auto!important}
+  html.g18 body .panel.timer .ring-box{width:min(640px,72vw,40vh)!important}
+  html.g18 body[data-view="foco"] #gNow{display:grid!important;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;grid-auto-flow:column;column-gap:26px;align-items:start}
+  html.g18 body[data-view="foco"] #gNow>.g-h{grid-column:auto}
+}
+html.g18 body.flow #cycle{display:block!important;visibility:visible!important;opacity:1!important}
+
+/* ================= v21.1 · limpeza ================= */
+/* mostrador: mostrador branco, 12 marcas, setor azul e o ponteiro. Nada mais. */
+#g21Dial .d-ticks line{stroke:var(--dial-sub)!important;stroke-width:.7!important;opacity:.45!important}
+#g21Dial .d-ticks line.mj{stroke:var(--dial-ink)!important;stroke-width:1!important;opacity:.55!important}
+#g21Dial .d-arc{stroke-width:1.6!important}
+#g21Dial .d-hand circle{fill:var(--acc)!important;stroke:var(--dial)!important;stroke-width:1.1!important}
+#g21Dial .d-sector{fill:color-mix(in srgb,var(--acc) 10%,transparent)!important}
+html.g18 body .mode-pick::after{display:none!important}
+html.g18 body .mode-pick svg{display:none!important}
+/* seletor Pomodoro · Flow mais discreto */
+.g21-mode{margin-bottom:2px!important}
+.g21-mode button{font-size:12.5px!important;padding:6px 14px!important}
+/* linha única embaixo dos botões */
+.g21-meta{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px;width:100%}
+.g21-meta #current{margin:0!important;max-width:none!important}
+html.g18 body .g21-meta .g21-dz{width:auto;margin:0;flex-direction:row}
+html.g18 body .g21-meta .g21-dz form{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 6px);width:min(380px,86vw);z-index:5}
+.g21-meta .g21-dz{position:relative}
+.g21-dzb{width:38px;height:38px;justify-content:center;padding:0!important;border-radius:50%!important;background:var(--gl-in)!important;box-shadow:inset 0 0 0 1px var(--c-line2)}
+html.g18 body .g21-meta #noiseBox{margin:0!important;padding:0!important;background:none!important;box-shadow:none!important;border:0!important;width:auto!important;gap:6px;position:relative}
+html.g18 body .g21-meta #noiseBox .nz-t{display:none!important}
+html.g18 body .g21-meta #noiseBox .nz-vol,html.g18 body .g21-meta #noiseBox #noiseVol{display:none!important}
+@media (hover:hover){html.g18 body .g21-meta #noiseBox:hover .nz-vol,html.g18 body .g21-meta #noiseBox:hover #noiseVol,html.g18 body .g21-meta #noiseBox:focus-within #noiseVol{display:inline-flex!important}
+  html.g18 body .g21-meta #noiseBox:hover #noiseVol,html.g18 body .g21-meta #noiseBox:focus-within #noiseVol{display:block!important;width:90px}}
+/* ferramentas (janela flutuante, mini timer, tela cheia) só aparecem com o mouse em cima */
+@media (hover:hover){html.g18 body .panel.timer .t-toolbar{opacity:0;transition:opacity .3s}html.g18 body .panel.timer:hover .t-toolbar{opacity:1}}
+/* metas: sem pílulas coloridas; o anel já diz tudo */
+html.g18 body .g-q .g-qx{background:none!important;padding:0!important;color:var(--c-muted)!important;font-weight:650!important}
+html.g18 body .g-q.done .g-qx{background:none!important;color:var(--acc)!important}
+html.g18 body .g-q{background:transparent!important;box-shadow:none!important;padding:8px 4px!important;border-bottom:1px solid var(--c-line2)!important;border-radius:0!important}
+html.g18 body .g-q:last-child{border-bottom:0!important}
+html.g18 .g-qr{width:32px!important;height:32px!important}
+html.g18 .g-qr circle{stroke-width:3.4!important}
+html.g18 .g-q:nth-child(n) .g-qr circle.p{stroke:var(--acc)!important;filter:none!important}
+/* fundo mais calmo */
+html.g18 #gAura i{opacity:calc(var(--aura-o)*.25)!important}
+.g21-meta>*{flex:0 0 auto!important;width:auto!important;margin:0!important}
+html.g18 body .g21-meta #current{display:inline-flex!important;text-align:center}
+html.g18 body .g21-meta #noiseBox{display:inline-flex!important;align-items:center;justify-content:center}
+html.g18 body #g21Meta #current,html.g18 body #g21Meta #noiseBox,html.g18 body #g21Meta #g21Dz{margin:0!important}
+/* v21.2 · só o número, no centro, e mais grosso */
+html.g18 body .ring-box .mode-pick{display:none!important}
+html.g18 body .ring-mid{position:absolute!important;inset:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important}
+html.g18 body .time{font-weight:800!important;letter-spacing:-.05em!important;margin:0!important;line-height:1!important;font-variation-settings:"wght" 800}
+html.g18 body .time .c{opacity:.3!important}
+html.g18 body .ring-mid .cycle{position:absolute!important;left:0;right:0;top:calc(50% + 12.5cqi);margin:0 auto!important;text-align:center}
+html.g18 body .ring-mid .fdots{display:none!important}
+html.g18 body .time{font-weight:720!important;letter-spacing:-.02em!important;font-variation-settings:"wght" 720}
+html.g18 body .time .d{width:.62em!important}
+html.g18 body .time .c{width:.3em!important;opacity:.35!important}
+html.g18 body .time{font-weight:620!important;font-variation-settings:"wght" 620}
+/* Windows 11: o vidro Mica do sistema aparece por trás do app */
+html.g18.desktop.mica,html.g18.desktop.mica body{background:transparent!important}
+html.g18.desktop.mica #gAura i{opacity:calc(var(--aura-o)*.16)!important}
+html.g18.desktop.mica #gGrain{display:none}
+/* v23 · aviso de sincronização e backup */
+.g23-sync{display:flex;align-items:center;gap:8px;margin:0 4px 10px;padding:9px 12px;border:0;border-radius:14px;background:color-mix(in srgb,var(--hot) 12%,transparent);color:var(--hot);font:inherit;font-size:12.5px;font-weight:650;cursor:pointer;text-align:left}
+.g23-sync i{width:8px;height:8px;border-radius:50%;background:var(--hot);flex:none;animation:gPulse 1.6s ease-in-out infinite}
+#gTop .g23-sync{margin:0}
+.g23-bk{margin-top:10px}.g23-bk .note{margin:0 0 8px}
+
+/* ================= v24 ================= */
+/* o vidro do Windows 11 deixava aparecer a área de trabalho e apagava o contraste: fundo do app de volta */
+html.g18.desktop.mica{background:var(--c-bg)!important}
+html.g18.desktop.mica #gAura i{opacity:calc(var(--aura-o)*.25)!important}
+/* "Escolher tarefa": abre como uma janelinha no meio da tela, com rolagem própria */
+html.g18 body .picker:not([hidden]){position:fixed!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;
+  width:min(440px,92vw)!important;max-height:min(70vh,560px)!important;overflow:auto!important;z-index:160!important;margin:0!important;
+  border-radius:24px!important;padding:16px!important;background:var(--dial)!important;box-shadow:0 0 0 100vmax rgba(1,23,15,.32),0 30px 70px -20px rgba(0,31,20,.5)!important;animation:g21Pop .35s cubic-bezier(.2,1.2,.4,1)}
+html.g18 body .picker::after{display:none!important}
+html.g18 body .picker .pk-head{font-weight:700;font-size:15px;color:var(--c-ink);margin:2px 4px 10px}
+html.g18 body .picker .pk-list{max-height:none!important;overflow:visible!important}
+/* tarefas ao lado do relógio: cartão sólido, texto forte */
+html.g18 body #gNow{background:var(--dial)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 20px 50px -24px rgba(0,31,20,.35),inset 0 0 0 1px var(--c-line2)!important}
+html.g18 body #gNow::after{display:none!important}
+html.g18 body .g-nt{color:var(--c-ink)!important;font-weight:600!important}
+html.g18 body .g-nt span{color:var(--c-ink)!important}
+html.g18 body .g-nt .g-ntc{box-shadow:inset 0 0 0 2px var(--c-muted)!important}
+html.g18 .g-pm i{box-shadow:inset 0 0 0 1.5px var(--c-muted)!important}
+html.g18 body .g-nt.cur{background:color-mix(in srgb,var(--acc) 12%,transparent)!important}
+html.g18 body .g-nt.cur span{color:var(--acc)!important}
+/* ritmo nos ajustes */
+.g24-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--c-line2);font-weight:550}
+.g24-in{position:relative;display:inline-flex;align-items:center}
+.g24-in input{width:92px!important;text-align:right;padding:8px 36px 8px 10px!important;font-weight:700!important}
+.g24-in em{position:absolute;right:10px;font-style:normal;font-size:12px;color:var(--c-muted);pointer-events:none}
+.g24-sat{margin:12px 0 4px}
+.g24-desc{margin:0 0 6px!important}
+/* exercícios: todos os botões do mesmo tamanho, nas cores do tema */
+html.g18 body .f-pick{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))!important;grid-auto-rows:46px!important;max-height:none!important}
+html.g18 body .f-pi{height:46px!important;min-height:0!important;background:var(--c-surf2)!important;color:var(--c-ink)!important;border:0!important;box-shadow:inset 0 0 0 1px var(--c-line)!important;border-radius:12px!important;font-size:13.5px!important;font-weight:600!important;padding:0 12px!important}
+html.g18 body .f-pi span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html.g18 body .f-pi:hover{box-shadow:inset 0 0 0 1.5px var(--acc)!important}
+html.g18 body .f-pi.ok{background:var(--acc)!important;color:#FFFFFF!important}
+html.g18 body .g-view .panel{background:var(--dial)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.g18 body .g-view .panel::after{display:none!important}
+html.g18 body .g-view .panel .panel{background:var(--c-surf2)!important}
+/* v24.1: timer expandido ocupa a janela certinho, acima de tudo */
+html.g18 body .panel.timer.tmax{left:16px!important;right:16px!important;top:16px!important;bottom:16px!important;width:auto!important;height:auto!important;max-width:none!important;z-index:150!important}
+html.g18.desktop body .panel.timer.tmax{top:40px!important}
+html.g18 body .tmax-bg{z-index:149!important}
+html.g18 body.tmax-on .t-toolbar{top:16px!important}
+/* v25 · verde jade: no escuro o verde ganha luz para não ficar apagado */
+:root.g18:not([data-theme="light"]){--acc:#22A67D;--acc2:#12906F;--cy:#7CC79A;--acc-soft:rgba(34,166,125,.18)}
+@media (prefers-color-scheme:light){:root.g18:not([data-theme="dark"]){--acc:#007D5A;--acc2:#00755B;--cy:#56A074;--acc-soft:rgba(0,125,90,.12)}}
+:root.g18[data-theme="light"]{--acc:#007D5A;--acc2:#00755B;--cy:#56A074;--acc-soft:rgba(0,125,90,.12)}
+/* v26 · Metas de evolução */
+html.g18 .gl-wrap{margin-bottom:18px}
+html.g18 .gl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+html.g18 .gl-card{padding:18px 18px 14px;border-radius:20px;display:flex;flex-direction:column;gap:6px;background:var(--dial)!important}
+html.g18 .gl-top{display:flex;align-items:center;justify-content:space-between}
+html.g18 .gl-x{width:26px;height:26px;border-radius:50%;border:0;background:transparent;color:var(--c-mute,#8a9a92);display:grid;place-items:center;cursor:pointer;opacity:.5;transition:opacity .2s,background .2s}
+html.g18 .gl-x:hover{opacity:1;background:var(--acc-soft)}html.g18 .gl-x svg{width:14px;height:14px}
+html.g18 .gl-h{margin:0;font-size:16px;font-weight:620;line-height:1.25}
+html.g18 .gl-big{display:flex;align-items:baseline;gap:6px;margin-top:4px}
+html.g18 .gl-big b{font-size:30px;font-weight:620;letter-spacing:-.5px;font-variant-numeric:tabular-nums;color:var(--acc)}
+html.g18 .gl-big span{font-size:13px;opacity:.65}
+html.g18 .gl-bar{height:8px;border-radius:99px;background:var(--acc-soft);overflow:hidden;margin-top:4px}
+html.g18 .gl-bar i{display:block;height:100%;border-radius:99px;background:var(--acc);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+html.g18 .gl-done .gl-big b{color:var(--acc)}html.g18 .gl-done .gl-note{color:var(--acc);opacity:1;font-weight:560}
+html.g18 .gl-note{margin:2px 0 0!important;font-size:12.5px}
+html.g18 .gl-weeks{display:flex;align-items:flex-end;gap:5px;height:34px;margin-top:6px}
+html.g18 .gl-weeks i{flex:1;border-radius:4px;background:var(--acc-soft);min-height:4px}
+html.g18 .gl-weeks i.ok{background:var(--acc);opacity:.55}html.g18 .gl-weeks i.cur{outline:1.5px solid var(--acc);outline-offset:1px}html.g18 .gl-weeks i.ok.cur{opacity:1}
+html.g18 .gl-sp svg{width:100%;height:44px;display:block;margin-top:4px}
+html.g18 .gl-spark path{fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html.g18 .gl-spark circle{fill:var(--acc)}html.g18 .gl-spark .gl-tg{stroke:currentColor;opacity:.25;stroke-dasharray:3 4}
+html.g18 .gl-form{padding:18px;border-radius:20px;margin-bottom:14px;display:flex;flex-direction:column;gap:14px;background:var(--dial)!important}
+html.g18 .gl-seg{display:flex;flex-wrap:wrap;gap:6px}
+html.g18 .gl-seg button{border:1px solid var(--acc-soft);background:transparent;color:inherit;border-radius:99px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer}
+html.g18 .gl-seg button.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+html.g18 .gl-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+html.g18 .gl-f{display:flex;flex-direction:column;gap:5px;font-size:12px;opacity:.95}html.g18 .gl-f span{opacity:.7}
+html.g18 .gl-act{display:flex;justify-content:flex-end;gap:8px}
+html.g18 .gl-empty{margin:0 0 6px}
+/* v27 · sem sons de fundo: some o seletor de som em todas as telas */
+html.g18 body #noiseBox,html.g18 body .nz-btn,html.g18 body #mSnd,html.g18 body .snd-panel,html.g18 body .nz-sel{display:none!important}
+html.g18 body #brTabs{display:none!important}
+/* v28 · celular: nada pode passar da largura da tela (a página não desliza para o lado) */
+html,body{overflow-x:clip!important;max-width:100%}
+@supports not (overflow:clip){html,body{overflow-x:hidden!important}}
+#gAura,#gGrain{overflow:hidden!important;contain:strict}
+#capyRoll{overflow:hidden;max-width:100%}
+html.g18 body img,html.g18 body svg,html.g18 body canvas,html.g18 body video{max-width:100%}
+/* v28 · celular deitado: o timer vira um relógio de mesa (mostrador à esquerda, controles à direita) */
+@media (orientation:landscape) and (max-height:540px){
+  html.g18 body[data-view="foco"] #gTop,html.g18 body[data-view="foco"] #gBottom,html.g18 body[data-view="foco"] #gNow,
+  html.g18 body[data-view="foco"] .t-toolbar,html.g18 body[data-view="foco"] #capyRoll{display:none!important}
+  html.g18 body[data-view="foco"]{padding:0!important}
+  html.g18 body[data-view="foco"] main,html.g18 body[data-view="foco"] .wrap,html.g18 body[data-view="foco"] .col{padding:0!important;margin:0!important;max-width:none!important;width:100%!important;min-height:0!important}
+  html.g18 body[data-view="foco"] .panel.timer{
+    display:grid!important;grid-template-columns:auto minmax(220px,1fr);grid-template-rows:1fr auto auto 1fr;
+    grid-template-areas:"ring ." "ring mode" "ring ctl" "ring meta";column-gap:min(7vw,64px);align-items:center;justify-items:center;
+    height:100vh;height:100dvh;width:100%;margin:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;
+    padding:max(12px,env(safe-area-inset-top)) max(28px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(28px,env(safe-area-inset-left))!important}
+  html.g18 body[data-view="foco"] .panel.timer .ring-box{grid-area:ring;width:min(86vh,86dvh,52vw)!important;margin:0!important}
+  html.g18 body[data-view="foco"] .panel.timer .time{font-size:19cqi!important}
+  html.g18 body[data-view="foco"] #g21Mode{grid-area:mode;margin:0 0 14px!important}
+  html.g18 body[data-view="foco"] .panel.timer .controls{grid-area:ctl;margin:0!important}
+  html.g18 body[data-view="foco"] #g21Meta{grid-area:meta;align-self:start;margin:14px 0 0!important;width:auto!important}
+  html.g18 body[data-view="foco"].running #g21Mode{visibility:hidden}
+}
+/* v28.1 · iPad/iPhone: sem arrastar a página para o lado nem "puxar" a borda */
+html,body{overscroll-behavior-x:none;-webkit-text-size-adjust:100%}
+html.g18 body #gTop,html.g18 body #gBottom{max-width:100%}

@@ -1,0 +1,100 @@
+# Gera o app do iPad (CapiFoco.ipa) a cada mudança e publica num "Release" do GitHub.
+# No iPad: SideStore › Fontes › + › https://github.com/<você>/<repositório>/releases/latest/download/sidestore.json
+name: App do iPad
+
+on:
+  push:
+    branches: [main]
+    paths: ["cf/ipad/**", "cf/web/**", ".github/workflows/ipad.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode mais novo do runner
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | grep -v beta | sort -V | tail -1)
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+
+      - name: Ferramentas
+        run: brew install xcodegen
+
+      - name: Lista de arquivos do site (para o app saber a versão)
+        run: python3 tools/manifest.py cf/web
+
+      - name: Gerar projeto
+        working-directory: cf/ipad
+        run: xcodegen generate
+
+      - name: Compilar
+        working-directory: cf/ipad
+        run: |
+          set -o pipefail
+          xcodebuild -project CapiFoco.xcodeproj -target CapiFoco -configuration Release -sdk iphoneos \
+            SYMROOT="$PWD/build" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            MARKETING_VERSION="1.0.${{ github.run_number }}" CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
+            build | tee build.log | grep -E "error:|warning: .*CapiFoco|BUILD (SUCCEEDED|FAILED)" || true
+          test -d build/Release-iphoneos/CapiFoco.app || (tail -80 build.log; exit 1)
+
+      - name: Assinar (ad-hoc, com os grupos do app) e empacotar .ipa
+        working-directory: cf/ipad
+        run: |
+          APP=build/Release-iphoneos/CapiFoco.app
+          codesign -f -s - --entitlements Widget/Widget.entitlements "$APP/PlugIns/CapiFocoWidget.appex"
+          codesign -f -s - --entitlements App/CapiFoco.entitlements "$APP"
+          codesign -d --entitlements - "$APP" | head -20
+          rm -rf Payload && mkdir Payload && cp -R "$APP" Payload/
+          zip -qry CapiFoco.ipa Payload
+          ls -la CapiFoco.ipa
+
+      - name: Fonte do SideStore (atualizações automáticas)
+        working-directory: cf/ipad
+        env:
+          REPO: ${{ github.repository }}
+          RUN: ${{ github.run_number }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import json, os, datetime
+          repo, run, br = os.environ['REPO'], os.environ['RUN'], os.environ['BRANCH']
+          size = os.path.getsize('CapiFoco.ipa')
+          tag = f'ipad-{run}'
+          src = {
+            "name": "CapiFoco", "identifier": "app.capifoco.source", "subtitle": "Foco, tarefas e respiração",
+            "iconURL": f"https://raw.githubusercontent.com/{repo}/{br}/cf/ipad/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+            "tintColor": "007D5A",
+            "apps": [{
+              "name": "CapiFoco", "bundleIdentifier": "app.capifoco.ipad", "developerName": "Douglas",
+              "subtitle": "Pomodoro, Flow, tarefas e Wim Hof", "localizedDescription": "O CapiFoco do Douglas no iPad, com widgets, timer flutuante e avisos.",
+              "iconURL": f"https://raw.githubusercontent.com/{repo}/{br}/cf/ipad/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+              "tintColor": "007D5A", "category": "productivity",
+              "versions": [{
+                "version": f"1.0.{run}", "buildVersion": run, "date": datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'),
+                "size": size, "minOSVersion": "17.0",
+                "downloadURL": f"https://github.com/{repo}/releases/download/{tag}/CapiFoco.ipa",
+                "localizedDescription": f"Versão 1.0.{run}"
+              }],
+              "appPermissions": {"entitlements": ["com.apple.security.application-groups"], "privacy": {}}
+            }],
+            "news": []
+          }
+          json.dump(src, open('sidestore.json', 'w'), ensure_ascii=False, indent=1)
+          PY
+
+      - name: Publicar
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ipad-${{ github.run_number }}
+          name: CapiFoco iPad 1.0.${{ github.run_number }}
+          make_latest: true
+          files: |
+            cf/ipad/CapiFoco.ipa
+            cf/ipad/sidestore.json

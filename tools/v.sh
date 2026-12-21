@@ -1,0 +1,1 @@
+CP=$(ls /tmp/wff/third_party/wff/specification/validator/libs/*.jar | tr '\n' ':'); java -cp "/tmp/vb/classes:$CP" com.samsung.watchface.DWFValidationApplication 2 "$1" 2>&1 | grep -v "^Picked\|Application Version"
