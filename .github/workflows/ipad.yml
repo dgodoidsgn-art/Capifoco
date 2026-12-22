@@ -1,14 +1,15 @@
-# Gera o CapiFoco para Windows a cada mudança e publica num "Release" do GitHub.
-# (PC + relógios: o iPad e o celular ficam no projeto, mas não são mais montados aqui.
-#  O Garmin e o Galaxy Watch são montados no seu PC: VS Code / Android Studio.)
-# Link fixo da última versão:
+# Gera o CapiFoco para Windows e para o celular Android a cada mudança e publica num "Release" do GitHub.
+# (o iPad fica no projeto, mas não é mais montado aqui; o Garmin e o Galaxy Watch são instalados pelo seu PC:
+#  VS Code / Android Studio — o Galaxy Watch só é conferido aqui)
+# Links fixos da última versão:
 #   https://github.com/<você>/<repositório>/releases/latest/download/CapiFoco-Setup.exe
+#   https://github.com/<você>/<repositório>/releases/latest/download/CapiFoco.apk
 name: Apps do CapiFoco
 
 on:
   push:
     branches: [main]
-    paths: ["cf/web/**", "cf/desktop/**", "cf/wear/**", "tools/**", ".github/workflows/**"]
+    paths: ["cf/web/**", "cf/desktop/**", "cf/celular/**", "cf/wear/**", "tools/**", ".github/workflows/**"]
   workflow_dispatch:
 
 permissions:
@@ -58,6 +59,45 @@ jobs:
           name: windows
           path: cf/desktop/capifoco-desktop/CapiFoco-Setup.exe
 
+  android:
+    name: Android
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # Gradle 8.11.1 oficial (não depende do gradle-wrapper.jar do repositório); o SDK do Android já vem no runner
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+          validate-wrappers: false
+
+      - name: Site dentro do app (funciona sem internet)
+        run: |
+          rm -rf cf/celular/app/src/main/assets/site
+          mkdir -p cf/celular/app/src/main/assets
+          cp -R cf/web cf/celular/app/src/main/assets/site
+          python3 tools/manifest.py cf/celular/app/src/main/assets/site
+
+      - name: Compilar APK
+        working-directory: cf/celular
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          gradle --no-daemon assembleRelease \
+            -PcapiCode=$((100 + ${{ github.run_number }})) -PcapiName="2.7.${{ github.run_number }}"
+          cp app/build/outputs/apk/release/app-release.apk CapiFoco.apk
+          ls -la CapiFoco.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: cf/celular/CapiFoco.apk
+
   watch:
     # confere se o app do Galaxy Watch compila (para instalar, use o Android Studio: Run no relógio)
     name: Galaxy Watch
@@ -91,13 +131,15 @@ jobs:
 
   publicar:
     name: Publicar
-    needs: [windows]
+    needs: [windows, android]
+    # publica o que ficou pronto, mesmo se um dos dois falhar
+    if: ${{ !cancelled() && (needs.windows.result == 'success' || needs.android.result == 'success') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: windows
           path: out
+          merge-multiple: true
 
       - run: ls -la out
 
@@ -106,7 +148,11 @@ jobs:
           tag_name: v${{ github.run_number }}
           name: CapiFoco ${{ github.run_number }}
           make_latest: true
+          fail_on_unmatched_files: false
           body: |
             **Windows:** baixe e rode o CapiFoco-Setup.exe (instala por cima da versão anterior).
+            **Celular (POCO F7):** abra o CapiFoco.apk no celular e instale.
+            Resultado: Windows ${{ needs.windows.result }} · Android ${{ needs.android.result }}
           files: |
             out/CapiFoco-Setup.exe
+            out/CapiFoco.apk

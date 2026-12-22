@@ -49,7 +49,7 @@ C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Glance_mc_16_26_37
         symbol [ dc %tmp.4 18 8 10 ];
         symbol [ setColor %tmp.5 18 11 19 ];
         %tmp.5 = getv function %tmp.4 :setColor;
-        %tmp.6 = 0x38A171;
+        %tmp.6 = 0x00AA55;
         symbol [ Graphics %tmp.7 18 30 38 ];
         %tmp.7 = getm $.Toybox.Graphics;
         symbol [ COLOR_TRANSPARENT %tmp.8 18 39 56 ];
