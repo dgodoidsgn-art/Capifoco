@@ -84,7 +84,8 @@ function tst(){
   const r=Math.max(0,remaining()),d=T.duration||1;
   return {flow:false,running:!!T.running,mode:T.mode,secs:Math.ceil(r/1000),frac:Math.max(0,Math.min(1,r/d)),dur:d,label:MODES[T.mode]||'Foco',sub:'de '+mmss(d/1000),started:r<d-1500}}
 function curId(){try{if(typeof FL!=='undefined'&&FL.on)return flCur();return ok()&&T.taskId&&tasks[T.taskId]&&!doneNow(tasks[T.taskId])?T.taskId:null}catch(e){return null}}
-function catOf(t){const c=t&&t.cat?cats().find(x=>x.id===t.cat):null;return c?c.n:''}
+const catName=c=>c?(c.name||c.n||''):'';   // as categorias do app guardam o nome em "name"
+function catOf(t){const c=t&&t.cat?cats().find(x=>x.id===t.cat):null;return catName(c)}
 function iconOf(t){const s=((catOf(t)||'')+' '+(t.title||'')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   if(/apresent|slide|deck|pitch/.test(s))return 'slide';if(/you ?tube|video|canal|thumb|roteiro|edic/.test(s))return 'video';
   if(/estud|leitur|livro|curso|aula|ler /.test(s))return 'book';if(/atend|client|mensag|e-?mail|whats|workana|fiverr|upwork|responder/.test(s))return 'msg';
@@ -249,7 +250,7 @@ function repData(){const src=srcDays(),td=new Date(now());td.setHours(0,0,0,0);c
   const last21=[];for(let i=20;i>=0;i--){const d=new Date(td);d.setDate(td.getDate()-i);const key=dayKey(d);last21.push({d,key,v:dayMin(key,src)})}
   const tot=last21.reduce((a,x)=>a+x.v,0);let full=0;const catM={},hrs=new Array(24).fill(0);
   last21.forEach(x=>{const dd=src[x.key];if(!dd)return;Object.values(dd.sessions||{}).forEach(s=>{if(s.full||(s.full===undefined&&s.min>=S.focus))full++;
-    const cn=s.cat?((cats().find(c=>c.id===s.cat)||{}).n||'Outros'):(s.taskId&&tasks[s.taskId]&&catOf(tasks[s.taskId]))||'Sem categoria';catM[cn]=(catM[cn]||0)+(s.min||0);
+    const cn=s.cat?(catName(cats().find(c=>c.id===s.cat))||'Outros'):(s.taskId&&tasks[s.taskId]&&catOf(tasks[s.taskId]))||'Sem categoria';catM[cn]=(catM[cn]||0)+(s.min||0);
     let left=s.min||0,end=new Date(s.at||0);while(left>0&&s.at){const h=end.getHours(),m0=end.getMinutes()+end.getSeconds()/60;const take=Math.min(left,m0||60);hrs[h]+=take;left-=take;end=new Date(end.getTime()-take*60000)}})});
   const past=cells.filter(c=>!c.fut&&!c.isT);const wk=past.filter(c=>c.w<5&&c.v>0);const avg=wk.length?wk.reduce((a,c)=>a+c.v,0)/wk.length:0;
   const byW=[0,1,2,3,4,5,6].map(w=>{const a=past.filter(c=>c.w===w);return a.length?a.reduce((p,c)=>p+c.v,0)/a.length:0});const bw=byW.indexOf(Math.max(...byW));
@@ -483,7 +484,7 @@ function openSheet(id){closePop();if(A.sheet){closeSheet(true)}A.sheet='task';co
   const d=t&&!isRep(t)?dueOf(t):null;SH.due=!t||!d||d===todayK()?'hoje':d===plusDays(1)?'amanha':'data';if(SH.due==='data')SH.date=d;SH.rep=t&&isRep(t)?t.repeat:'none';
   const sc=D.createElement('button');sc.className='scrim';sc.dataset.a='closesheet';sc.setAttribute('aria-label','Fechar');const s=D.createElement('div');s.className='sheet cd';s.setAttribute('role','dialog');s.setAttribute('aria-label',t?'Editar tarefa':'Nova tarefa');
   s.innerHTML='<h2>'+(t?'Editar tarefa':'Nova tarefa')+'</h2><div class="inw"><input data-title placeholder="O que você vai fazer?" aria-label="Nome da tarefa" enterkeyhint="done"></div>'+
-   (cats().length?'<p class="lbl">Categoria</p><div class="cats" data-cats>'+cats().map(c=>'<button class="cat" data-cat="'+esc(c.id)+'">'+sv(iconOf({title:'',cat:c.id}))+esc(c.n)+'</button>').join('')+'</div>':'')+
+   (cats().length?'<p class="lbl">Categoria</p><div class="cats" data-cats>'+cats().map(c=>'<button class="cat" data-cat="'+esc(c.id)+'">'+sv(iconOf({title:'',cat:c.id}))+esc(catName(c))+'</button>').join('')+'</div>':'')+
    '<p class="lbl">Repetir</p><div class="cats" data-reps>'+Object.keys(REPS).map(k=>'<button class="cat" data-rep="'+k+'">'+REPS[k]+'</button>').join('')+'</div>'+
    '<div data-whenwrap><p class="lbl">Quando</p><div class="cats" data-dues><button class="cat" data-due="hoje">Hoje</button><button class="cat" data-due="amanha">Amanhã</button><label class="cat" data-due="data">Data <input type="date" data-date></label></div></div>'+
    '<div class="pomrow"><span>Pomodoros</span><div class="step"><button data-a="estm" aria-label="Menos um pomodoro">'+sv('minus')+'</button><b class="num" data-est></b><button data-a="estp" aria-label="Mais um pomodoro">'+sv('plus')+'</button></div></div>'+
@@ -592,6 +593,10 @@ addEventListener('keydown',e=>{if(A.tab!=='breath'||A.sheet||A.pop||HTML.classLi
   if(e.code==='Space'){e.preventDefault();e.stopImmediatePropagation();bTap();return}
   if((e.key==='p'||e.key==='P')&&brOn()){e.preventDefault();B.pz?bResume():bPause();return}
   if(e.key==='Escape'&&brOn()){e.preventDefault();e.stopImmediatePropagation();bStopTap(true)}},true);
+/* digitando num campo da tela nova (ou com uma folha/painel aberto), as teclas não chegam aos atalhos antigos
+   (espaço = iniciar/pausar, N, F…): por causa da camada isolada, eles achavam que o foco não estava num campo */
+host.addEventListener('keydown',e=>{const t=(e.composedPath&&e.composedPath()[0])||e.target;
+  if(A.sheet||A.pop||(t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName||'')||t.isContentEditable)))e.stopPropagation()});
 root.addEventListener('focusout',e=>{if(e.target.matches('[data-q]')&&!A.q.trim())setTimeout(()=>{if(!A.q.trim())$a('.srch').classList.remove('open')},120)});
 function quickAdd(){const i=R.quick;if(!i)return;const v=i.value.trim();if(!v){shake(R.addbar);return}if(A.filter!=='hoje'&&A.filter!=='amanha'){A.filter='hoje'}
   const id=addTask(v,{due:A.filter==='amanha'?plusDays(1):null});i.value='';toast30(isFuture(tasks[id])?'Agendada para '+dueLabel(tasks[id]).txt.toLowerCase():'Tarefa adicionada');updTasks()}
