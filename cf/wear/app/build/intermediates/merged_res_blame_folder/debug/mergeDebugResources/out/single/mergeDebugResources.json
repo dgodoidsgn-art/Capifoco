@@ -1,0 +1,66 @@
+[
+    {
+        "merged": "app.capifoco.wear.app-debug-67:/mipmap-mdpi_ic_launcher.png.flat",
+        "source": "app.capifoco.wear.app-main-69:/mipmap-mdpi/ic_launcher.png"
+    },
+    {
+        "merged": "app.capifoco.wear.app-debug-67:/mipmap-hdpi_ic_launcher.png.flat",
+        "source": "app.capifoco.wear.app-main-69:/mipmap-hdpi/ic_launcher.png"
+    },
+    {
+        "merged": "app.capifoco.wear.app-debug-67:/drawable-nodpi_tile_preview.png.flat",
+        "source": "app.capifoco.wear.app-main-69:/drawable-nodpi/tile_preview.png"
+    },
+    {
+        "merged": "app.capifoco.wear.app-debug-67:/mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "app.capifoco.wear.app-main-69:/mipmap-xhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "app.capifoco.wear.app-debug-67:/drawable_ic_logo_blue.xml.flat",
+        "source": "app.capifoco.wear.app-main-69:/drawable/ic_logo_blue.xml"
+    },
+    {
+        "merged": "app.capifoco.wear.app-debug-67:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "app.capifoco.wear.app-main-69:/mipmap-xxxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "app.capifoco.wear.app-debug-67:/font_poppins_medium.ttf.flat",
+        "source": "app.capifoco.wear.app-main-69:/font/poppins_medium.ttf"
+    },
+    {
+        "merged": "app.capifoco.wear.app-debug-67:/drawable_ic_breath_blue.xml.flat",
+        "source": "app.capifoco.wear.app-main-69:/drawable/ic_breath_blue.xml"
+    },
+    {
+        "merged": "app.capifoco.wear.app-debug-67:/drawable_ic_logo.xml.flat",
+        "source": "app.capifoco.wear.app-main-69:/drawable/ic_logo.xml"
+    },
+    {
+        "merged": "app.capifoco.wear.app-debug-67:/font_poppins_regular.ttf.flat",
+        "source": "app.capifoco.wear.app-main-69:/font/poppins_regular.ttf"
+    },
+    {
+        "merged": "app.capifoco.wear.app-debug-67:/font_intertight_regular.ttf.flat",
+        "source": "app.capifoco.wear.app-main-69:/font/intertight_regular.ttf"
+    },
+    {
+        "merged": "app.capifoco.wear.app-debug-67:/font_poppins_semibold.ttf.flat",
+        "source": "app.capifoco.wear.app-main-69:/font/poppins_semibold.ttf"
+    },
+    {
+        "merged": "app.capifoco.wear.app-debug-67:/font_intertight_medium.ttf.flat",
+        "source": "app.capifoco.wear.app-main-69:/font/intertight_medium.ttf"
+    },
+    {
+        "merged": "app.capifoco.wear.app-debug-67:/drawable_ic_stat.xml.flat",
+        "source": "app.capifoco.wear.app-main-69:/drawable/ic_stat.xml"
+    },
+    {
+        "merged": "app.capifoco.wear.app-debug-67:/font_intertight_semibold.ttf.flat",
+        "source": "app.capifoco.wear.app-main-69:/font/intertight_semibold.ttf"
+    },
+    {
+        "merged": "app.capifoco.wear.app-debug-67:/mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "app.capifoco.wear.app-main-69:/mipmap-xxhdpi/ic_launcher.png"
+    }
+]

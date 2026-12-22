@@ -117,7 +117,7 @@ function mkRow(id,opt){const r=D.createElement('div');r.className='row';r.datase
 function updRow(r,id){const t=tasks[id];if(!t)return;const done=doneNow(t),cur=!done&&curId()===id,st=tst();
   const ic=iconOf(t);if(r.dataset.ic!==ic){r.dataset.ic=ic;r.querySelector('.chip svg').innerHTML=I[ic]}
   const nm=r.querySelector('.nm');if(nm.textContent!==t.title)nm.textContent=t.title;
-  const s=taskStats(t,id),est=t.est||1,cn=catOf(t);let sub=(s.count?s.count+' de '+est:est)+' pomodoro'+(est>1?'s':'')+(cn?' · '+cn:'');
+  const s=taskStats(t,id),est=t.est||1,cn=catOf(t);let sub=(s.count?s.count+' de '+est:est)+' pomodoro'+(est>1?'s':'')+(cn?' · '+cn:'')+(isRep(t)?' · '+(REPS[t.repeat]||'repete').toLowerCase():'');
   if(A.tab==='tasks'&&!done){const d=dueOf(t);if(d&&d!==todayK())sub+=' · '+dueLabel(t).txt}
   const sm=r.querySelector('.rt small');if(sm.textContent!==sub)sm.textContent=sub;
   r.classList.toggle('done',done);r.classList.toggle('cur',cur);r.querySelector('.ck').setAttribute('aria-label',done?'Desmarcar tarefa':'Concluir tarefa');
@@ -477,32 +477,39 @@ function updPop(){const p=layer.querySelector('.pop');if(!p||A.pop!=='snd')retur
   const si=[60,180,420].indexOf(SND.step);p.querySelector('[data-steps] .sth').style.transform='translateX('+si*100+'%)';p.querySelectorAll('[data-step]').forEach(b=>b.classList.toggle('on',+b.dataset.step===SND.step));
   const bi=['none','brown','rain','stream'].indexOf(SND.bed);p.querySelector('[data-beds] .sth').style.transform='translate('+(bi%2)*100+'%,'+Math.floor(bi/2)*100+'%)';p.querySelectorAll('[data-bed]').forEach(b=>b.classList.toggle('on',b.dataset.bed===SND.bed));
   const v=p.querySelector('[data-vol]');v.style.backgroundSize=SND.vol+'% 100%, 100% 100%'}
-const SH={id:null,cat:null,est:1,due:'hoje',date:'',shake:0,del:0};
+const SH={id:null,cat:null,est:1,due:'hoje',date:'',rep:'none',shake:0,del:0};
+const REPS={none:'Não',daily:'Todo dia',weekdays:'Seg a sex',monsat:'Seg a sáb'};
 function openSheet(id){closePop();if(A.sheet){closeSheet(true)}A.sheet='task';const t=id&&tasks[id];Object.assign(SH,{id:id||null,cat:t?t.cat||null:(S.lastCat||null),est:t?t.est||1:1,del:0,date:''});
-  const d=t?dueOf(t):null;SH.due=!t||!d||d===todayK()?'hoje':d===plusDays(1)?'amanha':'data';if(SH.due==='data')SH.date=d;if(t&&isRep(t))SH.due='rep';
+  const d=t&&!isRep(t)?dueOf(t):null;SH.due=!t||!d||d===todayK()?'hoje':d===plusDays(1)?'amanha':'data';if(SH.due==='data')SH.date=d;SH.rep=t&&isRep(t)?t.repeat:'none';
   const sc=D.createElement('button');sc.className='scrim';sc.dataset.a='closesheet';sc.setAttribute('aria-label','Fechar');const s=D.createElement('div');s.className='sheet cd';s.setAttribute('role','dialog');s.setAttribute('aria-label',t?'Editar tarefa':'Nova tarefa');
   s.innerHTML='<h2>'+(t?'Editar tarefa':'Nova tarefa')+'</h2><div class="inw"><input data-title placeholder="O que você vai fazer?" aria-label="Nome da tarefa" enterkeyhint="done"></div>'+
    (cats().length?'<p class="lbl">Categoria</p><div class="cats" data-cats>'+cats().map(c=>'<button class="cat" data-cat="'+esc(c.id)+'">'+sv(iconOf({title:'',cat:c.id}))+esc(c.n)+'</button>').join('')+'</div>':'')+
-   (SH.due==='rep'?'':'<p class="lbl">Quando</p><div class="cats" data-dues><button class="cat" data-due="hoje">Hoje</button><button class="cat" data-due="amanha">Amanhã</button><label class="cat" data-due="data">Data <input type="date" data-date></label></div>')+
+   '<p class="lbl">Repetir</p><div class="cats" data-reps>'+Object.keys(REPS).map(k=>'<button class="cat" data-rep="'+k+'">'+REPS[k]+'</button>').join('')+'</div>'+
+   '<div data-whenwrap><p class="lbl">Quando</p><div class="cats" data-dues><button class="cat" data-due="hoje">Hoje</button><button class="cat" data-due="amanha">Amanhã</button><label class="cat" data-due="data">Data <input type="date" data-date></label></div></div>'+
    '<div class="pomrow"><span>Pomodoros</span><div class="step"><button data-a="estm" aria-label="Menos um pomodoro">'+sv('minus')+'</button><b class="num" data-est></b><button data-a="estp" aria-label="Mais um pomodoro">'+sv('plus')+'</button></div></div>'+
    '<div class="sbtns">'+(t?'<button class="delb" data-a="del">Excluir</button>':'')+'<button class="ghostb" data-a="closesheet">Cancelar</button><button class="cta sm" data-a="save">'+(t?'Salvar':'Adicionar')+'</button></div>';
   layer.append(sc,s);const inp=s.querySelector('[data-title]');inp.value=t?t.title:'';if(SH.date)s.querySelector('[data-date]').value=SH.date;updSheet();
   if(!t||!('ontouchstart' in window))setTimeout(()=>{try{inp.focus({preventScroll:true})}catch(e){}},360);upd()}
 function updSheet(){const s=layer.querySelector('.sheet');if(!s)return;s.querySelectorAll('[data-cat]').forEach(b=>b.classList.toggle('on',b.dataset.cat===SH.cat));
   s.querySelectorAll('[data-due]').forEach(b=>b.classList.toggle('on',b.dataset.due===SH.due));odo(s.querySelector('[data-est]'),String(SH.est));
+  s.querySelectorAll('[data-rep]').forEach(b=>b.classList.toggle('on',b.dataset.rep===SH.rep));const ww=s.querySelector('[data-whenwrap]');if(ww)ww.hidden=SH.rep!=='none';
   const db=s.querySelector('[data-a="del"]');if(db)db.textContent=SH.del?'Toque de novo para excluir':'Excluir'}
 function closeSheet(now){const s=layer.querySelector('.sheet'),sc=layer.querySelector('.scrim:not(.clear)');A.sheet=null;if(!s){upd();return}
   if(now||RM()){s.remove();sc&&sc.remove()}else{s.classList.add('out');sc&&sc.classList.add('out');setTimeout(()=>{s.remove();sc&&sc.remove()},250)}upd()}
 function shake(el){if(!el||RM())return;SH.shake++;el.classList.remove('shA','shB');void el.offsetWidth;el.classList.add(SH.shake%2?'shA':'shB')}
 function nextNum(){const n=Object.values(tasks).filter(t=>!isRep(t)&&(dueOf(t)===todayK())).length+1;return P2(n)}
 function saveSheet(){const s=layer.querySelector('.sheet');if(!s)return;const inp=s.querySelector('[data-title]');let v=inp.value.trim();if(!v){shake(inp.parentNode);return}
-  let due=SH.due==='hoje'?todayK():SH.due==='amanha'?plusDays(1):SH.due==='data'?(s.querySelector('[data-date]').value||todayK()):null;
-  if(SH.id&&tasks[SH.id]){const t=tasks[SH.id],p={};if(t.title!==v)p.title=v;if((t.est||1)!==SH.est)p.est=SH.est;if((t.cat||null)!==SH.cat)p.cat=SH.cat;if(!isRep(t)&&due&&t.due!==due)p.due=due;
+  const rp=SH.rep||'none';
+  let due=rp!=='none'?null:SH.due==='hoje'?todayK():SH.due==='amanha'?plusDays(1):SH.due==='data'?(s.querySelector('[data-date]').value||todayK()):todayK();
+  if(SH.id&&tasks[SH.id]){const t=tasks[SH.id],p={};if(t.title!==v)p.title=v;if((t.est||1)!==SH.est)p.est=SH.est;if((t.cat||null)!==SH.cat)p.cat=SH.cat;
+    if((t.repeat||'none')!==rp){p.repeat=rp;p.due=due;if(rp!=='none'){p.done=false;p.doneAt=0}}else if(rp==='none'&&due&&t.due!==due)p.due=due;
     if(Object.keys(p).length){Object.assign(t,p);patchTask(SH.id,p);render()}closeSheet();toast30('Tarefa salva');return}
-  const id=addTask(v,{cat:SH.cat,est:SH.est,due});try{if(SH.cat){S.lastCat=SH.cat}}catch(e){}closeSheet();toast30(isFuture(tasks[id])?'Agendada para '+dueLabel(tasks[id]).txt.toLowerCase():'Tarefa adicionada')}
-function addTask(v0,o){o=o||{};let Q={};try{Q=parseQuick(v0)||{}}catch(e){}let v=(Q.title||v0).trim();if(!/^\d+\s*[-–.]/.test(v))v=nextNum()+'- '+v;
+  const id=addTask(v,{cat:SH.cat,est:SH.est,due,repeat:rp});try{if(SH.cat){S.lastCat=SH.cat}}catch(e){}closeSheet();
+  toast30(rp!=='none'?'Tarefa repetida: '+REPS[rp].toLowerCase():isFuture(tasks[id])?'Agendada para '+dueLabel(tasks[id]).txt.toLowerCase():'Tarefa adicionada')}
+function addTask(v0,o){o=o||{};let Q={};try{Q=parseQuick(v0)||{}}catch(e){}let v=(Q.title||v0).trim();const rp=o.repeat&&o.repeat!=='none'?o.repeat:'none';
+  if(rp==='none'&&!/^\d+\s*[-–.]/.test(v))v=nextNum()+'- '+v;   // tarefa que se repete não ganha número (ela volta todo dia)
   const id=uidGen('t'),mx=Object.values(tasks).reduce((a,t)=>Math.max(a,ord(t)),0);
-  tasks[id]={title:v,est:o.est||Q.est||1,done:false,createdAt:now(),order:Math.max(mx,now())+1000,cat:o.cat||null,repeat:'none',due:o.due||Q.due||todayK(),doneDays:{},poms:{}};
+  tasks[id]={title:v,est:o.est||Q.est||1,done:false,createdAt:now(),order:Math.max(mx,now())+1000,cat:o.cat||null,repeat:rp,due:rp!=='none'?null:(o.due||Q.due||todayK()),doneDays:{},poms:{}};
   createTask(id);A.fresh=id;setTimeout(()=>{A.fresh=null},1500);if(!isFuture(tasks[id])&&ok()&&!T.taskId&&!T.running)putTimer({...T,taskId:id});else render();haptic('success');return id}
 function delTask(){const id=SH.id,t=tasks[id];if(!t)return;if(!SH.del){SH.del=1;updSheet();return}if(ok()&&T.taskId===id)putTimer({...T,taskId:null});removeTask(id);closeSheet();toast30('“'+t.title+'” excluída')}
 function wcode(){toast30('Gerando código…');Promise.resolve(window.__capiWidgetCode&&window.__capiWidgetCode()).then(c=>{if(!c){toast30('Entre na sua conta primeiro');return}
@@ -529,6 +536,7 @@ root.addEventListener('click',e=>{const tb=e.target.closest('.ni[data-tab]');if(
     else if(k==='pip'){try{window.CapiIOS.pip()}catch(_){}}else if(k==='wcode')wcode();else if(k==='mini'){try{window.capiDesktop.showMini()}catch(_){}}return}
   const pq=e.target.closest('[data-phq]');if(pq){if(e.target.tagName==='INPUT'){FQ.q='data'}else{FQ.q=pq.dataset.phq;if(FQ.q==='data'){const di=pq.querySelector('input');try{di.showPicker&&di.showPicker()}catch(_){di.focus()}}}updPhq(pq.closest('[data-phqs]'));haptic('tick');return}
   const cat=e.target.closest('[data-cat]');if(cat){SH.cat=SH.cat===cat.dataset.cat?null:cat.dataset.cat;updSheet();return}
+  const rpb=e.target.closest('[data-rep]');if(rpb){SH.rep=rpb.dataset.rep;updSheet();haptic('tick');return}
   const due=e.target.closest('[data-due]');if(due&&e.target.tagName!=='INPUT'){SH.due=due.dataset.due;if(SH.due==='data'){const di=due.querySelector('input');try{di.showPicker&&di.showPicker()}catch(_){di.focus()}}updSheet();return}
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,row=b.closest('.row[data-id]'),id=row&&row.dataset.id;
   switch(a){

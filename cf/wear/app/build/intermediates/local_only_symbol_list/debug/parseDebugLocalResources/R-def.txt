@@ -1,0 +1,15 @@
+R_DEF: Internal format may change without notice
+local
+drawable ic_breath_blue
+drawable ic_logo
+drawable ic_logo_blue
+drawable ic_stat
+drawable tile_preview
+font intertight_medium
+font intertight_regular
+font intertight_semibold
+font poppins_medium
+font poppins_regular
+font poppins_semibold
+mipmap ic_launcher
+string app_name
