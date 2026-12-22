@@ -1,0 +1,1452 @@
+[ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [ActivityMonitor,1,14,29]; ]
+import Toybox.ActivityMonitor;
+[ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [Application,2,14,25]; ]
+import Toybox.Application;
+[ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc"; @line = 3; @symbol_importdef<0> = [Toybox,3,7,13]; @symbol_importdef<1> = [Background,3,14,24]; ]
+import Toybox.Background;
+[ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc"; @line = 4; @symbol_importdef<0> = [Toybox,4,7,13]; @symbol_importdef<1> = [Communications,4,14,28]; ]
+import Toybox.Communications;
+[ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc"; @line = 5; @symbol_importdef<0> = [Toybox,5,7,13]; @symbol_importdef<1> = [Lang,5,14,18]; ]
+import Toybox.Lang;
+[ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc"; @line = 6; @symbol_importdef<0> = [Toybox,6,7,13]; @symbol_importdef<1> = [System,6,14,20]; ]
+import Toybox.System;
+[ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc"; @line = 7; @symbol_importdef<0> = [Toybox,7,7,13]; @symbol_importdef<1> = [SensorHistory,7,14,27]; ]
+import Toybox.SensorHistory;
+[ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc"; @line = 8; @symbol_importdef<0> = [Toybox,8,7,13]; @symbol_importdef<1> = [Time,8,14,18]; ]
+import Toybox.Time;
+[ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc"; @line = 9; @symbol_importdef<0> = [Toybox,9,7,13]; @symbol_importdef<1> = [Time,9,14,18]; @symbol_importdef<2> = [Gregorian,9,19,28]; ]
+import Toybox.Time.Gregorian;
+[ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc"; @line = 10; @symbol_importdef<0> = [Toybox,10,7,13]; @symbol_importdef<1> = [UserProfile,10,14,25]; ]
+import Toybox.UserProfile;
+[ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc"; @line = 15; background = true; @symbol_moduledef = [Bg,15,7,9]; ]
+module Bg {
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc"; @line = 15; ]
+    <init> {
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc"; @line = 16; @position = 10; @symbol_constdef = [EVERY,16,10,15]; ]
+    const EVERY = 300;
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc"; @line = 19; @symbol_functiondef = [schedule,19,13,21]; @symbol_param<0> = [running,19,22,29]; @symbol_param<1> = [left,19,31,35]; ]
+    function schedule(running, left) {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_19_37_33_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 20 8 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_20_8_20_49_if_stmt:
+        symbol [ Toybox %tmp.2 20 14 20 ];
+        %tmp.2 = getv ? :Toybox;
+        %tmp.4 = const :Background;
+        symbol [ Background %tmp.4 20 26 36 const ];
+        %tmp.5 = canhazplz %tmp.2 %tmp.4;
+        %tmp.6 = not %tmp.5;
+        bf %tmp.6 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_20_8_20_49_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_20_8_20_49_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_20_39_20_49_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 20 41 ]
+        ret ?;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_20_39_20_49_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_20_8_20_49_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_20_8_20_49_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 21 8 ]
+        try @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_21_8_32_22_beginTry @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_21_8_32_22_endTry @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_21_8_32_22_catch @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_21_8_32_22_finally;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_21_8_32_22_beginTry:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_21_12_32_8_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 22 12 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_21_12_32_8_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_21_12_32_8_stop" ]
+        %now.1 = local;
+        symbol [ now %now.1 22 16 19 ];
+        symbol [ Time %tmp.7 22 22 26 ];
+        %tmp.7 = getm $.Toybox.Time;
+        symbol [ now %tmp.8 22 27 30 ];
+        %tmp.8 = getv function %tmp.7 :now;
+        %tmp.9 = invoke %tmp.7 %tmp.8();
+        symbol [ value %tmp.10 22 33 38 ];
+        %tmp.10 = getv function %tmp.9 :value;
+        %tmp.11 = invoke %tmp.9 %tmp.10();
+        lputv %now.1 %tmp.11;
+        symbol [ now %now.1 22 16 19 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 23 12 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_21_12_32_8_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_21_12_32_8_stop" ]
+        %at.2 = local;
+        symbol [ at %at.2 23 16 18 ];
+        %tmp.12 = lgetv %now.1;
+        symbol [ now %tmp.12 23 21 24 ];
+        symbol [ EVERY %tmp.14 23 27 32 ];
+        %tmp.14 = getv ? :EVERY;
+        %tmp.15 = add %tmp.12 %tmp.14;
+        lputv %at.2 %tmp.15;
+        symbol [ at %at.2 23 16 18 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 24 12 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_24_12_27_12_if_stmt:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_24_16_24_34_begin:
+        %tmp.16 = lgetv %running;
+        symbol [ running %tmp.16 24 16 23 ];
+        bf %tmp.16 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_24_12_27_12_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_24_27_24_34_true:
+        %tmp.17 = lgetv %left;
+        symbol [ left %tmp.17 24 27 31 ];
+        %tmp.18 = 0;
+        %tmp.19 = gt %tmp.17 %tmp.18;
+        push %tmp.19;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_24_27_24_34_end:
+        %tmp.20 = phi [%tmp.16 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_24_16_24_34_begin] [%tmp.19 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_24_27_24_34_true] [%tmp.20 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_24_27_24_34_end];
+        bf %tmp.20 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_24_12_27_12_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_24_12_27_12_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_24_37_27_12_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 25 16 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_24_37_27_12_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_24_37_27_12_stop" ]
+        %n.3 = local;
+        symbol [ n %n.3 25 20 21 ];
+        %tmp.21 = lgetv %left;
+        symbol [ left %tmp.21 25 25 29 ];
+        %tmp.22 = 1;
+        %tmp.23 = sub %tmp.21 %tmp.22;
+        symbol [ EVERY %tmp.25 25 37 42 ];
+        %tmp.25 = getv ? :EVERY;
+        %tmp.26 = div %tmp.23 %tmp.25;
+        lputv %n.3 %tmp.26;
+        symbol [ n %n.3 25 20 21 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 26 16 ]
+        %tmp.27 = lgetv %now.1;
+        symbol [ now %tmp.27 26 21 24 ];
+        %tmp.28 = lgetv %left;
+        symbol [ left %tmp.28 26 27 31 ];
+        %tmp.29 = add %tmp.27 %tmp.28;
+        %tmp.30 = lgetv %n.3;
+        symbol [ n %tmp.30 26 34 35 ];
+        symbol [ EVERY %tmp.32 26 38 43 ];
+        %tmp.32 = getv ? :EVERY;
+        %tmp.33 = mul %tmp.30 %tmp.32;
+        %tmp.34 = sub %tmp.29 %tmp.33;
+        %tmp.35 = 2;
+        %tmp.36 = add %tmp.34 %tmp.35;
+        lputv %at.2 %tmp.36;
+        symbol [ at %at.2 26 16 18 ];
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_24_37_27_12_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_24_12_27_12_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_24_12_27_12_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 29 12 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_21_12_32_8_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_21_12_32_8_stop" ]
+        %last.4 = local;
+        symbol [ last %last.4 29 16 20 ];
+        symbol [ Background %tmp.37 29 23 33 ];
+        %tmp.37 = getm $.Toybox.Background;
+        symbol [ getLastTemporalEventTime %tmp.38 29 34 58 ];
+        %tmp.38 = getv function %tmp.37 :getLastTemporalEventTime;
+        %tmp.39 = invoke %tmp.37 %tmp.38();
+        lputv %last.4 %tmp.39;
+        symbol [ last %last.4 29 16 20 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 30 12 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_30_12_30_96_if_stmt:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_30_16_30_60_begin:
+        %tmp.40 = lgetv %last.4;
+        symbol [ last %tmp.40 30 16 20 ];
+        %tmp.41 = null;
+        %tmp.42 = ne %tmp.40 %tmp.41;
+        bf %tmp.42 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_30_12_30_96_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_30_32_30_60_true:
+        %tmp.43 = lgetv %at.2;
+        symbol [ at %tmp.43 30 32 34 ];
+        %tmp.44 = lgetv %last.4;
+        symbol [ last %tmp.44 30 37 41 ];
+        %tmp.45 = as %tmp.44 { (!Null) };
+        symbol [ value %tmp.46 30 42 47 ];
+        %tmp.46 = getv function %tmp.45 :value;
+        %tmp.47 = invoke %tmp.45 %tmp.46();
+        symbol [ EVERY %tmp.49 30 52 57 ];
+        %tmp.49 = getv ? :EVERY;
+        %tmp.50 = add %tmp.47 %tmp.49;
+        %tmp.51 = 1;
+        %tmp.52 = add %tmp.50 %tmp.51;
+        %tmp.53 = lt %tmp.43 %tmp.52;
+        push %tmp.53;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_30_32_30_60_end:
+        %tmp.54 = phi [%tmp.42 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_30_16_30_60_begin] [%tmp.53 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_30_32_30_60_true] [%tmp.54 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_30_32_30_60_end];
+        bf %tmp.54 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_30_12_30_96_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_30_12_30_96_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_30_63_30_96_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 30 65 ]
+        %tmp.55 = lgetv %last.4;
+        symbol [ last %tmp.55 30 70 74 ];
+        %tmp.56 = as %tmp.55 { (!Null) };
+        symbol [ value %tmp.57 30 75 80 ];
+        %tmp.57 = getv function %tmp.56 :value;
+        %tmp.58 = invoke %tmp.56 %tmp.57();
+        symbol [ EVERY %tmp.60 30 85 90 ];
+        %tmp.60 = getv ? :EVERY;
+        %tmp.61 = add %tmp.58 %tmp.60;
+        %tmp.62 = 1;
+        %tmp.63 = add %tmp.61 %tmp.62;
+        lputv %at.2 %tmp.63;
+        symbol [ at %at.2 30 65 67 ];
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_30_63_30_96_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_30_12_30_96_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_30_12_30_96_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 31 12 ]
+        symbol [ Background %tmp.64 31 12 22 ];
+        %tmp.64 = getm $.Toybox.Background;
+        symbol [ registerForTemporalEvent %tmp.65 31 23 47 ];
+        %tmp.65 = getv function %tmp.64 :registerForTemporalEvent;
+        symbol [ Time %tmp.68 31 52 56 ];
+        %tmp.68 = getm $.Toybox.Time;
+        symbol [ Moment %tmp.69 31 57 63 ];
+        %tmp.69 = getv function ? %tmp.68 :Moment;
+        %tmp.70 = lgetv %at.2;
+        symbol [ at %tmp.70 31 64 66 ];
+        %tmp.66 = newc %tmp.69 (%tmp.70);
+        invoke %tmp.64 %tmp.65(%tmp.66);
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_21_12_32_8_stop:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_21_8_32_22_endTry:
+        jsr @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_21_8_32_22_finally;
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_21_8_32_22_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_21_8_32_22_catch:
+        %tmp.71 = exception;
+        push %tmp.71;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 32 10 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_21_8_32_22_catch" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_32_10_32_22_end" ]
+        %e.5 = local;
+        symbol [ e %e.5 32 17 18 ];
+        %tmp.72 = dup %tmp.71;
+        lputv %e.5 %tmp.72;
+        symbol [ e %e.5 32 17 18 ];
+        jsr @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_21_8_32_22_finally;
+        pop;
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_21_8_32_22_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_32_10_32_22_end:
+        try @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_21_8_32_22_catch @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_32_10_32_22_end @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_32_10_32_22_end @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_21_8_32_22_finally;
+        jsr @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_21_8_32_22_finally;
+        throw %tmp.71;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_21_8_32_22_finally:
+        jsrret;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_21_8_32_22_end:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_19_37_33_4_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc"; @line = 36; @symbol_functiondef = [glance,36,13,19]; @symbol_param<0> = [t,36,20,21]; ]
+    function glance(t) {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_36_23_42_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 37 8 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_36_23_42_4_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_36_23_42_4_stop" ]
+        %left.1 = local;
+        symbol [ left %left.1 37 12 16 ];
+        %tmp.1 = lgetv %t;
+        symbol [ t %tmp.1 37 19 20 ];
+        %tmp.2 = "left";
+        %tmp.3 = agetv %tmp.1 %tmp.2;
+        lputv %left.1 %tmp.3;
+        symbol [ left %left.1 37 12 16 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 38 8 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_38_8_38_38_if_stmt:
+        %tmp.4 = lgetv %left.1;
+        symbol [ left %tmp.4 38 12 16 ];
+        %tmp.5 = null;
+        %tmp.6 = eq %tmp.4 %tmp.5;
+        bf %tmp.6 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_38_8_38_38_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_38_8_38_38_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_38_26_38_38_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 38 28 ]
+        %tmp.7 = 0;
+        lputv %left.1 %tmp.7;
+        symbol [ left %left.1 38 28 32 ];
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_38_26_38_38_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_38_8_38_38_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_38_8_38_38_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 39 8 ]
+        %tmp.8 = lgetv %left.1;
+        symbol [ left %tmp.8 39 15 19 ];
+        %tmp.9 = 1000;
+        %tmp.10 = div %tmp.8 %tmp.9;
+        lputv %left.1 %tmp.10;
+        symbol [ left %left.1 39 8 12 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 40 8 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_36_23_42_4_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_36_23_42_4_stop" ]
+        %run.2 = local;
+        symbol [ run %run.2 40 12 15 ];
+        %tmp.11 = lgetv %t;
+        symbol [ t %tmp.11 40 18 19 ];
+        %tmp.12 = "r";
+        %tmp.13 = agetv %tmp.11 %tmp.12;
+        %tmp.14 = true;
+        %tmp.15 = eq %tmp.13 %tmp.14;
+        lputv %run.2 %tmp.15;
+        symbol [ run %run.2 40 12 15 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 41 8 ]
+        %tmp.16 = newa 4;
+        %tmp.17 = lgetv %t;
+        symbol [ t %tmp.17 41 16 17 ];
+        %tmp.18 = "m";
+        %tmp.19 = agetv %tmp.17 %tmp.18;
+        %tmp.20 = dup %tmp.16;
+        %tmp.21 = aputv %tmp.20 0 %tmp.19;
+        %tmp.22 = lgetv %run.2;
+        symbol [ run %tmp.22 41 24 27 ];
+        %tmp.23 = dup %tmp.21;
+        %tmp.24 = aputv %tmp.23 1 %tmp.22;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_41_29_41_63_begin:
+        %tmp.25 = lgetv %run.2;
+        symbol [ run %tmp.25 41 29 32 ];
+        bf %tmp.25 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_41_29_41_63_else_false;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_41_29_41_63_true:
+        symbol [ Time %tmp.26 41 35 39 ];
+        %tmp.26 = getm $.Toybox.Time;
+        symbol [ now %tmp.27 41 40 43 ];
+        %tmp.27 = getv function %tmp.26 :now;
+        %tmp.28 = invoke %tmp.26 %tmp.27();
+        symbol [ value %tmp.29 41 46 51 ];
+        %tmp.29 = getv function %tmp.28 :value;
+        %tmp.30 = invoke %tmp.28 %tmp.29();
+        %tmp.31 = lgetv %left.1;
+        symbol [ left %tmp.31 41 56 60 ];
+        %tmp.32 = add %tmp.30 %tmp.31;
+        push %tmp.32;
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_41_29_41_63_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_41_29_41_63_else_false:
+        %tmp.33 = lgetv %left.1;
+        symbol [ left %tmp.33 41 63 67 ];
+        push %tmp.33;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_41_29_41_63_end:
+        %tmp.34 = phi [%tmp.25 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_41_29_41_63_begin] [%tmp.32 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_41_29_41_63_true] [%tmp.33 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_41_29_41_63_else_false] [%tmp.34 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_41_29_41_63_end];
+        %tmp.35 = dup %tmp.24;
+        %tmp.36 = aputv %tmp.35 2 %tmp.34;
+        %tmp.37 = lgetv %t;
+        symbol [ t %tmp.37 41 69 70 ];
+        %tmp.38 = "tt";
+        %tmp.39 = agetv %tmp.37 %tmp.38;
+        %tmp.40 = dup %tmp.36;
+        %tmp.41 = aputv %tmp.40 3 %tmp.39;
+        ret %tmp.41;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_36_23_42_4_stop:
+    }
+}
+[ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc"; @line = 46; background = true; @symbol_classdef = [CapiService,46,6,17]; @symbol_extends<0> = [System,46,26,32]; @symbol_extends<1> = [ServiceDelegate,46,33,48]; ]
+class CapiService extends System.ServiceDelegate {
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc"; @line = 46; ]
+    <init> {
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc"; @line = 46; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc"; @line = 47; @symbol_functiondef = [initialize,47,13,23]; ]
+    function initialize() as Void {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_47_26_49_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 48 8 ]
+        symbol [ ServiceDelegate %tmp.2 48 8 23 ];
+        %tmp.2 = getv ? :ServiceDelegate;
+        symbol [ initialize %tmp.3 48 24 34 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_47_26_49_4_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc"; @line = 52; typecheck = false; @symbol_functiondef = [onTemporalEvent,52,13,28]; ]
+    function onTemporalEvent() as Void {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_52_39_69_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 53 8 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_52_39_69_4_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_52_39_69_4_stop" ]
+        %tk.1 = local;
+        symbol [ tk %tk.1 53 12 14 ];
+        symbol [ Store %tmp.2 53 17 22 ];
+        %tmp.2 = getv ? :Store;
+        symbol [ token %tmp.3 53 23 28 ];
+        %tmp.3 = getv function %tmp.2 :token;
+        %tmp.4 = invoke %tmp.2 %tmp.3();
+        lputv %tk.1 %tmp.4;
+        symbol [ tk %tk.1 53 12 14 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 54 8 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_54_8_58_8_if_stmt:
+        %tmp.5 = lgetv %tk.1;
+        symbol [ tk %tmp.5 54 12 14 ];
+        %tmp.6 = null;
+        %tmp.7 = eq %tmp.5 %tmp.6;
+        bf %tmp.7 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_54_8_58_8_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_54_8_58_8_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_54_24_58_8_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 55 12 ]
+        symbol [ Background %tmp.8 55 12 22 ];
+        %tmp.8 = getm $.Toybox.Background;
+        symbol [ deleteTemporalEvent %tmp.9 55 23 42 ];
+        %tmp.9 = getv function %tmp.8 :deleteTemporalEvent;
+        invoke %tmp.8 %tmp.9();
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 56 12 ]
+        symbol [ Background %tmp.10 56 12 22 ];
+        %tmp.10 = getm $.Toybox.Background;
+        symbol [ exit %tmp.11 56 23 27 ];
+        %tmp.11 = getv function %tmp.10 :exit;
+        %tmp.12 = null;
+        invoke %tmp.10 %tmp.11(%tmp.12);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 57 12 ]
+        ret ?;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_54_24_58_8_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_54_8_58_8_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_54_8_58_8_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 59 8 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_52_39_69_4_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_52_39_69_4_stop" ]
+        %opts.2 = local;
+        symbol [ opts %opts.2 59 12 16 ];
+        %tmp.13 = newd 3;
+        %tmp.15 = const :method;
+        symbol [ method %tmp.15 60 13 19 const ];
+        symbol [ Communications %tmp.16 60 23 37 ];
+        %tmp.16 = getm $.Toybox.Communications;
+        symbol [ HTTP_REQUEST_METHOD_POST %tmp.17 60 38 62 ];
+        %tmp.17 = getv %tmp.16 :HTTP_REQUEST_METHOD_POST;
+        %tmp.18 = dup %tmp.13;
+        %tmp.19 = aputv %tmp.18 %tmp.15 %tmp.17;
+        %tmp.21 = const :headers;
+        symbol [ headers %tmp.21 61 13 20 const ];
+        %tmp.22 = newd 2;
+        %tmp.23 = "Content-Type";
+        symbol [ Communications %tmp.24 62 34 48 ];
+        %tmp.24 = getm $.Toybox.Communications;
+        symbol [ REQUEST_CONTENT_TYPE_JSON %tmp.25 62 49 74 ];
+        %tmp.25 = getv %tmp.24 :REQUEST_CONTENT_TYPE_JSON;
+        %tmp.26 = dup %tmp.22;
+        %tmp.27 = aputv %tmp.26 %tmp.23 %tmp.25;
+        %tmp.28 = "apikey";
+        symbol [ Cfg %tmp.30 63 28 31 ];
+        %tmp.30 = getv ? :Cfg;
+        symbol [ KEY %tmp.31 63 32 35 ];
+        %tmp.31 = getv %tmp.30 :KEY;
+        %tmp.32 = dup %tmp.27;
+        %tmp.33 = aputv %tmp.32 %tmp.28 %tmp.31;
+        %tmp.34 = dup %tmp.19;
+        %tmp.35 = aputv %tmp.34 %tmp.21 %tmp.33;
+        %tmp.37 = const :responseType;
+        symbol [ responseType %tmp.37 65 13 25 const ];
+        symbol [ Communications %tmp.38 65 29 43 ];
+        %tmp.38 = getm $.Toybox.Communications;
+        symbol [ HTTP_RESPONSE_CONTENT_TYPE_JSON %tmp.39 65 44 75 ];
+        %tmp.39 = getv %tmp.38 :HTTP_RESPONSE_CONTENT_TYPE_JSON;
+        %tmp.40 = dup %tmp.35;
+        %tmp.41 = aputv %tmp.40 %tmp.37 %tmp.39;
+        lputv %opts.2 %tmp.41;
+        symbol [ opts %opts.2 59 12 16 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 67 8 ]
+        symbol [ Communications %tmp.42 67 8 22 ];
+        %tmp.42 = getm $.Toybox.Communications;
+        symbol [ makeWebRequest %tmp.43 67 23 37 ];
+        %tmp.43 = getv function %tmp.42 :makeWebRequest;
+        symbol [ Cfg %tmp.45 67 38 41 ];
+        %tmp.45 = getv ? :Cfg;
+        symbol [ URL %tmp.46 67 42 45 ];
+        %tmp.46 = getv %tmp.45 :URL;
+        %tmp.47 = "/rest/v1/rpc/garmin_bg";
+        %tmp.48 = add %tmp.46 %tmp.47;
+        %tmp.49 = newd 2;
+        %tmp.50 = "p_token";
+        %tmp.51 = lgetv %tk.1;
+        symbol [ tk %tmp.51 68 26 28 ];
+        %tmp.52 = dup %tmp.49;
+        %tmp.53 = aputv %tmp.52 %tmp.50 %tmp.51;
+        %tmp.54 = "p_tz";
+        symbol [ System %tmp.55 68 40 46 ];
+        %tmp.55 = getm $.Toybox.System;
+        symbol [ getClockTime %tmp.56 68 47 59 ];
+        %tmp.56 = getv function %tmp.55 :getClockTime;
+        %tmp.57 = invoke %tmp.55 %tmp.56();
+        symbol [ timeZoneOffset %tmp.58 68 62 76 ];
+        %tmp.58 = getv %tmp.57 :timeZoneOffset;
+        %tmp.59 = dup %tmp.53;
+        %tmp.60 = aputv %tmp.59 %tmp.54 %tmp.58;
+        %tmp.61 = lgetv %opts.2;
+        symbol [ opts %tmp.61 68 79 83 ];
+        %tmp.62 = self;
+        symbol [ method %tmp.63 68 85 91 ];
+        %tmp.63 = getv function %tmp.62 :method;
+        %tmp.65 = const :onResp;
+        symbol [ onResp %tmp.65 68 93 99 const ];
+        %tmp.66 = invoke %tmp.62 %tmp.63(%tmp.65);
+        invoke %tmp.42 %tmp.43(%tmp.48, %tmp.60, %tmp.61, %tmp.66);
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_52_39_69_4_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc"; @line = 71; @symbol_functiondef = [onResp,71,13,19]; @symbol_param<0> = [code,71,20,24]; @symbol_param<1> = [data,71,26,30]; ]
+    function onResp(code, data) as Void {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_71_40_88_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 72 8 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_72_8_77_8_if_stmt:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_72_12_72_78_begin:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_72_12_72_60_begin:
+        %tmp.1 = lgetv %code;
+        symbol [ code %tmp.1 72 12 16 ];
+        %tmp.2 = 200;
+        %tmp.3 = ne %tmp.1 %tmp.2;
+        bt %tmp.3 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_72_8_77_8_if_true;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_72_27_72_60_false:
+        %tmp.4 = lgetv %data;
+        symbol [ data %tmp.4 72 29 33 ];
+        symbol [ Lang %tmp.5 72 45 49 ];
+        %tmp.5 = getm $.Toybox.Lang;
+        symbol [ Dictionary %tmp.6 72 50 60 ];
+        %tmp.6 = getv %tmp.5 :Dictionary;
+        %tmp.7 = isa %tmp.4 %tmp.6;
+        %tmp.8 = not %tmp.7;
+        push %tmp.8;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_72_27_72_60_end:
+        %tmp.9 = phi [%tmp.3 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_72_12_72_60_begin] [%tmp.8 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_72_27_72_60_false] [%tmp.9 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_72_27_72_60_end];
+        bt %tmp.9 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_72_8_77_8_if_true;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_72_65_72_78_false:
+        %tmp.10 = lgetv %data;
+        symbol [ data %tmp.10 72 65 69 ];
+        %tmp.11 = as %tmp.10 { (Lang.Dictionary) };
+        %tmp.12 = "t";
+        %tmp.13 = agetv %tmp.11 %tmp.12;
+        %tmp.14 = null;
+        %tmp.15 = eq %tmp.13 %tmp.14;
+        push %tmp.15;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_72_65_72_78_end:
+        %tmp.16 = phi [%tmp.9 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_72_12_72_78_begin] [%tmp.15 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_72_65_72_78_false] [%tmp.16 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_72_65_72_78_end];
+        bf %tmp.16 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_72_8_77_8_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_72_8_77_8_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_72_84_77_8_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 74 12 ]
+        symbol [ Bg %tmp.18 74 12 14 ];
+        %tmp.18 = getv ? :Bg;
+        symbol [ schedule %tmp.19 74 15 23 ];
+        %tmp.19 = getv function %tmp.18 :schedule;
+        %tmp.20 = false;
+        %tmp.21 = 0;
+        invoke %tmp.18 %tmp.19(%tmp.20, %tmp.21);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 75 12 ]
+        symbol [ Background %tmp.22 75 12 22 ];
+        %tmp.22 = getm $.Toybox.Background;
+        symbol [ exit %tmp.23 75 23 27 ];
+        %tmp.23 = getv function %tmp.22 :exit;
+        %tmp.24 = null;
+        invoke %tmp.22 %tmp.23(%tmp.24);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 76 12 ]
+        ret ?;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_72_84_77_8_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_72_8_77_8_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_72_8_77_8_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 78 8 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_71_40_88_4_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_71_40_88_4_stop" ]
+        %t.1 = local;
+        symbol [ t %t.1 78 12 13 ];
+        %tmp.25 = lgetv %data;
+        symbol [ data %tmp.25 78 16 20 ];
+        %tmp.26 = "t";
+        %tmp.27 = agetv %tmp.25 %tmp.26;
+        lputv %t.1 %tmp.27;
+        symbol [ t %t.1 78 12 13 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 79 8 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_71_40_88_4_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_71_40_88_4_stop" ]
+        %left.2 = local;
+        symbol [ left %left.2 79 12 16 ];
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_79_19_79_55_begin:
+        %tmp.28 = lgetv %t.1;
+        symbol [ t %tmp.28 79 19 20 ];
+        %tmp.29 = "left";
+        %tmp.30 = agetv %tmp.28 %tmp.29;
+        %tmp.31 = null;
+        %tmp.32 = eq %tmp.30 %tmp.31;
+        bf %tmp.32 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_79_19_79_55_else_false;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_79_19_79_55_true:
+        %tmp.33 = 0;
+        push %tmp.33;
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_79_19_79_55_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_79_19_79_55_else_false:
+        %tmp.34 = lgetv %t.1;
+        symbol [ t %tmp.34 79 43 44 ];
+        %tmp.35 = "left";
+        %tmp.36 = agetv %tmp.34 %tmp.35;
+        %tmp.37 = 1000;
+        %tmp.38 = div %tmp.36 %tmp.37;
+        push %tmp.38;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_79_19_79_55_end:
+        %tmp.39 = phi [%tmp.32 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_79_19_79_55_begin] [%tmp.33 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_79_19_79_55_true] [%tmp.38 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_79_19_79_55_else_false] [%tmp.39 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_79_19_79_55_end];
+        lputv %left.2 %tmp.39;
+        symbol [ left %left.2 79 12 16 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 80 8 ]
+        symbol [ Bg %tmp.41 80 8 10 ];
+        %tmp.41 = getv ? :Bg;
+        symbol [ schedule %tmp.42 80 11 19 ];
+        %tmp.42 = getv function %tmp.41 :schedule;
+        %tmp.43 = lgetv %t.1;
+        symbol [ t %tmp.43 80 20 21 ];
+        %tmp.44 = "r";
+        %tmp.45 = agetv %tmp.43 %tmp.44;
+        %tmp.46 = true;
+        %tmp.47 = eq %tmp.45 %tmp.46;
+        %tmp.48 = lgetv %left.2;
+        symbol [ left %tmp.48 80 36 40 ];
+        invoke %tmp.41 %tmp.42(%tmp.47, %tmp.48);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 81 8 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_71_40_88_4_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_71_40_88_4_stop" ]
+        %fin.3 = local;
+        symbol [ fin %fin.3 81 12 15 ];
+        %tmp.49 = lgetv %data;
+        symbol [ data %tmp.49 81 18 22 ];
+        %tmp.50 = "fin";
+        %tmp.51 = agetv %tmp.49 %tmp.50;
+        lputv %fin.3 %tmp.51;
+        symbol [ fin %fin.3 81 12 15 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 82 8 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_82_8_85_8_if_stmt:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_82_12_82_66_begin:
+        %tmp.52 = lgetv %fin.3;
+        symbol [ fin %tmp.52 82 12 15 ];
+        %tmp.53 = null;
+        %tmp.54 = ne %tmp.52 %tmp.53;
+        bf %tmp.54 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_82_8_85_8_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_82_27_82_66_true:
+        symbol [ Background %tmp.55 82 28 38 ];
+        %tmp.55 = getm $.Toybox.Background;
+        %tmp.57 = const :requestApplicationWake;
+        symbol [ requestApplicationWake %tmp.57 82 44 66 const ];
+        %tmp.58 = canhazplz %tmp.55 %tmp.57;
+        push %tmp.58;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_82_27_82_66_end:
+        %tmp.59 = phi [%tmp.54 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_82_12_82_66_begin] [%tmp.58 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_82_27_82_66_true] [%tmp.59 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_82_27_82_66_end];
+        bf %tmp.59 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_82_8_85_8_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_82_8_85_8_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_82_69_85_8_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 83 12 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_82_69_85_8_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_82_69_85_8_stop" ]
+        %msg.4 = local;
+        symbol [ msg %msg.4 83 16 19 ];
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_83_22_83_86_begin:
+        %tmp.60 = lgetv %fin.3;
+        symbol [ fin %tmp.60 83 22 25 ];
+        %tmp.61 = as %tmp.60 { (!Null) };
+        symbol [ equals %tmp.62 83 26 32 ];
+        %tmp.62 = getv function %tmp.61 :equals;
+        %tmp.63 = "focus";
+        %tmp.64 = invoke %tmp.61 %tmp.62(%tmp.63);
+        bf %tmp.64 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_83_22_83_86_else_false;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_83_22_83_86_true:
+        %tmp.65 = "Pomodoro concluído! Abrir o CapiFoco?";
+        push %tmp.65;
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_83_22_83_86_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_83_22_83_86_else_false:
+        %tmp.66 = "Pausa acabou! Abrir o CapiFoco?";
+        push %tmp.66;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_83_22_83_86_end:
+        %tmp.67 = phi [%tmp.64 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_83_22_83_86_begin] [%tmp.65 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_83_22_83_86_true] [%tmp.66 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_83_22_83_86_else_false] [%tmp.67 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_83_22_83_86_end];
+        lputv %msg.4 %tmp.67;
+        symbol [ msg %msg.4 83 16 19 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 84 12 ]
+        symbol [ Background %tmp.68 84 12 22 ];
+        %tmp.68 = getm $.Toybox.Background;
+        symbol [ requestApplicationWake %tmp.69 84 23 45 ];
+        %tmp.69 = getv function %tmp.68 :requestApplicationWake;
+        %tmp.70 = lgetv %msg.4;
+        symbol [ msg %tmp.70 84 46 49 ];
+        invoke %tmp.68 %tmp.69(%tmp.70);
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_82_69_85_8_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_82_8_85_8_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_82_8_85_8_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 86 8 ]
+        symbol [ Bg %tmp.72 86 13 15 ];
+        %tmp.72 = getv ? :Bg;
+        symbol [ glance %tmp.73 86 16 22 ];
+        %tmp.73 = getv function %tmp.72 :glance;
+        %tmp.74 = lgetv %t.1;
+        symbol [ t %tmp.74 86 23 24 ];
+        %tmp.75 = invoke %tmp.72 %tmp.73(%tmp.74);
+        symbol [ gl ? 86 8 10 ];
+        putv self :gl %tmp.75;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 87 8 ]
+        %tmp.76 = self;
+        symbol [ sendHealth %tmp.77 87 8 18 ];
+        %tmp.77 = getv function %tmp.76 :sendHealth;
+        %tmp.78 = lgetv %t.1;
+        symbol [ t %tmp.78 87 19 20 ];
+        %tmp.79 = "tt";
+        %tmp.80 = agetv %tmp.78 %tmp.79;
+        invoke %tmp.76 %tmp.77(%tmp.80);
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_71_40_88_4_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc"; @line = 91; @position = 15; @symbol_vardef = [gl,91,15,17]; ]
+    protected
+    var gl = null;
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc"; @line = 94; typecheck = false; @symbol_functiondef = [sendHealth,94,13,23]; @symbol_param<0> = [dummy,94,24,29]; ]
+    function sendHealth(dummy) as Void {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_94_39_138_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 95 8 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_94_39_138_4_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_94_39_138_4_stop" ]
+        %slot.1 = local;
+        symbol [ slot %slot.1 95 12 16 ];
+        symbol [ Time %tmp.1 95 19 23 ];
+        %tmp.1 = getm $.Toybox.Time;
+        symbol [ now %tmp.2 95 24 27 ];
+        %tmp.2 = getv function %tmp.1 :now;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        symbol [ value %tmp.4 95 30 35 ];
+        %tmp.4 = getv function %tmp.3 :value;
+        %tmp.5 = invoke %tmp.3 %tmp.4();
+        %tmp.6 = 1800;
+        %tmp.7 = div %tmp.5 %tmp.6;
+        lputv %slot.1 %tmp.7;
+        symbol [ slot %slot.1 95 12 16 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 96 8 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_94_39_138_4_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_94_39_138_4_stop" ]
+        %last.2 = local;
+        symbol [ last %last.2 96 12 16 ];
+        %tmp.8 = null;
+        lputv %last.2 %tmp.8;
+        symbol [ last %last.2 96 12 16 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 97 8 ]
+        try @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_97_8_97_71_beginTry @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_97_8_97_71_endTry @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_97_8_97_71_catch @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_97_8_97_71_finally;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_97_8_97_71_beginTry:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_97_12_97_57_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 97 14 ]
+        symbol [ Application %tmp.9 97 21 32 ];
+        %tmp.9 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.10 97 33 40 ];
+        %tmp.10 = getv %tmp.9 :Storage;
+        symbol [ getValue %tmp.11 97 41 49 ];
+        %tmp.11 = getv function %tmp.10 :getValue;
+        %tmp.12 = "hs";
+        %tmp.13 = invoke %tmp.10 %tmp.11(%tmp.12);
+        lputv %last.2 %tmp.13;
+        symbol [ last %last.2 97 14 18 ];
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_97_12_97_57_stop:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_97_8_97_71_endTry:
+        jsr @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_97_8_97_71_finally;
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_97_8_97_71_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_97_8_97_71_catch:
+        %tmp.14 = exception;
+        push %tmp.14;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 97 59 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_97_8_97_71_catch" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_97_59_97_71_end" ]
+        %e.3 = local;
+        symbol [ e %e.3 97 66 67 ];
+        %tmp.15 = dup %tmp.14;
+        lputv %e.3 %tmp.15;
+        symbol [ e %e.3 97 66 67 ];
+        jsr @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_97_8_97_71_finally;
+        pop;
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_97_8_97_71_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_97_59_97_71_end:
+        try @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_97_8_97_71_catch @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_97_59_97_71_end @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_97_59_97_71_end @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_97_8_97_71_finally;
+        jsr @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_97_8_97_71_finally;
+        throw %tmp.14;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_97_8_97_71_finally:
+        jsrret;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_97_8_97_71_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 98 8 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_98_8_98_73_if_stmt:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_98_12_98_36_begin:
+        %tmp.16 = lgetv %last.2;
+        symbol [ last %tmp.16 98 12 16 ];
+        %tmp.17 = null;
+        %tmp.18 = ne %tmp.16 %tmp.17;
+        bf %tmp.18 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_98_8_98_73_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_98_28_98_36_true:
+        %tmp.19 = lgetv %last.2;
+        symbol [ last %tmp.19 98 28 32 ];
+        %tmp.20 = as %tmp.19 { (!Null) };
+        %tmp.21 = lgetv %slot.1;
+        symbol [ slot %tmp.21 98 36 40 ];
+        %tmp.22 = eq %tmp.20 %tmp.21;
+        push %tmp.22;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_98_28_98_36_end:
+        %tmp.23 = phi [%tmp.18 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_98_12_98_36_begin] [%tmp.22 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_98_28_98_36_true] [%tmp.23 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_98_28_98_36_end];
+        bf %tmp.23 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_98_8_98_73_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_98_8_98_73_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_98_42_98_73_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 98 44 ]
+        symbol [ Background %tmp.24 98 44 54 ];
+        %tmp.24 = getm $.Toybox.Background;
+        symbol [ exit %tmp.25 98 55 59 ];
+        %tmp.25 = getv function %tmp.24 :exit;
+        symbol [ gl %tmp.27 98 60 62 ];
+        %tmp.27 = getv ? :gl;
+        invoke %tmp.24 %tmp.25(%tmp.27);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 98 65 ]
+        ret ?;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_98_42_98_73_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_98_8_98_73_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_98_8_98_73_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 99 8 ]
+        try @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_99_8_99_70_beginTry @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_99_8_99_70_endTry @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_99_8_99_70_catch @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_99_8_99_70_finally;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_99_8_99_70_beginTry:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_99_12_99_56_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 99 14 ]
+        symbol [ Application %tmp.28 99 14 25 ];
+        %tmp.28 = getm $.Toybox.Application;
+        symbol [ Storage %tmp.29 99 26 33 ];
+        %tmp.29 = getv %tmp.28 :Storage;
+        symbol [ setValue %tmp.30 99 34 42 ];
+        %tmp.30 = getv function %tmp.29 :setValue;
+        %tmp.31 = "hs";
+        %tmp.32 = lgetv %slot.1;
+        symbol [ slot %tmp.32 99 49 53 ];
+        invoke %tmp.29 %tmp.30(%tmp.31, %tmp.32);
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_99_12_99_56_stop:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_99_8_99_70_endTry:
+        jsr @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_99_8_99_70_finally;
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_99_8_99_70_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_99_8_99_70_catch:
+        %tmp.33 = exception;
+        push %tmp.33;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 99 58 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_99_8_99_70_catch" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_99_58_99_70_end" ]
+        %e.4 = local;
+        symbol [ e %e.4 99 65 66 ];
+        %tmp.34 = dup %tmp.33;
+        lputv %e.4 %tmp.34;
+        symbol [ e %e.4 99 65 66 ];
+        jsr @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_99_8_99_70_finally;
+        pop;
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_99_8_99_70_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_99_58_99_70_end:
+        try @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_99_8_99_70_catch @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_99_58_99_70_end @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_99_58_99_70_end @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_99_8_99_70_finally;
+        jsr @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_99_8_99_70_finally;
+        throw %tmp.33;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_99_8_99_70_finally:
+        jsrret;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_99_8_99_70_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 100 8 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_94_39_138_4_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_94_39_138_4_stop" ]
+        %d.5 = local;
+        symbol [ d %d.5 100 12 13 ];
+        %tmp.35 = newd 0;
+        lputv %d.5 %tmp.35;
+        symbol [ d %d.5 100 12 13 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 101 8 ]
+        try @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_101_8_109_22_beginTry @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_101_8_109_22_endTry @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_101_8_109_22_catch @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_101_8_109_22_finally;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_101_8_109_22_beginTry:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_101_12_109_8_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 102 12 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_101_12_109_8_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_101_12_109_8_stop" ]
+        %a.6 = local;
+        symbol [ a %a.6 102 16 17 ];
+        symbol [ ActivityMonitor %tmp.36 102 20 35 ];
+        %tmp.36 = getm $.Toybox.ActivityMonitor;
+        symbol [ getInfo %tmp.37 102 36 43 ];
+        %tmp.37 = getv function %tmp.36 :getInfo;
+        %tmp.38 = invoke %tmp.36 %tmp.37();
+        lputv %a.6 %tmp.38;
+        symbol [ a %a.6 102 16 17 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 103 12 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_103_12_103_57_if_stmt:
+        %tmp.39 = lgetv %a.6;
+        symbol [ a %tmp.39 103 16 17 ];
+        symbol [ steps %tmp.40 103 18 23 ];
+        %tmp.40 = getv %tmp.39 :steps;
+        %tmp.41 = null;
+        %tmp.42 = ne %tmp.40 %tmp.41;
+        bf %tmp.42 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_103_12_103_57_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_103_12_103_57_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_103_33_103_57_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 103 35 ]
+        %tmp.43 = lgetv %d.5;
+        symbol [ d %tmp.43 103 35 36 ];
+        %tmp.44 = lgetv %a.6;
+        symbol [ a %tmp.44 103 48 49 ];
+        symbol [ steps %tmp.45 103 50 55 ];
+        %tmp.45 = getv %tmp.44 :steps;
+        %tmp.46 = "steps";
+        aputv %tmp.43 %tmp.46 %tmp.45;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_103_33_103_57_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_103_12_103_57_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_103_12_103_57_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 104 12 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_104_12_104_62_if_stmt:
+        %tmp.47 = lgetv %a.6;
+        symbol [ a %tmp.47 104 16 17 ];
+        symbol [ stepGoal %tmp.48 104 18 26 ];
+        %tmp.48 = getv %tmp.47 :stepGoal;
+        %tmp.49 = null;
+        %tmp.50 = ne %tmp.48 %tmp.49;
+        bf %tmp.50 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_104_12_104_62_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_104_12_104_62_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_104_36_104_62_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 104 38 ]
+        %tmp.51 = lgetv %d.5;
+        symbol [ d %tmp.51 104 38 39 ];
+        %tmp.52 = lgetv %a.6;
+        symbol [ a %tmp.52 104 50 51 ];
+        symbol [ stepGoal %tmp.53 104 52 60 ];
+        %tmp.53 = getv %tmp.52 :stepGoal;
+        %tmp.54 = "goal";
+        aputv %tmp.51 %tmp.54 %tmp.53;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_104_36_104_62_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_104_12_104_62_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_104_12_104_62_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 105 12 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_105_12_105_65_if_stmt:
+        %tmp.55 = lgetv %a.6;
+        symbol [ a %tmp.55 105 16 17 ];
+        symbol [ calories %tmp.56 105 18 26 ];
+        %tmp.56 = getv %tmp.55 :calories;
+        %tmp.57 = null;
+        %tmp.58 = ne %tmp.56 %tmp.57;
+        bf %tmp.58 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_105_12_105_65_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_105_12_105_65_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_105_36_105_65_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 105 38 ]
+        %tmp.59 = lgetv %d.5;
+        symbol [ d %tmp.59 105 38 39 ];
+        %tmp.60 = lgetv %a.6;
+        symbol [ a %tmp.60 105 53 54 ];
+        symbol [ calories %tmp.61 105 55 63 ];
+        %tmp.61 = getv %tmp.60 :calories;
+        %tmp.62 = "kcalTot";
+        aputv %tmp.59 %tmp.62 %tmp.61;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_105_36_105_65_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_105_12_105_65_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_105_12_105_65_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 106 12 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_106_12_106_65_if_stmt:
+        %tmp.63 = lgetv %a.6;
+        symbol [ a %tmp.63 106 16 17 ];
+        symbol [ distance %tmp.64 106 18 26 ];
+        %tmp.64 = getv %tmp.63 :distance;
+        %tmp.65 = null;
+        %tmp.66 = ne %tmp.64 %tmp.65;
+        bf %tmp.66 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_106_12_106_65_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_106_12_106_65_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_106_36_106_65_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 106 38 ]
+        %tmp.67 = lgetv %d.5;
+        symbol [ d %tmp.67 106 38 39 ];
+        %tmp.68 = lgetv %a.6;
+        symbol [ a %tmp.68 106 47 48 ];
+        symbol [ distance %tmp.69 106 49 57 ];
+        %tmp.69 = getv %tmp.68 :distance;
+        %tmp.70 = 100;
+        %tmp.71 = div %tmp.69 %tmp.70;
+        %tmp.72 = "m";
+        aputv %tmp.67 %tmp.72 %tmp.71;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_106_36_106_65_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_106_12_106_65_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_106_12_106_65_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 107 12 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_107_12_107_100_if_stmt:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_107_16_107_61_begin:
+        %tmp.73 = lgetv %a.6;
+        symbol [ a %tmp.73 107 17 18 ];
+        %tmp.75 = const :floorsClimbed;
+        symbol [ floorsClimbed %tmp.75 107 24 37 const ];
+        %tmp.76 = canhazplz %tmp.73 %tmp.75;
+        bf %tmp.76 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_107_12_107_100_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_107_42_107_61_true:
+        %tmp.77 = lgetv %a.6;
+        symbol [ a %tmp.77 107 42 43 ];
+        %tmp.78 = as %tmp.77 { (interface { var floorsClimbed; }) };
+        symbol [ floorsClimbed %tmp.79 107 44 57 ];
+        %tmp.79 = getv %tmp.78 :floorsClimbed;
+        %tmp.80 = null;
+        %tmp.81 = ne %tmp.79 %tmp.80;
+        push %tmp.81;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_107_42_107_61_end:
+        %tmp.82 = phi [%tmp.76 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_107_16_107_61_begin] [%tmp.81 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_107_42_107_61_true] [%tmp.82 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_107_42_107_61_end];
+        bf %tmp.82 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_107_12_107_100_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_107_12_107_100_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_107_67_107_100_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 107 69 ]
+        %tmp.83 = lgetv %d.5;
+        symbol [ d %tmp.83 107 69 70 ];
+        %tmp.84 = lgetv %a.6;
+        symbol [ a %tmp.84 107 83 84 ];
+        %tmp.85 = as %tmp.84 { (interface { var floorsClimbed; }) };
+        symbol [ floorsClimbed %tmp.86 107 85 98 ];
+        %tmp.86 = getv %tmp.85 :floorsClimbed;
+        %tmp.87 = "floors";
+        aputv %tmp.83 %tmp.87 %tmp.86;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_107_67_107_100_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_107_12_107_100_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_107_12_107_100_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 108 12 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_108_12_108_112_if_stmt:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_108_16_108_67_begin:
+        %tmp.88 = lgetv %a.6;
+        symbol [ a %tmp.88 108 17 18 ];
+        %tmp.90 = const :activeMinutesDay;
+        symbol [ activeMinutesDay %tmp.90 108 24 40 const ];
+        %tmp.91 = canhazplz %tmp.88 %tmp.90;
+        bf %tmp.91 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_108_12_108_112_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_108_45_108_67_true:
+        %tmp.92 = lgetv %a.6;
+        symbol [ a %tmp.92 108 45 46 ];
+        %tmp.93 = as %tmp.92 { (interface { var activeMinutesDay; }) };
+        symbol [ activeMinutesDay %tmp.94 108 47 63 ];
+        %tmp.94 = getv %tmp.93 :activeMinutesDay;
+        %tmp.95 = null;
+        %tmp.96 = ne %tmp.94 %tmp.95;
+        push %tmp.96;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_108_45_108_67_end:
+        %tmp.97 = phi [%tmp.91 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_108_16_108_67_begin] [%tmp.96 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_108_45_108_67_true] [%tmp.97 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_108_45_108_67_end];
+        bf %tmp.97 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_108_12_108_112_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_108_12_108_112_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_108_73_108_112_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 108 75 ]
+        %tmp.98 = lgetv %d.5;
+        symbol [ d %tmp.98 108 75 76 ];
+        %tmp.99 = lgetv %a.6;
+        symbol [ a %tmp.99 108 86 87 ];
+        %tmp.100 = as %tmp.99 { (interface { var activeMinutesDay; }) };
+        symbol [ activeMinutesDay %tmp.101 108 88 104 ];
+        %tmp.101 = getv %tmp.100 :activeMinutesDay;
+        symbol [ total %tmp.102 108 105 110 ];
+        %tmp.102 = getv %tmp.101 :total;
+        %tmp.103 = "act";
+        aputv %tmp.98 %tmp.103 %tmp.102;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_108_73_108_112_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_108_12_108_112_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_108_12_108_112_if_end:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_101_12_109_8_stop:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_101_8_109_22_endTry:
+        jsr @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_101_8_109_22_finally;
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_101_8_109_22_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_101_8_109_22_catch:
+        %tmp.104 = exception;
+        push %tmp.104;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 109 10 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_101_8_109_22_catch" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_109_10_109_22_end" ]
+        %e.7 = local;
+        symbol [ e %e.7 109 17 18 ];
+        %tmp.105 = dup %tmp.104;
+        lputv %e.7 %tmp.105;
+        symbol [ e %e.7 109 17 18 ];
+        jsr @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_101_8_109_22_finally;
+        pop;
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_101_8_109_22_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_109_10_109_22_end:
+        try @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_101_8_109_22_catch @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_109_10_109_22_end @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_109_10_109_22_end @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_101_8_109_22_finally;
+        jsr @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_101_8_109_22_finally;
+        throw %tmp.104;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_101_8_109_22_finally:
+        jsrret;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_101_8_109_22_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 110 8 ]
+        try @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_110_8_121_22_beginTry @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_110_8_121_22_endTry @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_110_8_121_22_catch @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_110_8_121_22_finally;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_110_8_121_22_beginTry:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_110_12_121_8_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 111 12 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_111_12_115_12_if_stmt:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_111_16_111_88_begin:
+        symbol [ Toybox %tmp.107 111 17 23 ];
+        %tmp.107 = getv ? :Toybox;
+        %tmp.109 = const :SensorHistory;
+        symbol [ SensorHistory %tmp.109 111 29 42 const ];
+        %tmp.110 = canhazplz %tmp.107 %tmp.109;
+        bf %tmp.110 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_111_12_115_12_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_111_47_111_88_true:
+        symbol [ SensorHistory %tmp.111 111 48 61 ];
+        %tmp.111 = getm $.Toybox.SensorHistory;
+        %tmp.113 = const :getBodyBatteryHistory;
+        symbol [ getBodyBatteryHistory %tmp.113 111 67 88 const ];
+        %tmp.114 = canhazplz %tmp.111 %tmp.113;
+        push %tmp.114;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_111_47_111_88_end:
+        %tmp.115 = phi [%tmp.110 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_111_16_111_88_begin] [%tmp.114 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_111_47_111_88_true] [%tmp.115 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_111_47_111_88_end];
+        bf %tmp.115 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_111_12_115_12_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_111_12_115_12_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_111_91_115_12_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 112 16 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_111_91_115_12_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_111_91_115_12_stop" ]
+        %it.8 = local;
+        symbol [ it %it.8 112 20 22 ];
+        symbol [ SensorHistory %tmp.116 112 25 38 ];
+        %tmp.116 = getm $.Toybox.SensorHistory;
+        symbol [ getBodyBatteryHistory %tmp.117 112 39 60 ];
+        %tmp.117 = getv function %tmp.116 :getBodyBatteryHistory;
+        %tmp.118 = newd 1;
+        %tmp.120 = const :period;
+        symbol [ period %tmp.120 112 63 69 const ];
+        %tmp.121 = 1;
+        %tmp.122 = dup %tmp.118;
+        %tmp.123 = aputv %tmp.122 %tmp.120 %tmp.121;
+        %tmp.124 = invoke %tmp.116 %tmp.117(%tmp.123);
+        lputv %it.8 %tmp.124;
+        symbol [ it %it.8 112 20 22 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 113 16 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_111_91_115_12_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_111_91_115_12_stop" ]
+        %s.9 = local;
+        symbol [ s %s.9 113 20 21 ];
+        %tmp.125 = lgetv %it.8;
+        symbol [ it %tmp.125 113 24 26 ];
+        symbol [ next %tmp.126 113 27 31 ];
+        %tmp.126 = getv function %tmp.125 :next;
+        %tmp.127 = invoke %tmp.125 %tmp.126();
+        lputv %s.9 %tmp.127;
+        symbol [ s %s.9 113 20 21 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 114 16 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_114_16_114_80_if_stmt:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_114_20_114_43_begin:
+        %tmp.128 = lgetv %s.9;
+        symbol [ s %tmp.128 114 20 21 ];
+        %tmp.129 = null;
+        %tmp.130 = ne %tmp.128 %tmp.129;
+        bf %tmp.130 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_114_16_114_80_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_114_33_114_43_true:
+        %tmp.131 = lgetv %s.9;
+        symbol [ s %tmp.131 114 33 34 ];
+        %tmp.132 = as %tmp.131 { (!Null) };
+        symbol [ data %tmp.133 114 35 39 ];
+        %tmp.133 = getv %tmp.132 :data;
+        %tmp.134 = null;
+        %tmp.135 = ne %tmp.133 %tmp.134;
+        push %tmp.135;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_114_33_114_43_end:
+        %tmp.136 = phi [%tmp.130 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_114_20_114_43_begin] [%tmp.135 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_114_33_114_43_true] [%tmp.136 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_114_33_114_43_end];
+        bf %tmp.136 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_114_16_114_80_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_114_16_114_80_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_114_49_114_80_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 114 51 ]
+        %tmp.137 = lgetv %d.5;
+        symbol [ d %tmp.137 114 51 52 ];
+        %tmp.138 = lgetv %s.9;
+        symbol [ s %tmp.138 114 61 62 ];
+        %tmp.139 = as %tmp.138 { (!Null) };
+        symbol [ data %tmp.140 114 63 67 ];
+        %tmp.140 = getv %tmp.139 :data;
+        symbol [ toNumber %tmp.141 114 68 76 ];
+        %tmp.141 = getv function %tmp.140 :toNumber;
+        %tmp.142 = invoke %tmp.140 %tmp.141();
+        %tmp.143 = "bb";
+        aputv %tmp.137 %tmp.143 %tmp.142;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_114_49_114_80_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_114_16_114_80_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_114_16_114_80_if_end:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_111_91_115_12_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_111_12_115_12_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_111_12_115_12_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 116 12 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_116_12_120_12_if_stmt:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_116_16_116_83_begin:
+        symbol [ Toybox %tmp.145 116 17 23 ];
+        %tmp.145 = getv ? :Toybox;
+        %tmp.147 = const :SensorHistory;
+        symbol [ SensorHistory %tmp.147 116 29 42 const ];
+        %tmp.148 = canhazplz %tmp.145 %tmp.147;
+        bf %tmp.148 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_116_12_120_12_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_116_47_116_83_true:
+        symbol [ SensorHistory %tmp.149 116 48 61 ];
+        %tmp.149 = getm $.Toybox.SensorHistory;
+        %tmp.151 = const :getStressHistory;
+        symbol [ getStressHistory %tmp.151 116 67 83 const ];
+        %tmp.152 = canhazplz %tmp.149 %tmp.151;
+        push %tmp.152;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_116_47_116_83_end:
+        %tmp.153 = phi [%tmp.148 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_116_16_116_83_begin] [%tmp.152 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_116_47_116_83_true] [%tmp.153 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_116_47_116_83_end];
+        bf %tmp.153 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_116_12_120_12_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_116_12_120_12_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_116_86_120_12_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 117 16 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_116_86_120_12_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_116_86_120_12_stop" ]
+        %it2.10 = local;
+        symbol [ it2 %it2.10 117 20 23 ];
+        symbol [ SensorHistory %tmp.154 117 26 39 ];
+        %tmp.154 = getm $.Toybox.SensorHistory;
+        symbol [ getStressHistory %tmp.155 117 40 56 ];
+        %tmp.155 = getv function %tmp.154 :getStressHistory;
+        %tmp.156 = newd 1;
+        %tmp.158 = const :period;
+        symbol [ period %tmp.158 117 59 65 const ];
+        %tmp.159 = 1;
+        %tmp.160 = dup %tmp.156;
+        %tmp.161 = aputv %tmp.160 %tmp.158 %tmp.159;
+        %tmp.162 = invoke %tmp.154 %tmp.155(%tmp.161);
+        lputv %it2.10 %tmp.162;
+        symbol [ it2 %it2.10 117 20 23 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 118 16 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_116_86_120_12_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_116_86_120_12_stop" ]
+        %s2.11 = local;
+        symbol [ s2 %s2.11 118 20 22 ];
+        %tmp.163 = lgetv %it2.10;
+        symbol [ it2 %tmp.163 118 25 28 ];
+        symbol [ next %tmp.164 118 29 33 ];
+        %tmp.164 = getv function %tmp.163 :next;
+        %tmp.165 = invoke %tmp.163 %tmp.164();
+        lputv %s2.11 %tmp.165;
+        symbol [ s2 %s2.11 118 20 22 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 119 16 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_119_16_119_87_if_stmt:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_119_20_119_45_begin:
+        %tmp.166 = lgetv %s2.11;
+        symbol [ s2 %tmp.166 119 20 22 ];
+        %tmp.167 = null;
+        %tmp.168 = ne %tmp.166 %tmp.167;
+        bf %tmp.168 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_119_16_119_87_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_119_34_119_45_true:
+        %tmp.169 = lgetv %s2.11;
+        symbol [ s2 %tmp.169 119 34 36 ];
+        %tmp.170 = as %tmp.169 { (!Null) };
+        symbol [ data %tmp.171 119 37 41 ];
+        %tmp.171 = getv %tmp.170 :data;
+        %tmp.172 = null;
+        %tmp.173 = ne %tmp.171 %tmp.172;
+        push %tmp.173;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_119_34_119_45_end:
+        %tmp.174 = phi [%tmp.168 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_119_20_119_45_begin] [%tmp.173 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_119_34_119_45_true] [%tmp.174 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_119_34_119_45_end];
+        bf %tmp.174 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_119_16_119_87_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_119_16_119_87_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_119_51_119_87_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 119 53 ]
+        %tmp.175 = lgetv %d.5;
+        symbol [ d %tmp.175 119 53 54 ];
+        %tmp.176 = lgetv %s2.11;
+        symbol [ s2 %tmp.176 119 67 69 ];
+        %tmp.177 = as %tmp.176 { (!Null) };
+        symbol [ data %tmp.178 119 70 74 ];
+        %tmp.178 = getv %tmp.177 :data;
+        symbol [ toNumber %tmp.179 119 75 83 ];
+        %tmp.179 = getv function %tmp.178 :toNumber;
+        %tmp.180 = invoke %tmp.178 %tmp.179();
+        %tmp.181 = "stress";
+        aputv %tmp.175 %tmp.181 %tmp.180;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_119_51_119_87_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_119_16_119_87_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_119_16_119_87_if_end:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_116_86_120_12_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_116_12_120_12_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_116_12_120_12_if_end:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_110_12_121_8_stop:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_110_8_121_22_endTry:
+        jsr @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_110_8_121_22_finally;
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_110_8_121_22_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_110_8_121_22_catch:
+        %tmp.182 = exception;
+        push %tmp.182;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 121 10 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_110_8_121_22_catch" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_121_10_121_22_end" ]
+        %e.12 = local;
+        symbol [ e %e.12 121 17 18 ];
+        %tmp.183 = dup %tmp.182;
+        lputv %e.12 %tmp.183;
+        symbol [ e %e.12 121 17 18 ];
+        jsr @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_110_8_121_22_finally;
+        pop;
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_110_8_121_22_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_121_10_121_22_end:
+        try @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_110_8_121_22_catch @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_121_10_121_22_end @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_121_10_121_22_end @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_110_8_121_22_finally;
+        jsr @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_110_8_121_22_finally;
+        throw %tmp.182;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_110_8_121_22_finally:
+        jsrret;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_110_8_121_22_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 122 8 ]
+        try @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_122_8_125_22_beginTry @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_122_8_125_22_endTry @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_122_8_125_22_catch @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_122_8_125_22_finally;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_122_8_125_22_beginTry:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_122_12_125_8_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 123 12 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_122_12_125_8_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_122_12_125_8_stop" ]
+        %pr.13 = local;
+        symbol [ pr %pr.13 123 16 18 ];
+        symbol [ UserProfile %tmp.184 123 21 32 ];
+        %tmp.184 = getm $.Toybox.UserProfile;
+        symbol [ getProfile %tmp.185 123 33 43 ];
+        %tmp.185 = getv function %tmp.184 :getProfile;
+        %tmp.186 = invoke %tmp.184 %tmp.185();
+        lputv %pr.13 %tmp.186;
+        symbol [ pr %pr.13 123 16 18 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 124 12 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_124_12_124_110_if_stmt:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_124_16_124_69_begin:
+        %tmp.187 = lgetv %pr.13;
+        symbol [ pr %tmp.187 124 17 19 ];
+        %tmp.189 = const :restingHeartRate;
+        symbol [ restingHeartRate %tmp.189 124 25 41 const ];
+        %tmp.190 = canhazplz %tmp.187 %tmp.189;
+        bf %tmp.190 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_124_12_124_110_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_124_46_124_69_true:
+        %tmp.191 = lgetv %pr.13;
+        symbol [ pr %tmp.191 124 46 48 ];
+        %tmp.192 = as %tmp.191 { (interface { var restingHeartRate; }) };
+        symbol [ restingHeartRate %tmp.193 124 49 65 ];
+        %tmp.193 = getv %tmp.192 :restingHeartRate;
+        %tmp.194 = null;
+        %tmp.195 = ne %tmp.193 %tmp.194;
+        push %tmp.195;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_124_46_124_69_end:
+        %tmp.196 = phi [%tmp.190 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_124_16_124_69_begin] [%tmp.195 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_124_46_124_69_true] [%tmp.196 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_124_46_124_69_end];
+        bf %tmp.196 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_124_12_124_110_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_124_12_124_110_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_124_75_124_110_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 124 77 ]
+        %tmp.197 = lgetv %d.5;
+        symbol [ d %tmp.197 124 77 78 ];
+        %tmp.198 = lgetv %pr.13;
+        symbol [ pr %tmp.198 124 89 91 ];
+        %tmp.199 = as %tmp.198 { (interface { var restingHeartRate; }) };
+        symbol [ restingHeartRate %tmp.200 124 92 108 ];
+        %tmp.200 = getv %tmp.199 :restingHeartRate;
+        %tmp.201 = "rest";
+        aputv %tmp.197 %tmp.201 %tmp.200;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_124_75_124_110_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_124_12_124_110_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_124_12_124_110_if_end:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_122_12_125_8_stop:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_122_8_125_22_endTry:
+        jsr @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_122_8_125_22_finally;
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_122_8_125_22_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_122_8_125_22_catch:
+        %tmp.202 = exception;
+        push %tmp.202;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 125 10 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_122_8_125_22_catch" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_125_10_125_22_end" ]
+        %e.14 = local;
+        symbol [ e %e.14 125 17 18 ];
+        %tmp.203 = dup %tmp.202;
+        lputv %e.14 %tmp.203;
+        symbol [ e %e.14 125 17 18 ];
+        jsr @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_122_8_125_22_finally;
+        pop;
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_122_8_125_22_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_125_10_125_22_end:
+        try @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_122_8_125_22_catch @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_125_10_125_22_end @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_125_10_125_22_end @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_122_8_125_22_finally;
+        jsr @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_122_8_125_22_finally;
+        throw %tmp.202;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_122_8_125_22_finally:
+        jsrret;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_122_8_125_22_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 126 8 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_94_39_138_4_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_94_39_138_4_stop" ]
+        %g.15 = local;
+        symbol [ g %g.15 126 12 13 ];
+        symbol [ Gregorian %tmp.204 126 16 25 ];
+        %tmp.204 = getm $.Toybox.Time.Gregorian;
+        symbol [ info %tmp.205 126 26 30 ];
+        %tmp.205 = getv function %tmp.204 :info;
+        symbol [ Time %tmp.206 126 31 35 ];
+        %tmp.206 = getm $.Toybox.Time;
+        symbol [ now %tmp.207 126 36 39 ];
+        %tmp.207 = getv function %tmp.206 :now;
+        %tmp.208 = invoke %tmp.206 %tmp.207();
+        symbol [ Time %tmp.209 126 43 47 ];
+        %tmp.209 = getm $.Toybox.Time;
+        symbol [ FORMAT_SHORT %tmp.210 126 48 60 ];
+        %tmp.210 = getv %tmp.209 :FORMAT_SHORT;
+        %tmp.211 = invoke %tmp.204 %tmp.205(%tmp.208, %tmp.210);
+        lputv %g.15 %tmp.211;
+        symbol [ g %g.15 126 12 13 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 127 8 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_94_39_138_4_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_94_39_138_4_stop" ]
+        %day.16 = local;
+        symbol [ day %day.16 127 12 15 ];
+        %tmp.212 = lgetv %g.15;
+        symbol [ g %tmp.212 127 18 19 ];
+        symbol [ year %tmp.213 127 20 24 ];
+        %tmp.213 = getv %tmp.212 :year;
+        symbol [ format %tmp.214 127 25 31 ];
+        %tmp.214 = getv function %tmp.213 :format;
+        %tmp.215 = "%04d";
+        %tmp.216 = invoke %tmp.213 %tmp.214(%tmp.215);
+        %tmp.217 = "-";
+        %tmp.218 = add %tmp.216 %tmp.217;
+        %tmp.219 = lgetv %g.15;
+        symbol [ g %tmp.219 127 48 49 ];
+        symbol [ month %tmp.220 127 50 55 ];
+        %tmp.220 = getv %tmp.219 :month;
+        symbol [ format %tmp.221 127 56 62 ];
+        %tmp.221 = getv function %tmp.220 :format;
+        %tmp.222 = "%02d";
+        %tmp.223 = invoke %tmp.220 %tmp.221(%tmp.222);
+        %tmp.224 = add %tmp.218 %tmp.223;
+        %tmp.225 = "-";
+        %tmp.226 = add %tmp.224 %tmp.225;
+        %tmp.227 = lgetv %g.15;
+        symbol [ g %tmp.227 127 79 80 ];
+        symbol [ day %tmp.228 127 81 84 ];
+        %tmp.228 = getv %tmp.227 :day;
+        symbol [ format %tmp.229 127 85 91 ];
+        %tmp.229 = getv function %tmp.228 :format;
+        %tmp.230 = "%02d";
+        %tmp.231 = invoke %tmp.228 %tmp.229(%tmp.230);
+        %tmp.232 = add %tmp.226 %tmp.231;
+        lputv %day.16 %tmp.232;
+        symbol [ day %day.16 127 12 15 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 128 8 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_94_39_138_4_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_94_39_138_4_stop" ]
+        %opts.17 = local;
+        symbol [ opts %opts.17 128 12 16 ];
+        %tmp.233 = newd 3;
+        %tmp.235 = const :method;
+        symbol [ method %tmp.235 129 13 19 const ];
+        symbol [ Communications %tmp.236 129 23 37 ];
+        %tmp.236 = getm $.Toybox.Communications;
+        symbol [ HTTP_REQUEST_METHOD_POST %tmp.237 129 38 62 ];
+        %tmp.237 = getv %tmp.236 :HTTP_REQUEST_METHOD_POST;
+        %tmp.238 = dup %tmp.233;
+        %tmp.239 = aputv %tmp.238 %tmp.235 %tmp.237;
+        %tmp.241 = const :headers;
+        symbol [ headers %tmp.241 130 13 20 const ];
+        %tmp.242 = newd 2;
+        %tmp.243 = "Content-Type";
+        symbol [ Communications %tmp.244 131 34 48 ];
+        %tmp.244 = getm $.Toybox.Communications;
+        symbol [ REQUEST_CONTENT_TYPE_JSON %tmp.245 131 49 74 ];
+        %tmp.245 = getv %tmp.244 :REQUEST_CONTENT_TYPE_JSON;
+        %tmp.246 = dup %tmp.242;
+        %tmp.247 = aputv %tmp.246 %tmp.243 %tmp.245;
+        %tmp.248 = "apikey";
+        symbol [ Cfg %tmp.250 132 28 31 ];
+        %tmp.250 = getv ? :Cfg;
+        symbol [ KEY %tmp.251 132 32 35 ];
+        %tmp.251 = getv %tmp.250 :KEY;
+        %tmp.252 = dup %tmp.247;
+        %tmp.253 = aputv %tmp.252 %tmp.248 %tmp.251;
+        %tmp.254 = dup %tmp.239;
+        %tmp.255 = aputv %tmp.254 %tmp.241 %tmp.253;
+        %tmp.257 = const :responseType;
+        symbol [ responseType %tmp.257 134 13 25 const ];
+        symbol [ Communications %tmp.258 134 29 43 ];
+        %tmp.258 = getm $.Toybox.Communications;
+        symbol [ HTTP_RESPONSE_CONTENT_TYPE_JSON %tmp.259 134 44 75 ];
+        %tmp.259 = getv %tmp.258 :HTTP_RESPONSE_CONTENT_TYPE_JSON;
+        %tmp.260 = dup %tmp.255;
+        %tmp.261 = aputv %tmp.260 %tmp.257 %tmp.259;
+        lputv %opts.17 %tmp.261;
+        symbol [ opts %opts.17 128 12 16 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 136 8 ]
+        symbol [ Communications %tmp.262 136 8 22 ];
+        %tmp.262 = getm $.Toybox.Communications;
+        symbol [ makeWebRequest %tmp.263 136 23 37 ];
+        %tmp.263 = getv function %tmp.262 :makeWebRequest;
+        symbol [ Cfg %tmp.265 136 38 41 ];
+        %tmp.265 = getv ? :Cfg;
+        symbol [ URL %tmp.266 136 42 45 ];
+        %tmp.266 = getv %tmp.265 :URL;
+        %tmp.267 = "/rest/v1/rpc/health_put";
+        %tmp.268 = add %tmp.266 %tmp.267;
+        %tmp.269 = newd 4;
+        %tmp.270 = "p_token";
+        symbol [ Store %tmp.272 137 26 31 ];
+        %tmp.272 = getv ? :Store;
+        symbol [ token %tmp.273 137 32 37 ];
+        %tmp.273 = getv function %tmp.272 :token;
+        %tmp.274 = invoke %tmp.272 %tmp.273();
+        %tmp.275 = dup %tmp.269;
+        %tmp.276 = aputv %tmp.275 %tmp.270 %tmp.274;
+        %tmp.277 = "p_day";
+        %tmp.278 = lgetv %day.16;
+        symbol [ day %tmp.278 137 52 55 ];
+        %tmp.279 = dup %tmp.276;
+        %tmp.280 = aputv %tmp.279 %tmp.277 %tmp.278;
+        %tmp.281 = "p_src";
+        %tmp.282 = "garmin";
+        %tmp.283 = dup %tmp.280;
+        %tmp.284 = aputv %tmp.283 %tmp.281 %tmp.282;
+        %tmp.285 = "p_data";
+        %tmp.286 = lgetv %d.5;
+        symbol [ d %tmp.286 137 90 91 ];
+        %tmp.287 = dup %tmp.284;
+        %tmp.288 = aputv %tmp.287 %tmp.285 %tmp.286;
+        %tmp.289 = lgetv %opts.17;
+        symbol [ opts %tmp.289 137 94 98 ];
+        %tmp.290 = self;
+        symbol [ method %tmp.291 137 100 106 ];
+        %tmp.291 = getv function %tmp.290 :method;
+        %tmp.293 = const :onHealth;
+        symbol [ onHealth %tmp.293 137 108 116 const ];
+        %tmp.294 = invoke %tmp.290 %tmp.291(%tmp.293);
+        invoke %tmp.262 %tmp.263(%tmp.268, %tmp.288, %tmp.289, %tmp.294);
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_94_39_138_4_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc"; @line = 140; @symbol_functiondef = [onHealth,140,13,21]; @symbol_param<0> = [code,140,22,26]; @symbol_param<1> = [data,140,28,32]; ]
+    function onHealth(code, data) as Void {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_140_42_142_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc" 141 8 ]
+        symbol [ Background %tmp.1 141 8 18 ];
+        %tmp.1 = getm $.Toybox.Background;
+        symbol [ exit %tmp.2 141 19 23 ];
+        %tmp.2 = getv function %tmp.1 :exit;
+        symbol [ gl %tmp.4 141 24 26 ];
+        %tmp.4 = getv ? :gl;
+        invoke %tmp.1 %tmp.2(%tmp.4);
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Service_mc_140_42_142_4_stop:
+    }
+}
+[ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Service.mc"; @line = 1; ]
+<init> {
+}

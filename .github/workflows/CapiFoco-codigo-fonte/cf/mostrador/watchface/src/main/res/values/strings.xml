@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">CapiFoco Grande</string>
+    <string name="cor_horas">Cor das horas</string>
+    <string name="cor_minutos">Cor dos minutos</string>
+    <string name="cor_lateral">Cor do indicador lateral</string>
+    <string name="cor_branco">Branco</string>
+    <string name="cor_verde">Verde</string>
+    <string name="cor_azul">Azul</string>
+    <string name="cor_ciano">Ciano</string>
+    <string name="cor_roxo">Roxo</string>
+    <string name="cor_rosa">Rosa</string>
+    <string name="cor_vermelho">Vermelho</string>
+    <string name="cor_laranja">Laranja</string>
+    <string name="cor_amarelo">Amarelo</string>
+    <string name="cor_cinza">Cinza</string>
+    <string name="slot_lateral">Indicador lateral</string>
+    <string name="slot_dir_cima">Direita em cima</string>
+    <string name="slot_dir_meio">Direita no meio</string>
+    <string name="slot_baixo_esq">Embaixo à esquerda</string>
+    <string name="slot_baixo_dir">Embaixo à direita</string>
+</resources>

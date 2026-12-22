@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.CapiFoco" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FFEBF3F0</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="Theme.CapiFoco.Health" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#FF030B07</item>
+        <item name="android:statusBarColor">#FF030B07</item>
+        <item name="android:navigationBarColor">#FF030B07</item>
+    </style>
+</resources>

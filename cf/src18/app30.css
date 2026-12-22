@@ -23,6 +23,24 @@ html.a30.a30-legacy #a30back{display:flex}
 html.a30-vtt::view-transition-old(root){animation:none}
 html.a30-vtt::view-transition-new(root){animation:a30reveal .8s cubic-bezier(.4,0,.2,1)}
 @keyframes a30reveal{from{clip-path:circle(0 at var(--vx) var(--vy))}to{clip-path:circle(160vmax at var(--vx) var(--vy))}}
+/* Wim Hof ao vivo do relógio (abre sozinho no PC quando você começa no Garmin ou no Galaxy): mesmo visual dos hexágonos */
+html.a30 #brLive{background:#0B0B0C!important;font-family:P30,Poppins,system-ui,sans-serif}
+html.a30 #brLive .bl-orb{border-radius:0!important;box-shadow:none!important;background:#0E3B27!important;clip-path:polygon(25% 6.7%,75% 6.7%,100% 50%,75% 93.3%,25% 93.3%,0 50%);transition-property:transform!important;transition-timing-function:cubic-bezier(.45,0,.25,1)!important}
+html.a30 #brLive .bl-orb::before,html.a30 #brLive .bl-orb::after{content:"";position:absolute;clip-path:polygon(25% 6.7%,75% 6.7%,100% 50%,75% 93.3%,25% 93.3%,0 50%);transition:background-color .8s}
+html.a30 #brLive .bl-orb::before{inset:8%;background:#12A46C}
+html.a30 #brLive .bl-orb::after{inset:16%;background:#3ED598}
+html.a30 #brLive .bl-stage::before{content:"";position:absolute;inset:25%;clip-path:polygon(25% 6.7%,75% 6.7%,100% 50%,75% 93.3%,25% 93.3%,0 50%);background:#0B0B0C;z-index:1}
+html.a30 #brLive .bl-center{z-index:2}
+html.a30 #brLive[data-ph=hold] .bl-orb{background:#0A1F55!important}
+html.a30 #brLive[data-ph=hold] .bl-orb::before{background:#2F5FD0}
+html.a30 #brLive[data-ph=hold] .bl-orb::after{background:#9DBBFF}
+html.a30 #brLive .bl-big{font-weight:600!important;letter-spacing:-.03em;font-size:clamp(40px,7.5vmin,72px)!important}
+html.a30 #brLive .bl-lbl{color:#3ED598!important;font-weight:600}
+html.a30 #brLive[data-ph=hold] .bl-lbl{color:#9DBBFF!important}
+html.a30 #brLive .bl-tag i{background:#3ED598!important}
+html.a30 #brLive .bl-chip{border-color:#2C2C32!important;color:#E2E4EA!important}
+html.a30 #brLive .bl-chip.best,html.a30 #brLive .bl-ok{background:#12A46C!important;border-color:#12A46C!important;color:#fff!important}
+html.a30 #brLive .bl-x{border-color:#2C2C32!important}
 /*@@A30-SCOPED*/
 #a30{--bg:#F3F4F7;--card:#FFFFFF;--ink:#14161C;--ink2:#4F5563;--mute:#6B7180;--line:#DFE2E8;--chip:#F1F2F5;--track:#ECEEF2;--gt:#E6F6EE;--g:#12A46C;--g2:#0B8457;--lk:#0B8457;--ac:#12A46C;--ac2:#0B8457;--at:#E6F6EE;
   --sh:0 1px 2px rgba(20,22,28,.04),0 12px 32px -18px rgba(20,22,28,.2);--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom);
@@ -255,6 +273,12 @@ html.a30-vtt::view-transition-new(root){animation:a30reveal .8s cubic-bezier(.4,
 #a30 .rounds i{width:44px;height:8px;border-radius:5px;background:var(--track);overflow:hidden}
 #a30 .rounds b{display:block;height:100%;width:0;background:var(--g);border-radius:5px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
 #a30 .bst{margin:12px 0 18px;font-size:14px;color:var(--mute);font-weight:500;text-align:center}
+#a30 .bctl{margin:0}
+#a30 .bctl .rb{transition:opacity .35s,scale .45s cubic-bezier(.34,1.56,.64,1),background-color .3s,color .3s}
+#a30 .bctl .rb.off{opacity:0;scale:.6;pointer-events:none}
+#a30 .bctl .rb.arm{background:#FDE7E8;color:#D1434B}
+#a30.dark .bctl .rb.arm{background:rgba(209,67,75,.2);color:#FF8A90}
+#a30 .orbw.pz .hx.r1,#a30 .orbw.pz .hx.r2,#a30 .orbw.pz .hx.r3{opacity:.45;transition:opacity .5s,transform .8s cubic-bezier(.2,.8,.2,1)!important}
 #a30 .rtv{font-size:18px;font-weight:600}
 #a30 .ghost{justify-content:center;color:var(--mute);font-size:14px;background:transparent;border:2px dashed var(--line);box-shadow:none}
 #a30 .garmin{display:flex;align-items:center;gap:14px;padding:14px;border-radius:20px;background:var(--gt);flex:none;transition:background-color .5s}

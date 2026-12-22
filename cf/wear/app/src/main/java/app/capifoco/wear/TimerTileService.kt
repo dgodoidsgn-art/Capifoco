@@ -55,9 +55,9 @@ class TimerTileService : TileService() {
         }
 
     private fun color(mode: String): Int = when (mode) {
-        "short" -> 0xFF7CC79A.toInt()
-        "long" -> 0xFF7CC79A.toInt()
-        else -> 0xFF22A67D.toInt()
+        "short" -> 0xFF9DBBFF.toInt()
+        "long" -> 0xFF9DBBFF.toInt()
+        else -> 0xFF12A46C.toInt()
     }
 
     private fun layout(req: RequestBuilders.TileRequest, t: JSONObject?, paired: Boolean): LayoutElementBuilders.LayoutElement {
@@ -84,7 +84,7 @@ class TimerTileService : TileService() {
             .setEdgeContent(
                 CircularProgressIndicator.Builder()
                     .setProgress(progress)
-                    .setCircularProgressIndicatorColors(ProgressIndicatorColors(argb(color(mode)), argb(0xFF21352C.toInt())))
+                    .setCircularProgressIndicatorColors(ProgressIndicatorColors(argb(color(mode)), argb(0xFF1C1C20.toInt())))
                     .build()
             )
             .setPrimaryLabelTextContent(
@@ -98,7 +98,7 @@ class TimerTileService : TileService() {
                         if (paired) LayoutElementBuilders.Row.Builder()
                             // atalhos do bloco: respirar · play/pausa · nova fase (um toque, sem procurar no app)
                             .addContent(Button.Builder(this, toggleClick("breath")).setTextContent("Ar").setSize(dp(40f))
-                                .setButtonColors(ButtonColors(argb(0xFF192721.toInt()), argb(0xFFFFFFFF.toInt()))).build())
+                                .setButtonColors(ButtonColors(argb(0xFF222226.toInt()), argb(0xFFFFFFFF.toInt()))).build())
                             .addContent(LayoutElementBuilders.Spacer.Builder().setWidth(dp(6f)).build())
                             .addContent(Button.Builder(this, toggleClick("toggle"))
                                 .setTextContent(if (running) "❚❚" else "▶")
@@ -106,14 +106,14 @@ class TimerTileService : TileService() {
                                 .build())
                             .addContent(LayoutElementBuilders.Spacer.Builder().setWidth(dp(6f)).build())
                             .addContent(Button.Builder(this, toggleClick("phase")).setTextContent("Fase").setSize(dp(40f))
-                                .setButtonColors(ButtonColors(argb(0xFF192721.toInt()), argb(0xFFFFFFFF.toInt()))).build())
+                                .setButtonColors(ButtonColors(argb(0xFF222226.toInt()), argb(0xFFFFFFFF.toInt()))).build())
                             .build()
                         else LayoutElementBuilders.Spacer.Builder().setHeight(dp(1f)).build()
                     )
                     .build()
             )
             .setSecondaryLabelTextContent(
-                Text.Builder(this, sub).setTypography(Typography.TYPOGRAPHY_CAPTION1).setColor(argb(0xFF879A91.toInt())).build()
+                Text.Builder(this, sub).setTypography(Typography.TYPOGRAPHY_CAPTION1).setColor(argb(0xFF8D929E.toInt())).build()
             )
             .build()
         val open = openClick()

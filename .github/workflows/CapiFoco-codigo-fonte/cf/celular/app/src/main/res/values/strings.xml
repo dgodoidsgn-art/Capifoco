@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CapiFoco</string>
+    <string name="health_name">CapiFoco · Saúde e celular</string>
+    <string name="widget_desc">O tempo do foco com play/pausa</string>
+    <string name="tile">CapiFoco</string>
+    <string name="sc_flow">Entrar no Flow</string>
+    <string name="sc_breath">Respirar</string>
+    <string name="sc_task">Nova tarefa</string>
+    <string name="sc_health">Saúde e ajustes</string>
+</resources>

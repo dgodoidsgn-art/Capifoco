@@ -15,7 +15,7 @@ class CapiGlance extends WatchUi.GlanceView {
 
     function onUpdate(dc) {
         var h = dc.getHeight();
-        dc.setColor(0x38A171, Graphics.COLOR_TRANSPARENT);   // azul tech
+        dc.setColor(0x00AA55, Graphics.COLOR_TRANSPARENT);   // verde do app
         dc.drawText(0, h * 0.3, Graphics.FONT_XTINY, "CapiFoco", Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
 
         var g = Application.Storage.getValue("g");

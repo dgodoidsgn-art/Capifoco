@@ -10,7 +10,8 @@ import Toybox.WatchUi;
 
 // Quatro telas (UP e DOWN trocam), iguais às do Galaxy Watch:
 // 0 Foco (Pomodoro ou Flow), 1 Wim Hof, 2 Nova fase, 3 Relatório do foco.
-// Fundo preto, detalhes em branco e verde; nenhum número encosta no arco ou nas marcas.
+// Visual do app novo: fundo preto, anel grosso com a bolinha branca na ponta, hexágonos no Wim Hof,
+// verde no foco e azul nas pausas e na retenção. Nenhum número encosta no anel.
 class MainView extends WatchUi.View {
     const PAGES = 4;
     var page = 0;
@@ -19,20 +20,15 @@ class MainView extends WatchUi.View {
     hidden var tick = 0;
     hidden var fast = false;
     hidden var lastTry = -100000;
-    // seno e cosseno das 60 marcas, calculados uma vez só (economiza bateria a cada segundo)
-    hidden var tcos = new [60];
-    hidden var tsin = new [60];
+    // hexágono de cantos arredondados (raio 1), calculado uma vez só
+    hidden var hexU = [];
 
     function initialize() {
         View.initialize();
         ui = new Timer.Timer();
         if (M.breath == null) { M.breath = new Breath(); }
         FL.load();
-        for (var i = 0; i < 60; i++) {
-            var a = Math.toRadians(i * 6 - 90);
-            tcos[i] = Math.cos(a);
-            tsin[i] = Math.sin(a);
-        }
+        buildHex();
         M.loadCache();   // abre na hora com o último estado; o banco confirma logo depois
     }
 
@@ -175,9 +171,9 @@ class MainView extends WatchUi.View {
         return c.hour * 60 + c.min;
     }
 
-    // raio do círculo livre de dentro (o texto nunca passa dele)
+    // raio do círculo livre de dentro do anel (o texto nunca passa dele)
     hidden function inner(cx) {
-        return cx - 36;
+        return cx - 26;
     }
 
     // largura livre dentro de um círculo de raio rin, a uma distância dy do centro
@@ -212,25 +208,15 @@ class MainView extends WatchUi.View {
         U.text(dc, cx, y, font, col, U.fit(dc, font, s, w));
     }
 
-    // mostrador igual ao do PC e do Galaxy: 12 marcas brancas na borda, trilho fino
-    // e o arco verde (sweep 0..1, do topo no sentido do relógio) com a bolinha na ponta
+    // anel igual ao do app: trilho grosso escuro, arco grosso com a ponta redonda e a bolinha branca na ponta.
+    // sweep 0..1 a partir do topo, no sentido do relógio
     hidden function dial(dc, cx, cy, sweep, col) {
-        var ro = cx - 3;
-        for (var i = 0; i < 12; i++) {
-            var k = i * 5;
-            var major = i % 3 == 0;
-            var len = major ? 10 : 6;
-            dc.setPenWidth(major ? 3 : 2);
-            dc.setColor(major ? Graphics.COLOR_WHITE : U.GRAY, Graphics.COLOR_TRANSPARENT);
-            dc.drawLine((cx + tcos[k] * (ro - len)).toNumber(), (cy + tsin[k] * (ro - len)).toNumber(),
-                (cx + tcos[k] * ro).toNumber(), (cy + tsin[k] * ro).toNumber());
-        }
-        var ra = cx - 21;
-        dc.setPenWidth(2);
-        dc.setColor(U.DARK, Graphics.COLOR_TRANSPARENT);
+        var ra = cx - 14;
+        var pw = 12;
+        dc.setPenWidth(pw);
+        dc.setColor(U.trackOf(col), Graphics.COLOR_TRANSPARENT);
         dc.drawCircle(cx, cy, ra);
         if (sweep > 0.003) {
-            dc.setPenWidth(7);
             dc.setColor(col, Graphics.COLOR_TRANSPARENT);
             if (sweep >= 0.997) {
                 dc.drawCircle(cx, cy, ra);
@@ -238,41 +224,83 @@ class MainView extends WatchUi.View {
                 var endDeg = 90 - (sweep * 360).toNumber();
                 if (endDeg < 0) { endDeg += 360; }
                 dc.drawArc(cx, cy, ra, Graphics.ARC_CLOCKWISE, 90, endDeg);
+                dc.fillCircle(cx, cy - ra, pw / 2);   // ponta redonda no topo
             }
-            // bolinha na ponta: branca com aro verde
+            // bolinha branca na ponta, com um respiro preto em volta
             var a = Math.toRadians(90 - sweep * 360);
             var kx = (cx + ra * Math.cos(a)).toNumber();
             var ky = (cy - ra * Math.sin(a)).toNumber();
+            dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+            dc.fillCircle(kx, ky, 10);
             dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-            dc.fillCircle(kx, ky, 6);
-            dc.setPenWidth(2);
-            dc.setColor(col, Graphics.COLOR_TRANSPARENT);
-            dc.drawCircle(kx, ky, 6);
+            dc.fillCircle(kx, ky, 8);
         }
         dc.setPenWidth(1);
     }
 
-    // pontinhos dos pomodoros do dia (com um respiro onde fica a pausa longa)
-    hidden function dayDots(dc, cx, y) {
+    // hexágono de cantos arredondados, igual ao do Wim Hof do app (24 pontos)
+    hidden function buildHex() {
+        var vx = [];
+        var vy = [];
+        for (var i = 0; i < 6; i++) {
+            var a = Math.toRadians(i * 60);
+            vx.add(Math.cos(a));
+            vy.add(Math.sin(a));
+        }
+        for (var j = 0; j < 6; j++) {
+            var p = (j + 5) % 6;
+            var n = (j + 1) % 6;
+            var ax = vx[j] + (vx[p] - vx[j]) * 0.22;
+            var ay = vy[j] + (vy[p] - vy[j]) * 0.22;
+            var bx = vx[j] + (vx[n] - vx[j]) * 0.22;
+            var by = vy[j] + (vy[n] - vy[j]) * 0.22;
+            for (var k = 0; k < 4; k++) {
+                var t = k / 3.0;
+                var u = 1.0 - t;
+                hexU.add([u * u * ax + 2 * u * t * vx[j] + t * t * bx, u * u * ay + 2 * u * t * vy[j] + t * t * by]);
+            }
+        }
+    }
+
+    hidden function hex(dc, cx, cy, r, col) {
+        var pts = [];
+        for (var q = 0; q < hexU.size(); q++) {
+            var pt = hexU[q];
+            pts.add([(cx + pt[0] * r).toNumber(), (cy + pt[1] * r).toNumber()]);
+        }
+        dc.setColor(col, Graphics.COLOR_TRANSPARENT);
+        dc.fillPolygon(pts);
+    }
+
+    // 0 = ar solto (camadas encolhidas), 1 = pulmão cheio (camadas abertas)
+    hidden function openOf(sc) {
+        var o = (sc - 0.56) / 0.44;
+        if (o < 0) { o = 0.0; }
+        if (o > 1) { o = 1.0; }
+        return o;
+    }
+
+    // tracinhos dos pomodoros do dia, como no card Hoje do app (com um respiro onde fica a pausa longa).
+    // o foco rodando agora aparece em verde-claro
+    hidden function daySegs(dc, cx, y, w, live) {
         var day = (M.st != null && M.st["day"] != null) ? M.st["day"] : {};
         var tot = day["tot"] != null ? day["tot"] : 10;
         var aft = day["aft"] != null ? day["aft"] : 5;
         var full = day["full"] != null ? day["full"] : 0;
         if (full > tot) { tot = full; }
-        var step = 12;
-        var gap = 8;
-        var width = (tot - 1) * step + (aft < tot ? gap : 0);
-        var x = cx - width / 2;
+        if (tot < 1) { tot = 1; }
+        var bw = U.chord(w, y, 36);
+        var gap = 4;
+        var extra = aft < tot ? 6 : 0;
+        var sw = (bw - (tot - 1) * gap - extra) / tot;
+        if (sw < 3) { sw = 3; }
+        var x = cx - bw / 2;
         for (var i = 0; i < tot; i++) {
-            if (i < full) {
-                dc.setColor(U.FOCUS, Graphics.COLOR_TRANSPARENT);
-                dc.fillCircle(x, y, 4);
-            } else {
-                dc.setColor(U.DARK, Graphics.COLOR_TRANSPARENT);
-                dc.fillCircle(x, y, 3);
-            }
-            x += step;
-            if (i == aft - 1) { x += gap; }
+            var col = i < full ? U.FOCUS : (i == full && live ? U.CYAN : U.DARK);
+            dc.setColor(col, Graphics.COLOR_TRANSPARENT);
+            dc.fillRoundedRectangle(x, y - 3, sw, 6, 3);
+            x += sw + gap;
+            if (i == aft - 1) { x += extra; }
         }
     }
 
@@ -322,15 +350,16 @@ class MainView extends WatchUi.View {
         var tot = day["tot"] != null ? day["tot"] : 10;
         var dayDone = full >= tot && !running && focus;
 
-        // em cima: só nas pausas (o nome) ou com UP (hora e batimento)
-        var yTop = cy - (rin * 0.62).toNumber();
+        // em cima: o nome da etapa (como no app); com UP, a hora e o batimento
+        var yTop = cy - (rin * 0.58).toNumber();
         if (info) {
             var bpm = bpmNow();
             line(dc, cx, cy, yTop, rin, fx, Graphics.COLOR_WHITE, clockNow() + (bpm != null ? "  " + bpm + " bpm" : ""));
-        } else if (!focus) {
-            line(dc, cx, cy, yTop, rin, fx, col, U.modeLabel(mode));
         } else if (M.err != null && M.offline()) {
             line(dc, cx, cy, yTop, rin, fx, U.GRAY, "offline");
+        } else {
+            var paused = !running && left > 0 && left < dur - 1000;
+            line(dc, cx, cy, yTop, rin, fx, focus ? U.GRAY : col, U.modeLabel(mode) + (paused ? " · pausado" : ""));
         }
 
         // tempo grande: a maior fonte que couber dentro do arco
@@ -339,7 +368,7 @@ class MainView extends WatchUi.View {
         U.text(dc, cx, cy - 4, tf, running ? Graphics.COLOR_WHITE : U.GRAY, txt);
 
         // embaixo, uma linha só
-        var ySub = cy + (rin * 0.58).toNumber();
+        var ySub = cy + (rin * 0.56).toNumber();
         var tt = t["tt"];
         var hasT = tt != null && tt.length() > 0;
         if (dayDone) {
@@ -350,6 +379,8 @@ class MainView extends WatchUi.View {
             line(dc, cx, cy, ySub, rin, fx, col, "volta às " + U.two(g2.hour) + ":" + U.two(g2.min));
         } else if (focus && hasT) {
             line(dc, cx, cy, ySub, rin, fx, U.DIM, tt);
+        } else if (focus) {
+            line(dc, cx, cy, ySub, rin, fx, U.DARK, "de " + U.clock(dur));
         }
     }
 
@@ -366,15 +397,15 @@ class MainView extends WatchUi.View {
         var frac = (el % FL.BLOCK).toFloat() / FL.BLOCK;
         dial(dc, cx, cy, frac, U.FOCUS);
 
-        var yTop = cy - (rin * 0.62).toNumber();
-        line(dc, cx, cy, yTop, rin, fx, U.FOCUS, "Flow");
+        var yTop = cy - (rin * 0.58).toNumber();
+        line(dc, cx, cy, yTop, rin, fx, U.FOCUS, FL.run ? "Flow" : "Flow · pausado");
 
         var s = el;
         var txt = s >= 3600 ? (s / 3600) + ":" + U.two((s / 60) % 60) + ":" + U.two(s % 60) : U.two(s / 60) + ":" + U.two(s % 60);
         var tf = fitFont(dc, txt, cy, cy - 4, rin, [Graphics.FONT_NUMBER_HOT, Graphics.FONT_NUMBER_MEDIUM, Graphics.FONT_NUMBER_MILD]);
         U.text(dc, cx, cy - 4, tf, FL.run ? Graphics.COLOR_WHITE : U.GRAY, txt);
 
-        var ySub = cy + (rin * 0.58).toNumber();
+        var ySub = cy + (rin * 0.56).toNumber();
         var done = el / FL.BLOCK;
         var t = M.timer();
         var tt = t != null ? t["tt"] : null;
@@ -410,19 +441,26 @@ class MainView extends WatchUi.View {
         var ph = b.phase;
         var fx = Graphics.FONT_XTINY;
 
-        // início: o botão verde e as rodadas
+        // início: os 4 hexágonos parados, as 30 respirações no meio e START para começar
         if (ph.equals("setup")) {
-            U.text(dc, cx, (h * 0.18).toNumber(), fx, U.FOCUS, "Wim Hof");
-            dc.setColor(U.FOCUS, Graphics.COLOR_TRANSPARENT);
-            dc.fillCircle(cx, cy - 10, 38);
-            lungs(dc, cx, cy - 10, Graphics.COLOR_BLACK);
-            U.text(dc, cx, cy + 46, Graphics.FONT_TINY, Graphics.COLOR_WHITE, b.rounds() + " × " + b.breaths());
+            U.text(dc, cx, (h * 0.13).toNumber(), fx, U.FOCUS, "Wim Hof");
+            var rs = (w * 0.34).toNumber();
+            hex(dc, cx, cy, rs, U.DEEP);
+            hex(dc, cx, cy, rs * 0.86, U.FOCUS);
+            hex(dc, cx, cy, rs * 0.72, U.LIGHT);
+            hex(dc, cx, cy, rs * 0.58, Graphics.COLOR_BLACK);
+            var n0 = b.breaths().toString();
+            var rf = (rs * 0.58 * 0.8).toNumber();
+            var nf = fitFont(dc, n0, cy, cy - 8, rf, [Graphics.FONT_NUMBER_MEDIUM, Graphics.FONT_NUMBER_MILD, Graphics.FONT_LARGE]);
+            U.text(dc, cx, cy - 8, nf, Graphics.COLOR_WHITE, n0);
+            U.text(dc, cx, cy + 22, fx, U.LIGHT, "START");
+            U.text(dc, cx, (h * 0.87).toNumber(), fx, U.GRAY, b.rounds() + " rodadas de " + b.breaths());
             return;
         }
 
         // fim: melhor retenção em destaque e as rodadas embaixo
         if (ph.equals("done")) {
-            U.text(dc, cx, (h * 0.20).toNumber(), Graphics.FONT_TINY, Graphics.COLOR_WHITE, "Concluído");
+            U.text(dc, cx, (h * 0.20).toNumber(), Graphics.FONT_TINY, U.FOCUS, "Concluído");
             var best = 0;
             for (var i = 0; i < b.holds.size(); i++) { if (b.holds[i] > best) { best = b.holds[i]; } }
             var y = (h * 0.38).toNumber();
@@ -443,27 +481,29 @@ class MainView extends WatchUi.View {
             return;
         }
 
-        // esfera verde que enche e esvazia; na retenção fica só o aro claro
+        // hexágonos como no app: 3 camadas que abrem e fecham com a respiração (a de fora vem
+        // um pouquinho depois, em onda) e a face preta fixa no meio. Verde respirando, azul na retenção.
         var hold = ph.equals("hold");
-        var col = hold ? U.CYAN : U.FOCUS;
-        var maxR = (w * 0.36).toNumber();
-        dc.setColor(U.DARK, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
-        dc.drawCircle(cx, cy, maxR);
-        var rad = (maxR * b.scale()).toNumber();
-        dc.setColor(hold ? U.HOLD_BG : U.BREATH_BG, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(cx, cy, rad);
-        dc.setColor(col, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
-        dc.drawCircle(cx, cy, rad);
-        dc.setPenWidth(1);
+        var c1 = hold ? U.BLUE_DEEP : U.DEEP;
+        var c2 = hold ? U.BLUE2 : U.FOCUS;
+        var c3 = hold ? U.BLUE : U.LIGHT;
+        var col = c3;
+        var big0 = (w * 0.42).toNumber();
+        var face = big0 * 0.58;
+        var o1 = openOf(b.scaleAt(140));
+        var o2 = openOf(b.scaleAt(70));
+        var o3 = openOf(b.scaleAt(0));
+        hex(dc, cx, cy, big0 * (0.70 + 0.30 * o1), c1);
+        hex(dc, cx, cy, big0 * 0.86 * (0.767 + 0.233 * o2), c2);
+        hex(dc, cx, cy, big0 * 0.72 * (0.861 + 0.139 * o3), c3);
+        hex(dc, cx, cy, face, Graphics.COLOR_BLACK);
 
-        // rodadas: pontinhos no topo (branco = feita, verde = atual)
+        // rodadas: pontinhos no topo (branco = feita, cor da fase = atual)
         var n = b.rounds();
         for (var k = 1; k <= n; k++) {
             var dx = cx + (k - (n + 1) / 2.0) * 16;
             dc.setColor(k < b.round ? Graphics.COLOR_WHITE : (k == b.round ? col : U.DARK), Graphics.COLOR_TRANSPARENT);
-            dc.fillCircle(dx, h * 0.10, k == b.round ? 4 : 3);
+            dc.fillCircle(dx, h * 0.07, k == b.round ? 4 : 3);
         }
 
         var big = "";
@@ -482,19 +522,19 @@ class MainView extends WatchUi.View {
             var left = b.rec() - (now - b.phaseAt) / 1000;
             if (left < 0) { left = 0; }
             big = left.toString();
-            label = "Inspire e segure";
+            label = "Segure o ar";
         } else {
             label = "Solte";
         }
-        var rin = maxR - 8;
+        var rin = (face * 0.8).toNumber();
         if (big.length() > 0) {
-            var bf = fitFont(dc, big, cy, cy - 10, rin, [Graphics.FONT_NUMBER_MEDIUM, Graphics.FONT_NUMBER_MILD, Graphics.FONT_LARGE]);
-            U.text(dc, cx, cy - 10, bf, Graphics.COLOR_WHITE, big);
+            var bf = fitFont(dc, big, cy, cy - 8, rin, [Graphics.FONT_NUMBER_MEDIUM, Graphics.FONT_NUMBER_MILD, Graphics.FONT_LARGE]);
+            U.text(dc, cx, cy - 8, bf, Graphics.COLOR_WHITE, big);
         }
-        line(dc, cx, cy, big.length() > 0 ? cy + 28 : cy, rin, Graphics.FONT_TINY, Graphics.COLOR_WHITE, label);
+        line(dc, cx, cy, big.length() > 0 ? cy + 24 : cy, rin, fx, col, label);
 
         // batimentos: discreto, embaixo da esfera
-        var yHr = (h * 0.90).toNumber();
+        var yHr = (h * 0.92).toNumber();
         var bpm = b.hr;
         var live = bpm != null && bpm > 0;
         heart(dc, cx - 20, yHr, live && (tick % 2 == 0 || fast));
@@ -510,62 +550,72 @@ class MainView extends WatchUi.View {
     }
 
     // ---------------- 2 · Nova fase ----------------
-    // dias grandes e, embaixo, horas, minutos e segundos contando; as 60 marcas acendem com os segundos
+    // como no app: o anel mostra quanto falta para o próximo marco; no meio o "Dia" grande,
+    // embaixo o tempo exato contando (dias, horas, minutos e segundos) e o próximo marco
     hidden function drawPhase(dc) {
         var w = dc.getWidth();
         var h = dc.getHeight();
         var cx = w / 2;
         var cy = h / 2;
-        var rin = cx - 30;
+        var rin = inner(cx);
         var fx = Graphics.FONT_XTINY;
         var ph = M.st != null ? M.st["ph"] : null;
         if (ph == null) {
-            secTicks(dc, cx, cy, -1);
+            dial(dc, cx, cy, 0.0, U.FOCUS);
             line(dc, cx, cy, cy - 12, rin, Graphics.FONT_SMALL, U.FOCUS, "Nova fase");
             line(dc, cx, cy, cy + 16, rin, fx, U.GRAY, M.st == null ? "carregando..." : "comece pelo app");
             return;
         }
         var el = ph["el"] + (System.getTimer() - M.at) / 1000;
         var name = ph["name"] != null ? ph["name"] : "Nova fase";
-        var neg = el < 0;
-        var s = neg ? -el : el;
-        var d = s / 86400;
-        var hh = (s / 3600) % 24;
-        var mm = (s / 60) % 60;
-        var ss = s % 60;
+        var yName = cy - (rin * 0.72).toNumber();
+        var yLab = cy - (rin * 0.46).toNumber();
+        var yBig = cy - 2;
+        var yHms = cy + (rin * 0.44).toNumber();
+        var yNext = cy + (rin * 0.68).toNumber();
 
-        secTicks(dc, cx, cy, ss);
+        // agendada: contagem regressiva, anel vazio
+        if (el < 0) {
+            var s0 = -el;
+            var d0 = s0 / 86400;
+            var hms0 = U.two((s0 / 3600) % 24) + ":" + U.two((s0 / 60) % 60) + ":" + U.two(s0 % 60);
+            dial(dc, cx, cy, 0.0, U.FOCUS);
+            line(dc, cx, cy, yName, rin, fx, U.FOCUS, name);
+            line(dc, cx, cy, yLab, rin, fx, U.GRAY, "COMEÇA EM");
+            var t0 = d0 > 0 ? d0.toString() : hms0;
+            var f0 = fitFont(dc, t0, cy, yBig, rin, [Graphics.FONT_NUMBER_HOT, Graphics.FONT_NUMBER_MEDIUM, Graphics.FONT_NUMBER_MILD]);
+            U.text(dc, cx, yBig, f0, Graphics.COLOR_WHITE, t0);
+            if (d0 > 0) { line(dc, cx, cy, yHms, rin, Graphics.FONT_TINY, Graphics.COLOR_WHITE, (d0 == 1 ? "dia e " : "dias e ") + hms0); }
+            return;
+        }
 
-        line(dc, cx, cy, cy - (rin * 0.66).toNumber(), rin, fx, U.FOCUS, neg ? "começa em" : name);
-        var dt = d.toString();
-        var df = fitFont(dc, dt, cy, cy - 18, rin, [Graphics.FONT_NUMBER_HOT, Graphics.FONT_NUMBER_MEDIUM, Graphics.FONT_NUMBER_MILD]);
-        U.text(dc, cx, cy - 18, df, Graphics.COLOR_WHITE, dt);
-        var yLab = cy + (rin * 0.22).toNumber();
-        line(dc, cx, cy, yLab, rin, fx, U.GRAY, d == 1 ? "dia" : "dias");
-        var yHms = cy + (rin * 0.48).toNumber();
-        var hms = U.two(hh) + "h " + U.two(mm) + "m " + U.two(ss) + "s";
-        var hf = fitFont(dc, hms, cy, yHms, rin, [Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY]);
+        var pd = M.phaseDay();
+        var day = pd != null ? pd[0] : 1;
+        var ck = System.getClockTime();
+        var dayF = day + (ck.hour * 3600 + ck.min * 60 + ck.sec) / 86400.0;
+        var nx = 0;
+        var pv = 1;
+        for (var i = 0; i < U.MILES.size(); i++) {
+            var mi = U.MILES[i];
+            if (mi <= day) { pv = mi; } else if (nx == 0) { nx = mi; }
+        }
+        var frac = 1.0;
+        if (nx > 0) { frac = (dayF - pv) / (nx - pv); }
+        if (frac < 0) { frac = 0.0; }
+        if (frac > 1) { frac = 1.0; }
+        dial(dc, cx, cy, frac, U.FOCUS);
+
+        line(dc, cx, cy, yName, rin, fx, U.FOCUS, name);
+        line(dc, cx, cy, yLab, rin, fx, U.GRAY, "DIA");
+        var dt = day.toString();
+        var df = fitFont(dc, dt, cy, yBig, rin, [Graphics.FONT_NUMBER_HOT, Graphics.FONT_NUMBER_MEDIUM, Graphics.FONT_NUMBER_MILD]);
+        U.text(dc, cx, yBig, df, Graphics.COLOR_WHITE, dt);
+
+        var d = el / 86400;
+        var hms = d + "d " + U.two((el / 3600) % 24) + "h " + U.two((el / 60) % 60) + "m " + U.two(el % 60) + "s";
+        var hf = fitFont(dc, hms, cy, yHms, rin, [Graphics.FONT_TINY, Graphics.FONT_XTINY]);
         U.text(dc, cx, yHms, hf, Graphics.COLOR_WHITE, hms);
-        if (!neg) {
-            var startSec = Time.now().value() - el;
-            var si = Gregorian.info(new Time.Moment(startSec), Time.FORMAT_SHORT);
-            line(dc, cx, cy, cy + (rin * 0.74).toNumber(), rin, fx, U.GRAY, "desde " + U.two(si.day) + "/" + U.two(si.month) + "/" + U.two(si.year % 100));
-        }
-    }
-
-    // 60 marquinhas na borda: as que já passaram neste minuto ficam verdes
-    hidden function secTicks(dc, cx, cy, sec) {
-        var r = cx - 3;
-        for (var i = 0; i < 60; i++) {
-            var major = i % 5 == 0;
-            var lit = i <= sec;
-            var len = major ? 9 : 5;
-            dc.setPenWidth(major ? 3 : 2);
-            dc.setColor(lit ? U.FOCUS : (major ? U.GRAY : U.DARK), Graphics.COLOR_TRANSPARENT);
-            dc.drawLine((cx + tcos[i] * (r - len)).toNumber(), (cy + tsin[i] * (r - len)).toNumber(),
-                (cx + tcos[i] * r).toNumber(), (cy + tsin[i] * r).toNumber());
-        }
-        dc.setPenWidth(1);
+        line(dc, cx, cy, yNext, rin, fx, U.GRAY, nx > 0 ? "próximo: " + U.mileTxt(nx) : "todos os marcos");
     }
 
     // ---------------- 3 · Relatório do foco (hoje) ----------------
@@ -575,7 +625,7 @@ class MainView extends WatchUi.View {
         var cx = w / 2;
         var fx = Graphics.FONT_XTINY;
         var st = M.st;
-        U.text(dc, cx, (h * 0.17).toNumber(), fx, U.FOCUS, "Relatório · hoje");
+        U.text(dc, cx, (h * 0.16).toNumber(), fx, U.FOCUS, "Hoje");
         if (st == null) {
             U.text(dc, cx, h / 2, fx, U.GRAY, "carregando...");
             return;
@@ -603,9 +653,10 @@ class MainView extends WatchUi.View {
         }
         mins = mins.toNumber();
         var big = mins >= 60 ? (mins / 60) + "h " + U.two(mins % 60) + "min" : mins + " min";
-        var yb = (h * 0.33).toNumber();
+        var yb = (h * 0.30).toNumber();
         U.text(dc, cx, yb, Graphics.FONT_LARGE, Graphics.COLOR_WHITE, U.fit(dc, Graphics.FONT_LARGE, big, U.chord(w, yb, 20)));
-        U.text(dc, cx, (h * 0.465).toNumber(), Graphics.FONT_TINY, U.FOCUS, full + " de " + tot + " pomodoros");
+        U.text(dc, cx, (h * 0.42).toNumber(), fx, U.GRAY, full + " de " + tot + " pomodoros");
+        daySegs(dc, cx, (h * 0.52).toNumber(), w, live != null);
 
         // linha do dia: 8h às 20h (estica se focar antes ou depois)
         var blk = day["blk"] != null ? day["blk"] : [];
@@ -623,7 +674,7 @@ class MainView extends WatchUi.View {
         var lo = h0 * 60.0;
         var span = (h1 - h0) * 60.0;
 
-        var y = (h * 0.60).toNumber();
+        var y = (h * 0.66).toNumber();
         var bw = U.chord(w, y, 30);
         var x0 = cx - bw / 2;
         var bh = 10;
@@ -654,7 +705,6 @@ class MainView extends WatchUi.View {
         dc.drawText(cx, yl, fx, ((h0 + h1) / 2) + "h", Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
         dc.drawText(x0 + bw, yl, fx, h1 + "h", Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER);
 
-        dayDots(dc, cx, (h * 0.82).toNumber());
     }
 }
 

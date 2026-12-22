@@ -1,0 +1,11 @@
+cf/web/files.json
+__pycache__/
+node_modules/
+cf/desktop/capifoco-desktop/dist/
+cf/desktop/capifoco-desktop/src/site/files.json
+cf/celular/app/src/main/assets/site/
+cf/celular/.gradle/
+cf/celular/build/
+cf/celular/app/build/
+cf/ipad/build/
+cf/ipad/*.xcodeproj/

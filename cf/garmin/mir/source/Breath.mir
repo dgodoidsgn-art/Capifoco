@@ -1,0 +1,2021 @@
+[ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Lang,1,14,18]; ]
+import Toybox.Lang;
+[ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [Sensor,2,14,20]; ]
+import Toybox.Sensor;
+[ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 3; @symbol_importdef<0> = [Toybox,3,7,13]; @symbol_importdef<1> = [System,3,14,20]; ]
+import Toybox.System;
+[ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 4; @symbol_importdef<0> = [Toybox,4,7,13]; @symbol_importdef<1> = [Timer,4,14,19]; ]
+import Toybox.Timer;
+[ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 5; @symbol_importdef<0> = [Toybox,5,7,13]; @symbol_importdef<1> = [WatchUi,5,14,21]; ]
+import Toybox.WatchUi;
+[ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 9; @symbol_classdef = [Breath,9,6,12]; ]
+class Breath {
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 9; ]
+    <init> {
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 15 8 ]
+        %tmp.1 = newa 0;
+        putv self :holds %tmp.1;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 18 15 ]
+        %tmp.2 = newa 0;
+        putv self :hrAll %tmp.2;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 20 15 ]
+        %tmp.3 = newa 0;
+        putv self :hrHolds %tmp.3;
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 9; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 10; @position = 8; @symbol_vardef = [phase,10,8,13]; ]
+    var phase = "setup";
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 11; @position = 8; @symbol_vardef = [round,11,8,13]; ]
+    var round = 0;
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 12; @position = 8; @symbol_vardef = [breathN,12,8,15]; ]
+    var breathN = 0;
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 13; @position = 8; @symbol_vardef = [inhaling,13,8,16]; ]
+    var inhaling = false;
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 14; @position = 8; @symbol_vardef = [phaseAt,14,8,15]; ]
+    var phaseAt = 0;
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 15; @position = 8; @symbol_vardef = [holds,15,8,13]; ]
+    var holds;
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 16; @position = 8; @symbol_vardef = [saved,16,8,13]; ]
+    var saved = null;
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 17; @position = 8; @symbol_vardef = [hr,17,8,10]; ]
+    var hr = null;
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 18; @position = 15; @symbol_vardef = [hrAll,18,15,20]; ]
+    protected
+    var hrAll;
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 19; @position = 15; @symbol_vardef = [hrHoldMin,19,15,24]; ]
+    protected
+    var hrHoldMin = 0;
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 20; @position = 15; @symbol_vardef = [hrHolds,20,15,22]; ]
+    protected
+    var hrHolds;
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 21; @position = 15; @symbol_vardef = [step,21,15,19]; ]
+    protected
+    var step;
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 23; @position = 15; @symbol_vardef = [aFrom,23,15,20]; ]
+    protected
+    var aFrom = 0.6;
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 24; @position = 15; @symbol_vardef = [aTo,24,15,18]; ]
+    protected
+    var aTo = 0.6;
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 25; @position = 15; @symbol_vardef = [aAt,25,15,18]; ]
+    protected
+    var aAt = 0;
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 26; @position = 15; @symbol_vardef = [aDur,26,15,19]; ]
+    protected
+    var aDur = 1;
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 28; @symbol_functiondef = [initialize,28,13,23]; ]
+    function initialize() as Void {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_28_26_30_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 29 8 ]
+        symbol [ Timer %tmp.3 29 19 24 ];
+        %tmp.3 = getm $.Toybox.Timer;
+        symbol [ Timer %tmp.4 29 25 30 ];
+        %tmp.4 = getv function ? %tmp.3 :Timer;
+        %tmp.1 = newc %tmp.4 ();
+        symbol [ step ? 29 8 12 ];
+        putv self :step %tmp.1;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_28_26_30_4_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 32; @symbol_functiondef = [cfg,32,13,16]; @symbol_param<0> = [k,32,17,18]; @symbol_param<1> = [d,32,20,21]; ]
+    function cfg(k, d) {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_32_23_36_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 33 8 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_33_8_33_59_if_stmt:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_33_12_33_41_begin:
+        symbol [ M %tmp.2 33 12 13 ];
+        %tmp.2 = getv ? :M;
+        symbol [ st %tmp.3 33 14 16 ];
+        %tmp.3 = getv %tmp.2 :st;
+        %tmp.4 = null;
+        %tmp.5 = eq %tmp.3 %tmp.4;
+        bt %tmp.5 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_33_8_33_59_if_true;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_33_28_33_41_false:
+        symbol [ M %tmp.7 33 28 29 ];
+        %tmp.7 = getv ? :M;
+        symbol [ st %tmp.8 33 30 32 ];
+        %tmp.8 = getv %tmp.7 :st;
+        %tmp.9 = "s";
+        %tmp.10 = agetv %tmp.8 %tmp.9;
+        %tmp.11 = null;
+        %tmp.12 = eq %tmp.10 %tmp.11;
+        push %tmp.12;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_33_28_33_41_end:
+        %tmp.13 = phi [%tmp.5 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_33_12_33_41_begin] [%tmp.12 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_33_28_33_41_false] [%tmp.13 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_33_28_33_41_end];
+        bf %tmp.13 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_33_8_33_59_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_33_8_33_59_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_33_47_33_59_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 33 49 ]
+        %tmp.14 = lgetv %d;
+        symbol [ d %tmp.14 33 56 57 ];
+        ret %tmp.14;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_33_47_33_59_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_33_8_33_59_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_33_8_33_59_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 34 8 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_32_23_36_4_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_32_23_36_4_stop" ]
+        %v.1 = local;
+        symbol [ v %v.1 34 12 13 ];
+        symbol [ M %tmp.16 34 16 17 ];
+        %tmp.16 = getv ? :M;
+        symbol [ st %tmp.17 34 18 20 ];
+        %tmp.17 = getv %tmp.16 :st;
+        %tmp.18 = "s";
+        %tmp.19 = agetv %tmp.17 %tmp.18;
+        %tmp.20 = lgetv %k;
+        symbol [ k %tmp.20 34 26 27 ];
+        %tmp.21 = agetv %tmp.19 %tmp.20;
+        lputv %v.1 %tmp.21;
+        symbol [ v %v.1 34 12 13 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 35 8 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_35_15_35_31_begin:
+        %tmp.22 = lgetv %v.1;
+        symbol [ v %tmp.22 35 15 16 ];
+        %tmp.23 = null;
+        %tmp.24 = eq %tmp.22 %tmp.23;
+        bf %tmp.24 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_35_15_35_31_else_false;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_35_15_35_31_true:
+        %tmp.25 = lgetv %d;
+        symbol [ d %tmp.25 35 27 28 ];
+        push %tmp.25;
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_35_15_35_31_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_35_15_35_31_else_false:
+        %tmp.26 = lgetv %v.1;
+        symbol [ v %tmp.26 35 31 32 ];
+        %tmp.27 = as %tmp.26 { (!Null) };
+        push %tmp.27;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_35_15_35_31_end:
+        %tmp.28 = phi [%tmp.24 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_35_15_35_31_begin] [%tmp.25 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_35_15_35_31_true] [%tmp.27 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_35_15_35_31_else_false] [%tmp.28 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_35_15_35_31_end];
+        ret %tmp.28;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_32_23_36_4_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 39; @symbol_functiondef = [rounds,39,13,19]; ]
+    function rounds() {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_39_22_39_34_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 39 24 ]
+        %tmp.1 = 3;
+        ret %tmp.1;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_39_22_39_34_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 40; @symbol_functiondef = [breaths,40,13,20]; ]
+    function breaths() {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_40_23_40_36_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 40 25 ]
+        %tmp.1 = 30;
+        ret %tmp.1;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_40_23_40_36_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 41; @symbol_functiondef = [rec,41,13,16]; ]
+    function rec() {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_41_19_41_32_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 41 21 ]
+        %tmp.1 = 20;
+        ret %tmp.1;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_41_19_41_32_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 42; @position = 15; @symbol_vardef = [sid,42,15,18]; ]
+    protected
+    var sid = 0;
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 43; @position = 15; @symbol_vardef = [stepAt,43,15,21]; ]
+    protected
+    var stepAt = 0;
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 46; @symbol_functiondef = [mirror,46,13,19]; @symbol_param<0> = [ph,46,20,22]; ]
+    function mirror(ph) {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_46_24_54_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 47 8 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_47_8_47_32_if_stmt:
+        symbol [ sid %tmp.2 47 12 15 ];
+        %tmp.2 = getv ? :sid;
+        %tmp.3 = 0;
+        %tmp.4 = eq %tmp.2 %tmp.3;
+        bf %tmp.4 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_47_8_47_32_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_47_8_47_32_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_47_22_47_32_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 47 24 ]
+        ret ?;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_47_22_47_32_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_47_8_47_32_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_47_8_47_32_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 48 8 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_46_24_54_4_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_46_24_54_4_stop" ]
+        %now.1 = local;
+        symbol [ now %now.1 48 12 15 ];
+        symbol [ System %tmp.5 48 18 24 ];
+        %tmp.5 = getm $.Toybox.System;
+        symbol [ getTimer %tmp.6 48 25 33 ];
+        %tmp.6 = getv function %tmp.5 :getTimer;
+        %tmp.7 = invoke %tmp.5 %tmp.6();
+        lputv %now.1 %tmp.7;
+        symbol [ now %now.1 48 12 15 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 49 8 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_46_24_54_4_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_46_24_54_4_stop" ]
+        %el.2 = local;
+        symbol [ el %el.2 49 12 14 ];
+        %tmp.8 = 0;
+        lputv %el.2 %tmp.8;
+        symbol [ el %el.2 49 12 14 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 50 8 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_50_8_50_77_if_stmt:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_50_12_50_52_begin:
+        %tmp.9 = lgetv %ph;
+        symbol [ ph %tmp.9 50 12 14 ];
+        symbol [ equals %tmp.10 50 15 21 ];
+        %tmp.10 = getv function %tmp.9 :equals;
+        %tmp.11 = "hold";
+        %tmp.12 = invoke %tmp.9 %tmp.10(%tmp.11);
+        bt %tmp.12 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_50_8_50_77_if_true;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_50_33_50_52_false:
+        %tmp.13 = lgetv %ph;
+        symbol [ ph %tmp.13 50 33 35 ];
+        symbol [ equals %tmp.14 50 36 42 ];
+        %tmp.14 = getv function %tmp.13 :equals;
+        %tmp.15 = "recover";
+        %tmp.16 = invoke %tmp.13 %tmp.14(%tmp.15);
+        push %tmp.16;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_50_33_50_52_end:
+        %tmp.17 = phi [%tmp.12 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_50_12_50_52_begin] [%tmp.16 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_50_33_50_52_false] [%tmp.17 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_50_33_50_52_end];
+        bf %tmp.17 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_50_8_50_77_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_50_8_50_77_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_50_55_50_77_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 50 57 ]
+        %tmp.18 = lgetv %now.1;
+        symbol [ now %tmp.18 50 62 65 ];
+        symbol [ phaseAt %tmp.20 50 68 75 ];
+        %tmp.20 = getv ? :phaseAt;
+        %tmp.21 = sub %tmp.18 %tmp.20;
+        lputv %el.2 %tmp.21;
+        symbol [ el %el.2 50 57 59 ];
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_50_55_50_77_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_50_8_50_77_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_50_8_50_77_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 51 8 ]
+        symbol [ Live %tmp.23 51 8 12 ];
+        %tmp.23 = getv ? :Live;
+        symbol [ send %tmp.24 51 13 17 ];
+        %tmp.24 = getv function %tmp.23 :send;
+        %tmp.25 = newd 15;
+        %tmp.26 = "sid";
+        symbol [ sid %tmp.28 51 28 31 ];
+        %tmp.28 = getv ? :sid;
+        %tmp.29 = dup %tmp.25;
+        %tmp.30 = aputv %tmp.29 %tmp.26 %tmp.28;
+        %tmp.31 = "ph";
+        %tmp.32 = lgetv %ph;
+        symbol [ ph %tmp.32 51 41 43 ];
+        %tmp.33 = dup %tmp.30;
+        %tmp.34 = aputv %tmp.33 %tmp.31 %tmp.32;
+        %tmp.35 = "r";
+        symbol [ round %tmp.37 51 52 57 ];
+        %tmp.37 = getv ? :round;
+        %tmp.38 = dup %tmp.34;
+        %tmp.39 = aputv %tmp.38 %tmp.35 %tmp.37;
+        %tmp.40 = "R";
+        %tmp.41 = self;
+        symbol [ rounds %tmp.42 51 66 72 ];
+        %tmp.42 = getv function %tmp.41 :rounds;
+        %tmp.43 = invoke %tmp.41 %tmp.42();
+        %tmp.44 = dup %tmp.39;
+        %tmp.45 = aputv %tmp.44 %tmp.40 %tmp.43;
+        %tmp.46 = "n";
+        symbol [ breathN %tmp.48 51 83 90 ];
+        %tmp.48 = getv ? :breathN;
+        %tmp.49 = dup %tmp.45;
+        %tmp.50 = aputv %tmp.49 %tmp.46 %tmp.48;
+        %tmp.51 = "N";
+        %tmp.52 = self;
+        symbol [ breaths %tmp.53 51 99 106 ];
+        %tmp.53 = getv function %tmp.52 :breaths;
+        %tmp.54 = invoke %tmp.52 %tmp.53();
+        %tmp.55 = dup %tmp.50;
+        %tmp.56 = aputv %tmp.55 %tmp.51 %tmp.54;
+        %tmp.57 = "inh";
+        symbol [ inhaling %tmp.59 52 21 29 ];
+        %tmp.59 = getv ? :inhaling;
+        %tmp.60 = dup %tmp.56;
+        %tmp.61 = aputv %tmp.60 %tmp.57 %tmp.59;
+        %tmp.62 = "inMs";
+        %tmp.63 = 2000;
+        %tmp.64 = dup %tmp.61;
+        %tmp.65 = aputv %tmp.64 %tmp.62 %tmp.63;
+        %tmp.66 = "exMs";
+        %tmp.67 = 2000;
+        %tmp.68 = dup %tmp.65;
+        %tmp.69 = aputv %tmp.68 %tmp.66 %tmp.67;
+        %tmp.70 = "rec";
+        %tmp.71 = self;
+        symbol [ rec %tmp.72 52 72 75 ];
+        %tmp.72 = getv function %tmp.71 :rec;
+        %tmp.73 = invoke %tmp.71 %tmp.72();
+        %tmp.74 = dup %tmp.69;
+        %tmp.75 = aputv %tmp.74 %tmp.70 %tmp.73;
+        %tmp.76 = "hr";
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_52_87_52_104_begin:
+        symbol [ hr %tmp.78 52 87 89 ];
+        %tmp.78 = getv ? :hr;
+        %tmp.79 = null;
+        %tmp.80 = eq %tmp.78 %tmp.79;
+        bf %tmp.80 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_52_87_52_104_else_false;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_52_87_52_104_true:
+        %tmp.81 = 0;
+        push %tmp.81;
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_52_87_52_104_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_52_87_52_104_else_false:
+        symbol [ hr %tmp.83 52 104 106 ];
+        %tmp.83 = getv ? :hr;
+        %tmp.84 = as %tmp.83 { (!Null) };
+        push %tmp.84;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_52_87_52_104_end:
+        %tmp.85 = phi [%tmp.80 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_52_87_52_104_begin] [%tmp.81 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_52_87_52_104_true] [%tmp.84 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_52_87_52_104_else_false] [%tmp.85 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_52_87_52_104_end];
+        %tmp.86 = dup %tmp.75;
+        %tmp.87 = aputv %tmp.86 %tmp.76 %tmp.85;
+        %tmp.88 = "holds";
+        symbol [ holds %tmp.90 53 23 28 ];
+        %tmp.90 = getv ? :holds;
+        %tmp.91 = dup %tmp.87;
+        %tmp.92 = aputv %tmp.91 %tmp.88 %tmp.90;
+        %tmp.93 = "el";
+        %tmp.94 = lgetv %el.2;
+        symbol [ el %tmp.94 53 38 40 ];
+        %tmp.95 = dup %tmp.92;
+        %tmp.96 = aputv %tmp.95 %tmp.93 %tmp.94;
+        %tmp.97 = "bel";
+        %tmp.98 = lgetv %now.1;
+        symbol [ now %tmp.98 53 51 54 ];
+        symbol [ stepAt %tmp.100 53 57 63 ];
+        %tmp.100 = getv ? :stepAt;
+        %tmp.101 = sub %tmp.98 %tmp.100;
+        %tmp.102 = dup %tmp.96;
+        %tmp.103 = aputv %tmp.102 %tmp.97 %tmp.101;
+        %tmp.104 = "sim";
+        %tmp.105 = 1;
+        %tmp.106 = dup %tmp.103;
+        %tmp.107 = aputv %tmp.106 %tmp.104 %tmp.105;
+        invoke %tmp.23 %tmp.24(%tmp.107);
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_46_24_54_4_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 57; @symbol_functiondef = [beat,57,13,17]; ]
+    function beat() {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_57_20_62_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 58 8 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_58_8_58_45_if_stmt:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_58_12_58_32_begin:
+        %tmp.1 = self;
+        symbol [ active %tmp.2 58 13 19 ];
+        %tmp.2 = getv function %tmp.1 :active;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        %tmp.4 = not %tmp.3;
+        bt %tmp.4 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_58_8_58_45_if_true;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_58_25_58_32_false:
+        symbol [ sid %tmp.6 58 25 28 ];
+        %tmp.6 = getv ? :sid;
+        %tmp.7 = 0;
+        %tmp.8 = eq %tmp.6 %tmp.7;
+        push %tmp.8;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_58_25_58_32_end:
+        %tmp.9 = phi [%tmp.4 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_58_12_58_32_begin] [%tmp.8 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_58_25_58_32_false] [%tmp.9 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_58_25_58_32_end];
+        bf %tmp.9 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_58_8_58_45_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_58_8_58_45_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_58_35_58_45_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 58 37 ]
+        ret ?;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_58_35_58_45_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_58_8_58_45_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_58_8_58_45_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 59 8 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_59_8_61_8_if_stmt:
+        symbol [ System %tmp.10 59 12 18 ];
+        %tmp.10 = getm $.Toybox.System;
+        symbol [ getTimer %tmp.11 59 19 27 ];
+        %tmp.11 = getv function %tmp.10 :getTimer;
+        %tmp.12 = invoke %tmp.10 %tmp.11();
+        symbol [ Live %tmp.14 59 32 36 ];
+        %tmp.14 = getv ? :Live;
+        symbol [ lastSend %tmp.15 59 37 45 ];
+        %tmp.15 = getv %tmp.14 :lastSend;
+        %tmp.16 = sub %tmp.12 %tmp.15;
+        %tmp.17 = 8000;
+        %tmp.18 = gt %tmp.16 %tmp.17;
+        bf %tmp.18 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_59_8_61_8_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_59_8_61_8_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_59_54_61_8_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 60 12 ]
+        %tmp.19 = self;
+        symbol [ mirror %tmp.20 60 12 18 ];
+        %tmp.20 = getv function %tmp.19 :mirror;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_60_19_60_55_begin:
+        symbol [ phase %tmp.22 60 19 24 ];
+        %tmp.22 = getv ? :phase;
+        symbol [ equals %tmp.23 60 25 31 ];
+        %tmp.23 = getv function %tmp.22 :equals;
+        %tmp.24 = "pause";
+        %tmp.25 = invoke %tmp.22 %tmp.23(%tmp.24);
+        bf %tmp.25 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_60_19_60_55_else_false;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_60_19_60_55_true:
+        %tmp.26 = "recover";
+        push %tmp.26;
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_60_19_60_55_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_60_19_60_55_else_false:
+        symbol [ phase %tmp.28 60 55 60 ];
+        %tmp.28 = getv ? :phase;
+        push %tmp.28;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_60_19_60_55_end:
+        %tmp.29 = phi [%tmp.25 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_60_19_60_55_begin] [%tmp.26 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_60_19_60_55_true] [%tmp.28 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_60_19_60_55_else_false] [%tmp.29 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_60_19_60_55_end];
+        invoke %tmp.19 %tmp.20(%tmp.29);
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_59_54_61_8_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_59_8_61_8_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_59_8_61_8_if_end:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_57_20_62_4_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 65; @symbol_functiondef = [anim,65,13,17]; @symbol_param<0> = [to,65,18,20]; @symbol_param<1> = [dur,65,22,25]; ]
+    function anim(to, dur) {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_65_27_70_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 66 8 ]
+        %tmp.1 = self;
+        symbol [ scale %tmp.2 66 16 21 ];
+        %tmp.2 = getv function %tmp.1 :scale;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        symbol [ aFrom ? 66 8 13 ];
+        putv self :aFrom %tmp.3;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 67 8 ]
+        %tmp.4 = lgetv %to;
+        symbol [ to %tmp.4 67 14 16 ];
+        symbol [ aTo ? 67 8 11 ];
+        putv self :aTo %tmp.4;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 68 8 ]
+        symbol [ System %tmp.5 68 14 20 ];
+        %tmp.5 = getm $.Toybox.System;
+        symbol [ getTimer %tmp.6 68 21 29 ];
+        %tmp.6 = getv function %tmp.5 :getTimer;
+        %tmp.7 = invoke %tmp.5 %tmp.6();
+        symbol [ aAt ? 68 8 11 ];
+        putv self :aAt %tmp.7;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 69 8 ]
+        %tmp.8 = lgetv %dur;
+        symbol [ dur %tmp.8 69 15 18 ];
+        symbol [ aDur ? 69 8 12 ];
+        putv self :aDur %tmp.8;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_65_27_70_4_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 72; @symbol_functiondef = [animating,72,13,22]; ]
+    function animating() {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_72_25_74_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 73 8 ]
+        symbol [ System %tmp.1 73 15 21 ];
+        %tmp.1 = getm $.Toybox.System;
+        symbol [ getTimer %tmp.2 73 22 30 ];
+        %tmp.2 = getv function %tmp.1 :getTimer;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        symbol [ aAt %tmp.5 73 35 38 ];
+        %tmp.5 = getv ? :aAt;
+        %tmp.6 = sub %tmp.3 %tmp.5;
+        symbol [ aDur %tmp.8 73 41 45 ];
+        %tmp.8 = getv ? :aDur;
+        %tmp.9 = 100;
+        %tmp.10 = add %tmp.8 %tmp.9;
+        %tmp.11 = lt %tmp.6 %tmp.10;
+        ret %tmp.11;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_72_25_74_4_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 77; @symbol_functiondef = [scale,77,13,18]; ]
+    function scale() {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_77_21_83_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 78 8 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_77_21_83_4_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_77_21_83_4_stop" ]
+        %p.1 = local;
+        symbol [ p %p.1 78 12 13 ];
+        symbol [ System %tmp.1 78 17 23 ];
+        %tmp.1 = getm $.Toybox.System;
+        symbol [ getTimer %tmp.2 78 24 32 ];
+        %tmp.2 = getv function %tmp.1 :getTimer;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        symbol [ aAt %tmp.5 78 37 40 ];
+        %tmp.5 = getv ? :aAt;
+        %tmp.6 = sub %tmp.3 %tmp.5;
+        symbol [ toFloat %tmp.7 78 42 49 ];
+        %tmp.7 = getv function %tmp.6 :toFloat;
+        %tmp.8 = invoke %tmp.6 %tmp.7();
+        symbol [ aDur %tmp.10 78 54 58 ];
+        %tmp.10 = getv ? :aDur;
+        %tmp.11 = div %tmp.8 %tmp.10;
+        lputv %p.1 %tmp.11;
+        symbol [ p %p.1 78 12 13 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 79 8 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_79_8_79_30_if_stmt:
+        %tmp.12 = lgetv %p.1;
+        symbol [ p %tmp.12 79 12 13 ];
+        %tmp.13 = 0;
+        %tmp.14 = lt %tmp.12 %tmp.13;
+        bf %tmp.14 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_79_8_79_30_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_79_8_79_30_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_79_19_79_30_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 79 21 ]
+        %tmp.15 = 0.0;
+        lputv %p.1 %tmp.15;
+        symbol [ p %p.1 79 21 22 ];
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_79_19_79_30_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_79_8_79_30_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_79_8_79_30_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 80 8 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_80_8_80_30_if_stmt:
+        %tmp.16 = lgetv %p.1;
+        symbol [ p %tmp.16 80 12 13 ];
+        %tmp.17 = 1;
+        %tmp.18 = gt %tmp.16 %tmp.17;
+        bf %tmp.18 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_80_8_80_30_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_80_8_80_30_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_80_19_80_30_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 80 21 ]
+        %tmp.19 = 1.0;
+        lputv %p.1 %tmp.19;
+        symbol [ p %p.1 80 21 22 ];
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_80_19_80_30_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_80_8_80_30_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_80_8_80_30_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 81 8 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_77_21_83_4_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_77_21_83_4_stop" ]
+        %e.2 = local;
+        symbol [ e %e.2 81 12 13 ];
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_81_16_81_70_begin:
+        %tmp.20 = lgetv %p.1;
+        symbol [ p %tmp.20 81 16 17 ];
+        %tmp.21 = 0.5;
+        %tmp.22 = lt %tmp.20 %tmp.21;
+        bf %tmp.22 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_81_16_81_70_else_false;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_81_16_81_70_true:
+        %tmp.23 = 2;
+        %tmp.24 = lgetv %p.1;
+        symbol [ p %tmp.24 81 30 31 ];
+        %tmp.25 = mul %tmp.23 %tmp.24;
+        %tmp.26 = lgetv %p.1;
+        symbol [ p %tmp.26 81 34 35 ];
+        %tmp.27 = mul %tmp.25 %tmp.26;
+        push %tmp.27;
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_81_16_81_70_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_81_16_81_70_else_false:
+        %tmp.28 = 1;
+        %tmp.29 = 2;
+        %tmp.30 = 2;
+        %tmp.31 = lgetv %p.1;
+        symbol [ p %tmp.31 81 51 52 ];
+        %tmp.32 = mul %tmp.30 %tmp.31;
+        %tmp.33 = sub %tmp.29 %tmp.32;
+        %tmp.34 = 2;
+        %tmp.35 = 2;
+        %tmp.36 = lgetv %p.1;
+        symbol [ p %tmp.36 81 65 66 ];
+        %tmp.37 = mul %tmp.35 %tmp.36;
+        %tmp.38 = sub %tmp.34 %tmp.37;
+        %tmp.39 = mul %tmp.33 %tmp.38;
+        %tmp.40 = 2;
+        %tmp.41 = div %tmp.39 %tmp.40;
+        %tmp.42 = sub %tmp.28 %tmp.41;
+        push %tmp.42;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_81_16_81_70_end:
+        %tmp.43 = phi [%tmp.22 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_81_16_81_70_begin] [%tmp.27 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_81_16_81_70_true] [%tmp.42 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_81_16_81_70_else_false] [%tmp.43 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_81_16_81_70_end];
+        lputv %e.2 %tmp.43;
+        symbol [ e %e.2 81 12 13 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 82 8 ]
+        symbol [ aFrom %tmp.45 82 15 20 ];
+        %tmp.45 = getv ? :aFrom;
+        symbol [ aTo %tmp.47 82 24 27 ];
+        %tmp.47 = getv ? :aTo;
+        symbol [ aFrom %tmp.49 82 30 35 ];
+        %tmp.49 = getv ? :aFrom;
+        %tmp.50 = sub %tmp.47 %tmp.49;
+        %tmp.51 = lgetv %e.2;
+        symbol [ e %tmp.51 82 39 40 ];
+        %tmp.52 = mul %tmp.50 %tmp.51;
+        %tmp.53 = add %tmp.45 %tmp.52;
+        ret %tmp.53;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_77_21_83_4_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 85; @symbol_functiondef = [active,85,13,19]; ]
+    function active() {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_85_22_87_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 86 8 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_86_15_86_112_begin:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_86_15_86_87_begin:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_86_15_86_60_begin:
+        symbol [ phase %tmp.2 86 15 20 ];
+        %tmp.2 = getv ? :phase;
+        symbol [ equals %tmp.3 86 21 27 ];
+        %tmp.3 = getv function %tmp.2 :equals;
+        %tmp.4 = "breath";
+        %tmp.5 = invoke %tmp.2 %tmp.3(%tmp.4);
+        %tmp.6 = dup %tmp.5;
+        bt %tmp.6 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_86_41_86_60_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_86_41_86_60_false:
+        symbol [ phase %tmp.8 86 41 46 ];
+        %tmp.8 = getv ? :phase;
+        symbol [ equals %tmp.9 86 47 53 ];
+        %tmp.9 = getv function %tmp.8 :equals;
+        %tmp.10 = "hold";
+        %tmp.11 = invoke %tmp.8 %tmp.9(%tmp.10);
+        %tmp.12 = or %tmp.5 %tmp.11;
+        push %tmp.12;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_86_41_86_60_end:
+        %tmp.13 = phi [%tmp.6 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_86_15_86_60_begin] [%tmp.12 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_86_41_86_60_false] [%tmp.13 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_86_41_86_60_end];
+        %tmp.14 = dup %tmp.13;
+        bt %tmp.14 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_86_65_86_87_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_86_65_86_87_false:
+        symbol [ phase %tmp.16 86 65 70 ];
+        %tmp.16 = getv ? :phase;
+        symbol [ equals %tmp.17 86 71 77 ];
+        %tmp.17 = getv function %tmp.16 :equals;
+        %tmp.18 = "recover";
+        %tmp.19 = invoke %tmp.16 %tmp.17(%tmp.18);
+        %tmp.20 = or %tmp.13 %tmp.19;
+        push %tmp.20;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_86_65_86_87_end:
+        %tmp.21 = phi [%tmp.14 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_86_15_86_87_begin] [%tmp.20 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_86_65_86_87_false] [%tmp.21 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_86_65_86_87_end];
+        %tmp.22 = dup %tmp.21;
+        bt %tmp.22 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_86_92_86_112_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_86_92_86_112_false:
+        symbol [ phase %tmp.24 86 92 97 ];
+        %tmp.24 = getv ? :phase;
+        symbol [ equals %tmp.25 86 98 104 ];
+        %tmp.25 = getv function %tmp.24 :equals;
+        %tmp.26 = "pause";
+        %tmp.27 = invoke %tmp.24 %tmp.25(%tmp.26);
+        %tmp.28 = or %tmp.21 %tmp.27;
+        push %tmp.28;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_86_92_86_112_end:
+        %tmp.29 = phi [%tmp.22 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_86_15_86_112_begin] [%tmp.28 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_86_92_86_112_false] [%tmp.29 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_86_92_86_112_end];
+        ret %tmp.29;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_85_22_87_4_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 89; @symbol_functiondef = [start,89,13,18]; ]
+    function start() {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_89_21_100_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 90 8 ]
+        symbol [ System %tmp.1 90 15 21 ];
+        %tmp.1 = getm $.Toybox.System;
+        symbol [ getTimer %tmp.2 90 22 30 ];
+        %tmp.2 = getv function %tmp.1 :getTimer;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        %tmp.4 = 100000;
+        %tmp.5 = mod %tmp.3 %tmp.4;
+        %tmp.6 = 1;
+        %tmp.7 = add %tmp.5 %tmp.6;
+        symbol [ sid ? 90 8 11 ];
+        putv self :sid %tmp.7;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 91 8 ]
+        %tmp.8 = 1;
+        symbol [ round ? 91 8 13 ];
+        putv self :round %tmp.8;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 92 8 ]
+        %tmp.9 = newa 0;
+        symbol [ holds ? 92 8 13 ];
+        putv self :holds %tmp.9;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 93 8 ]
+        %tmp.10 = newa 0;
+        symbol [ hrAll ? 93 8 13 ];
+        putv self :hrAll %tmp.10;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 94 8 ]
+        %tmp.11 = newa 0;
+        symbol [ hrHolds ? 94 8 15 ];
+        putv self :hrHolds %tmp.11;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 95 8 ]
+        %tmp.12 = null;
+        symbol [ saved ? 95 8 13 ];
+        putv self :saved %tmp.12;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 96 8 ]
+        %tmp.13 = 0.6;
+        symbol [ aFrom ? 96 8 13 ];
+        putv self :aFrom %tmp.13;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 97 8 ]
+        %tmp.14 = 0.6;
+        symbol [ aTo ? 97 8 11 ];
+        putv self :aTo %tmp.14;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 98 8 ]
+        %tmp.15 = self;
+        symbol [ sensorsOn %tmp.16 98 8 17 ];
+        %tmp.16 = getv function %tmp.15 :sensorsOn;
+        invoke %tmp.15 %tmp.16();
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 99 8 ]
+        %tmp.17 = self;
+        symbol [ beginRound %tmp.18 99 8 18 ];
+        %tmp.18 = getv function %tmp.17 :beginRound;
+        invoke %tmp.17 %tmp.18();
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_89_21_100_4_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 102; @symbol_functiondef = [beginRound,102,13,23]; ]
+    function beginRound() as Void {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_102_34_106_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 103 8 ]
+        %tmp.1 = "breath";
+        symbol [ phase ? 103 8 13 ];
+        putv self :phase %tmp.1;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 104 8 ]
+        %tmp.2 = 0;
+        symbol [ breathN ? 104 8 15 ];
+        putv self :breathN %tmp.2;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 105 8 ]
+        %tmp.3 = self;
+        symbol [ nextBreath %tmp.4 105 8 18 ];
+        %tmp.4 = getv function %tmp.3 :nextBreath;
+        invoke %tmp.3 %tmp.4();
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_102_34_106_4_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 108; @symbol_functiondef = [nextBreath,108,13,23]; ]
+    function nextBreath() as Void {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_108_34_127_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 109 8 ]
+        symbol [ breathN %tmp.1 109 8 15 ];
+        %tmp.1 = getv self :breathN;
+        %tmp.2 = 1;
+        %tmp.3 = add %tmp.1 %tmp.2;
+        symbol [ breathN ? 109 8 15 ];
+        putv self :breathN dup %tmp.3;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 110 8 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_110_8_113_8_if_stmt:
+        symbol [ breathN %tmp.5 110 12 19 ];
+        %tmp.5 = getv ? :breathN;
+        %tmp.6 = self;
+        symbol [ breaths %tmp.7 110 22 29 ];
+        %tmp.7 = getv function %tmp.6 :breaths;
+        %tmp.8 = invoke %tmp.6 %tmp.7();
+        %tmp.9 = gt %tmp.5 %tmp.8;
+        bf %tmp.9 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_110_8_113_8_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_110_8_113_8_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_110_33_113_8_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 111 12 ]
+        %tmp.10 = self;
+        symbol [ startHold %tmp.11 111 12 21 ];
+        %tmp.11 = getv function %tmp.10 :startHold;
+        invoke %tmp.10 %tmp.11();
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 112 12 ]
+        ret ?;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_110_33_113_8_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_110_8_113_8_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_110_8_113_8_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 114 8 ]
+        %tmp.12 = true;
+        symbol [ inhaling ? 114 8 16 ];
+        putv self :inhaling %tmp.12;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 115 8 ]
+        symbol [ System %tmp.13 115 18 24 ];
+        %tmp.13 = getm $.Toybox.System;
+        symbol [ getTimer %tmp.14 115 25 33 ];
+        %tmp.14 = getv function %tmp.13 :getTimer;
+        %tmp.15 = invoke %tmp.13 %tmp.14();
+        symbol [ phaseAt ? 115 8 15 ];
+        putv self :phaseAt %tmp.15;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 116 8 ]
+        symbol [ phaseAt %tmp.17 116 17 24 ];
+        %tmp.17 = getv ? :phaseAt;
+        symbol [ stepAt ? 116 8 14 ];
+        putv self :stepAt %tmp.17;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 117 8 ]
+        %tmp.18 = self;
+        symbol [ anim %tmp.19 117 8 12 ];
+        %tmp.19 = getv function %tmp.18 :anim;
+        %tmp.20 = 1.0;
+        %tmp.21 = 1900;
+        invoke %tmp.18 %tmp.19(%tmp.20, %tmp.21);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 118 8 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_118_8_122_8_if_stmt:
+        symbol [ breathN %tmp.23 118 12 19 ];
+        %tmp.23 = getv ? :breathN;
+        %tmp.24 = self;
+        symbol [ breaths %tmp.25 118 23 30 ];
+        %tmp.25 = getv function %tmp.24 :breaths;
+        %tmp.26 = invoke %tmp.24 %tmp.25();
+        %tmp.27 = eq %tmp.23 %tmp.26;
+        bf %tmp.27 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_118_8_122_8_if_else_false;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_118_8_122_8_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_118_34_120_8_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 119 12 ]
+        symbol [ U %tmp.29 119 12 13 ];
+        %tmp.29 = getv ? :U;
+        symbol [ vibe %tmp.30 119 14 18 ];
+        %tmp.30 = getv function %tmp.29 :vibe;
+        %tmp.31 = newa 10;
+        %tmp.32 = 100;
+        %tmp.33 = dup %tmp.31;
+        %tmp.34 = aputv %tmp.33 0 %tmp.32;
+        %tmp.35 = 180;
+        %tmp.36 = dup %tmp.34;
+        %tmp.37 = aputv %tmp.36 1 %tmp.35;
+        %tmp.38 = 0;
+        %tmp.39 = dup %tmp.37;
+        %tmp.40 = aputv %tmp.39 2 %tmp.38;
+        %tmp.41 = 110;
+        %tmp.42 = dup %tmp.40;
+        %tmp.43 = aputv %tmp.42 3 %tmp.41;
+        %tmp.44 = 100;
+        %tmp.45 = dup %tmp.43;
+        %tmp.46 = aputv %tmp.45 4 %tmp.44;
+        %tmp.47 = 180;
+        %tmp.48 = dup %tmp.46;
+        %tmp.49 = aputv %tmp.48 5 %tmp.47;
+        %tmp.50 = 0;
+        %tmp.51 = dup %tmp.49;
+        %tmp.52 = aputv %tmp.51 6 %tmp.50;
+        %tmp.53 = 110;
+        %tmp.54 = dup %tmp.52;
+        %tmp.55 = aputv %tmp.54 7 %tmp.53;
+        %tmp.56 = 100;
+        %tmp.57 = dup %tmp.55;
+        %tmp.58 = aputv %tmp.57 8 %tmp.56;
+        %tmp.59 = 180;
+        %tmp.60 = dup %tmp.58;
+        %tmp.61 = aputv %tmp.60 9 %tmp.59;
+        invoke %tmp.29 %tmp.30(%tmp.61);
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_118_34_120_8_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_118_8_122_8_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_118_8_122_8_if_else_false:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_120_15_122_8_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 121 12 ]
+        symbol [ U %tmp.63 121 12 13 ];
+        %tmp.63 = getv ? :U;
+        symbol [ vibe %tmp.64 121 14 18 ];
+        %tmp.64 = getv function %tmp.63 :vibe;
+        %tmp.65 = newa 2;
+        %tmp.66 = 100;
+        %tmp.67 = dup %tmp.65;
+        %tmp.68 = aputv %tmp.67 0 %tmp.66;
+        %tmp.69 = 260;
+        %tmp.70 = dup %tmp.68;
+        %tmp.71 = aputv %tmp.70 1 %tmp.69;
+        invoke %tmp.63 %tmp.64(%tmp.71);
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_120_15_122_8_stop:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_118_8_122_8_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 123 8 ]
+        symbol [ step %tmp.73 123 8 12 ];
+        %tmp.73 = getv ? :step;
+        symbol [ start %tmp.74 123 13 18 ];
+        %tmp.74 = getv function %tmp.73 :start;
+        %tmp.75 = self;
+        symbol [ method %tmp.76 123 19 25 ];
+        %tmp.76 = getv function %tmp.75 :method;
+        %tmp.78 = const :exhale;
+        symbol [ exhale %tmp.78 123 27 33 const ];
+        %tmp.79 = invoke %tmp.75 %tmp.76(%tmp.78);
+        %tmp.80 = 2000;
+        %tmp.81 = false;
+        invoke %tmp.73 %tmp.74(%tmp.79, %tmp.80, %tmp.81);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 125 8 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_125_8_125_66_if_stmt:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_125_12_125_43_begin:
+        symbol [ breathN %tmp.83 125 12 19 ];
+        %tmp.83 = getv ? :breathN;
+        %tmp.84 = 1;
+        %tmp.85 = eq %tmp.83 %tmp.84;
+        bt %tmp.85 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_125_8_125_66_if_true;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_125_28_125_43_false:
+        symbol [ breathN %tmp.87 125 28 35 ];
+        %tmp.87 = getv ? :breathN;
+        %tmp.88 = 6;
+        %tmp.89 = mod %tmp.87 %tmp.88;
+        %tmp.90 = 0;
+        %tmp.91 = eq %tmp.89 %tmp.90;
+        push %tmp.91;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_125_28_125_43_end:
+        %tmp.92 = phi [%tmp.85 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_125_12_125_43_begin] [%tmp.91 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_125_28_125_43_false] [%tmp.92 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_125_28_125_43_end];
+        bf %tmp.92 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_125_8_125_66_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_125_8_125_66_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_125_46_125_66_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 125 48 ]
+        %tmp.93 = self;
+        symbol [ mirror %tmp.94 125 48 54 ];
+        %tmp.94 = getv function %tmp.93 :mirror;
+        %tmp.95 = "breath";
+        invoke %tmp.93 %tmp.94(%tmp.95);
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_125_46_125_66_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_125_8_125_66_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_125_8_125_66_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 126 8 ]
+        symbol [ WatchUi %tmp.96 126 8 15 ];
+        %tmp.96 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.97 126 16 29 ];
+        %tmp.97 = getv function %tmp.96 :requestUpdate;
+        invoke %tmp.96 %tmp.97();
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_108_34_127_4_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 129; @symbol_functiondef = [exhale,129,13,19]; ]
+    function exhale() as Void {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_129_30_137_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 130 8 ]
+        %tmp.1 = false;
+        symbol [ inhaling ? 130 8 16 ];
+        putv self :inhaling %tmp.1;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 131 8 ]
+        symbol [ System %tmp.2 131 18 24 ];
+        %tmp.2 = getm $.Toybox.System;
+        symbol [ getTimer %tmp.3 131 25 33 ];
+        %tmp.3 = getv function %tmp.2 :getTimer;
+        %tmp.4 = invoke %tmp.2 %tmp.3();
+        symbol [ phaseAt ? 131 8 15 ];
+        putv self :phaseAt %tmp.4;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 132 8 ]
+        symbol [ phaseAt %tmp.6 132 17 24 ];
+        %tmp.6 = getv ? :phaseAt;
+        symbol [ stepAt ? 132 8 14 ];
+        putv self :stepAt %tmp.6;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 133 8 ]
+        %tmp.7 = self;
+        symbol [ anim %tmp.8 133 8 12 ];
+        %tmp.8 = getv function %tmp.7 :anim;
+        %tmp.9 = 0.62;
+        %tmp.10 = 1900;
+        invoke %tmp.7 %tmp.8(%tmp.9, %tmp.10);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 134 8 ]
+        symbol [ U %tmp.12 134 8 9 ];
+        %tmp.12 = getv ? :U;
+        symbol [ vibe %tmp.13 134 10 14 ];
+        %tmp.13 = getv function %tmp.12 :vibe;
+        %tmp.14 = newa 6;
+        %tmp.15 = 90;
+        %tmp.16 = dup %tmp.14;
+        %tmp.17 = aputv %tmp.16 0 %tmp.15;
+        %tmp.18 = 110;
+        %tmp.19 = dup %tmp.17;
+        %tmp.20 = aputv %tmp.19 1 %tmp.18;
+        %tmp.21 = 0;
+        %tmp.22 = dup %tmp.20;
+        %tmp.23 = aputv %tmp.22 2 %tmp.21;
+        %tmp.24 = 110;
+        %tmp.25 = dup %tmp.23;
+        %tmp.26 = aputv %tmp.25 3 %tmp.24;
+        %tmp.27 = 90;
+        %tmp.28 = dup %tmp.26;
+        %tmp.29 = aputv %tmp.28 4 %tmp.27;
+        %tmp.30 = 110;
+        %tmp.31 = dup %tmp.29;
+        %tmp.32 = aputv %tmp.31 5 %tmp.30;
+        invoke %tmp.12 %tmp.13(%tmp.32);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 135 8 ]
+        symbol [ step %tmp.34 135 8 12 ];
+        %tmp.34 = getv ? :step;
+        symbol [ start %tmp.35 135 13 18 ];
+        %tmp.35 = getv function %tmp.34 :start;
+        %tmp.36 = self;
+        symbol [ method %tmp.37 135 19 25 ];
+        %tmp.37 = getv function %tmp.36 :method;
+        %tmp.39 = const :nextBreath;
+        symbol [ nextBreath %tmp.39 135 27 37 const ];
+        %tmp.40 = invoke %tmp.36 %tmp.37(%tmp.39);
+        %tmp.41 = 2000;
+        %tmp.42 = false;
+        invoke %tmp.34 %tmp.35(%tmp.40, %tmp.41, %tmp.42);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 136 8 ]
+        symbol [ WatchUi %tmp.43 136 8 15 ];
+        %tmp.43 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.44 136 16 29 ];
+        %tmp.44 = getv function %tmp.43 :requestUpdate;
+        invoke %tmp.43 %tmp.44();
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_129_30_137_4_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 139; @symbol_functiondef = [startHold,139,13,22]; ]
+    function startHold() {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_139_25_147_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 140 8 ]
+        %tmp.1 = "hold";
+        symbol [ phase ? 140 8 13 ];
+        putv self :phase %tmp.1;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 141 8 ]
+        symbol [ System %tmp.2 141 18 24 ];
+        %tmp.2 = getm $.Toybox.System;
+        symbol [ getTimer %tmp.3 141 25 33 ];
+        %tmp.3 = getv function %tmp.2 :getTimer;
+        %tmp.4 = invoke %tmp.2 %tmp.3();
+        symbol [ phaseAt ? 141 8 15 ];
+        putv self :phaseAt %tmp.4;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 142 8 ]
+        %tmp.5 = 0;
+        symbol [ hrHoldMin ? 142 8 17 ];
+        putv self :hrHoldMin %tmp.5;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 143 8 ]
+        %tmp.6 = self;
+        symbol [ anim %tmp.7 143 8 12 ];
+        %tmp.7 = getv function %tmp.6 :anim;
+        %tmp.8 = 0.56;
+        %tmp.9 = 1200;
+        invoke %tmp.6 %tmp.7(%tmp.8, %tmp.9);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 144 8 ]
+        symbol [ U %tmp.11 144 8 9 ];
+        %tmp.11 = getv ? :U;
+        symbol [ vibe %tmp.12 144 10 14 ];
+        %tmp.12 = getv function %tmp.11 :vibe;
+        %tmp.13 = newa 2;
+        %tmp.14 = 100;
+        %tmp.15 = dup %tmp.13;
+        %tmp.16 = aputv %tmp.15 0 %tmp.14;
+        %tmp.17 = 1000;
+        %tmp.18 = dup %tmp.16;
+        %tmp.19 = aputv %tmp.18 1 %tmp.17;
+        invoke %tmp.11 %tmp.12(%tmp.19);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 145 8 ]
+        %tmp.20 = self;
+        symbol [ mirror %tmp.21 145 8 14 ];
+        %tmp.21 = getv function %tmp.20 :mirror;
+        %tmp.22 = "hold";
+        invoke %tmp.20 %tmp.21(%tmp.22);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 146 8 ]
+        symbol [ WatchUi %tmp.23 146 8 15 ];
+        %tmp.23 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.24 146 16 29 ];
+        %tmp.24 = getv function %tmp.23 :requestUpdate;
+        invoke %tmp.23 %tmp.24();
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_139_25_147_4_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 150; @symbol_functiondef = [recover,150,13,20]; ]
+    function recover() {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_150_23_162_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 151 8 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_151_8_151_45_if_stmt:
+        symbol [ phase %tmp.2 151 13 18 ];
+        %tmp.2 = getv ? :phase;
+        symbol [ equals %tmp.3 151 19 25 ];
+        %tmp.3 = getv function %tmp.2 :equals;
+        %tmp.4 = "hold";
+        %tmp.5 = invoke %tmp.2 %tmp.3(%tmp.4);
+        %tmp.6 = not %tmp.5;
+        bf %tmp.6 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_151_8_151_45_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_151_8_151_45_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_151_35_151_45_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 151 37 ]
+        ret ?;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_151_35_151_45_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_151_8_151_45_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_151_8_151_45_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 152 8 ]
+        symbol [ holds %tmp.8 152 8 13 ];
+        %tmp.8 = getv ? :holds;
+        symbol [ add %tmp.9 152 14 17 ];
+        %tmp.9 = getv function %tmp.8 :add;
+        symbol [ System %tmp.10 152 19 25 ];
+        %tmp.10 = getm $.Toybox.System;
+        symbol [ getTimer %tmp.11 152 26 34 ];
+        %tmp.11 = getv function %tmp.10 :getTimer;
+        %tmp.12 = invoke %tmp.10 %tmp.11();
+        symbol [ phaseAt %tmp.14 152 39 46 ];
+        %tmp.14 = getv ? :phaseAt;
+        %tmp.15 = sub %tmp.12 %tmp.14;
+        %tmp.16 = 1000;
+        %tmp.17 = div %tmp.15 %tmp.16;
+        invoke %tmp.8 %tmp.9(%tmp.17);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 153 8 ]
+        symbol [ hrHolds %tmp.19 153 8 15 ];
+        %tmp.19 = getv ? :hrHolds;
+        symbol [ add %tmp.20 153 16 19 ];
+        %tmp.20 = getv function %tmp.19 :add;
+        symbol [ hrHoldMin %tmp.22 153 20 29 ];
+        %tmp.22 = getv ? :hrHoldMin;
+        invoke %tmp.19 %tmp.20(%tmp.22);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 154 8 ]
+        %tmp.23 = "recover";
+        symbol [ phase ? 154 8 13 ];
+        putv self :phase %tmp.23;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 155 8 ]
+        %tmp.24 = true;
+        symbol [ inhaling ? 155 8 16 ];
+        putv self :inhaling %tmp.24;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 156 8 ]
+        symbol [ System %tmp.25 156 18 24 ];
+        %tmp.25 = getm $.Toybox.System;
+        symbol [ getTimer %tmp.26 156 25 33 ];
+        %tmp.26 = getv function %tmp.25 :getTimer;
+        %tmp.27 = invoke %tmp.25 %tmp.26();
+        symbol [ phaseAt ? 156 8 15 ];
+        putv self :phaseAt %tmp.27;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 157 8 ]
+        %tmp.28 = self;
+        symbol [ anim %tmp.29 157 8 12 ];
+        %tmp.29 = getv function %tmp.28 :anim;
+        %tmp.30 = 1.0;
+        %tmp.31 = 1500;
+        invoke %tmp.28 %tmp.29(%tmp.30, %tmp.31);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 158 8 ]
+        symbol [ U %tmp.33 158 8 9 ];
+        %tmp.33 = getv ? :U;
+        symbol [ vibe %tmp.34 158 10 14 ];
+        %tmp.34 = getv function %tmp.33 :vibe;
+        %tmp.35 = newa 6;
+        %tmp.36 = 100;
+        %tmp.37 = dup %tmp.35;
+        %tmp.38 = aputv %tmp.37 0 %tmp.36;
+        %tmp.39 = 600;
+        %tmp.40 = dup %tmp.38;
+        %tmp.41 = aputv %tmp.40 1 %tmp.39;
+        %tmp.42 = 0;
+        %tmp.43 = dup %tmp.41;
+        %tmp.44 = aputv %tmp.43 2 %tmp.42;
+        %tmp.45 = 250;
+        %tmp.46 = dup %tmp.44;
+        %tmp.47 = aputv %tmp.46 3 %tmp.45;
+        %tmp.48 = 100;
+        %tmp.49 = dup %tmp.47;
+        %tmp.50 = aputv %tmp.49 4 %tmp.48;
+        %tmp.51 = 600;
+        %tmp.52 = dup %tmp.50;
+        %tmp.53 = aputv %tmp.52 5 %tmp.51;
+        invoke %tmp.33 %tmp.34(%tmp.53);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 159 8 ]
+        symbol [ step %tmp.55 159 8 12 ];
+        %tmp.55 = getv ? :step;
+        symbol [ start %tmp.56 159 13 18 ];
+        %tmp.56 = getv function %tmp.55 :start;
+        %tmp.57 = self;
+        symbol [ method %tmp.58 159 19 25 ];
+        %tmp.58 = getv function %tmp.57 :method;
+        %tmp.60 = const :release;
+        symbol [ release %tmp.60 159 27 34 const ];
+        %tmp.61 = invoke %tmp.57 %tmp.58(%tmp.60);
+        %tmp.62 = self;
+        symbol [ rec %tmp.63 159 37 40 ];
+        %tmp.63 = getv function %tmp.62 :rec;
+        %tmp.64 = invoke %tmp.62 %tmp.63();
+        %tmp.65 = 1000;
+        %tmp.66 = mul %tmp.64 %tmp.65;
+        %tmp.67 = false;
+        invoke %tmp.55 %tmp.56(%tmp.61, %tmp.66, %tmp.67);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 160 8 ]
+        %tmp.68 = self;
+        symbol [ mirror %tmp.69 160 8 14 ];
+        %tmp.69 = getv function %tmp.68 :mirror;
+        %tmp.70 = "recover";
+        invoke %tmp.68 %tmp.69(%tmp.70);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 161 8 ]
+        symbol [ WatchUi %tmp.71 161 8 15 ];
+        %tmp.71 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.72 161 16 29 ];
+        %tmp.72 = getv function %tmp.71 :requestUpdate;
+        invoke %tmp.71 %tmp.72();
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_150_23_162_4_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 164; @symbol_functiondef = [release,164,13,20]; ]
+    function release() as Void {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_164_31_175_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 165 8 ]
+        symbol [ U %tmp.2 165 8 9 ];
+        %tmp.2 = getv ? :U;
+        symbol [ vibe %tmp.3 165 10 14 ];
+        %tmp.3 = getv function %tmp.2 :vibe;
+        %tmp.4 = newa 10;
+        %tmp.5 = 100;
+        %tmp.6 = dup %tmp.4;
+        %tmp.7 = aputv %tmp.6 0 %tmp.5;
+        %tmp.8 = 250;
+        %tmp.9 = dup %tmp.7;
+        %tmp.10 = aputv %tmp.9 1 %tmp.8;
+        %tmp.11 = 0;
+        %tmp.12 = dup %tmp.10;
+        %tmp.13 = aputv %tmp.12 2 %tmp.11;
+        %tmp.14 = 150;
+        %tmp.15 = dup %tmp.13;
+        %tmp.16 = aputv %tmp.15 3 %tmp.14;
+        %tmp.17 = 100;
+        %tmp.18 = dup %tmp.16;
+        %tmp.19 = aputv %tmp.18 4 %tmp.17;
+        %tmp.20 = 250;
+        %tmp.21 = dup %tmp.19;
+        %tmp.22 = aputv %tmp.21 5 %tmp.20;
+        %tmp.23 = 0;
+        %tmp.24 = dup %tmp.22;
+        %tmp.25 = aputv %tmp.24 6 %tmp.23;
+        %tmp.26 = 150;
+        %tmp.27 = dup %tmp.25;
+        %tmp.28 = aputv %tmp.27 7 %tmp.26;
+        %tmp.29 = 100;
+        %tmp.30 = dup %tmp.28;
+        %tmp.31 = aputv %tmp.30 8 %tmp.29;
+        %tmp.32 = 250;
+        %tmp.33 = dup %tmp.31;
+        %tmp.34 = aputv %tmp.33 9 %tmp.32;
+        invoke %tmp.2 %tmp.3(%tmp.34);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 166 8 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_166_8_169_8_if_stmt:
+        symbol [ round %tmp.36 166 12 17 ];
+        %tmp.36 = getv ? :round;
+        %tmp.37 = self;
+        symbol [ rounds %tmp.38 166 21 27 ];
+        %tmp.38 = getv function %tmp.37 :rounds;
+        %tmp.39 = invoke %tmp.37 %tmp.38();
+        %tmp.40 = gte %tmp.36 %tmp.39;
+        bf %tmp.40 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_166_8_169_8_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_166_8_169_8_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_166_31_169_8_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 167 12 ]
+        %tmp.41 = self;
+        symbol [ finish %tmp.42 167 12 18 ];
+        %tmp.42 = getv function %tmp.41 :finish;
+        invoke %tmp.41 %tmp.42();
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 168 12 ]
+        ret ?;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_166_31_169_8_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_166_8_169_8_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_166_8_169_8_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 170 8 ]
+        symbol [ round %tmp.43 170 8 13 ];
+        %tmp.43 = getv self :round;
+        %tmp.44 = 1;
+        %tmp.45 = add %tmp.43 %tmp.44;
+        symbol [ round ? 170 8 13 ];
+        putv self :round dup %tmp.45;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 171 8 ]
+        %tmp.46 = "pause";
+        symbol [ phase ? 171 8 13 ];
+        putv self :phase %tmp.46;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 172 8 ]
+        %tmp.47 = self;
+        symbol [ anim %tmp.48 172 8 12 ];
+        %tmp.48 = getv function %tmp.47 :anim;
+        %tmp.49 = 0.62;
+        %tmp.50 = 1500;
+        invoke %tmp.47 %tmp.48(%tmp.49, %tmp.50);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 173 8 ]
+        symbol [ step %tmp.52 173 8 12 ];
+        %tmp.52 = getv ? :step;
+        symbol [ start %tmp.53 173 13 18 ];
+        %tmp.53 = getv function %tmp.52 :start;
+        %tmp.54 = self;
+        symbol [ method %tmp.55 173 19 25 ];
+        %tmp.55 = getv function %tmp.54 :method;
+        %tmp.57 = const :beginRound;
+        symbol [ beginRound %tmp.57 173 27 37 const ];
+        %tmp.58 = invoke %tmp.54 %tmp.55(%tmp.57);
+        %tmp.59 = 2000;
+        %tmp.60 = false;
+        invoke %tmp.52 %tmp.53(%tmp.58, %tmp.59, %tmp.60);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 174 8 ]
+        symbol [ WatchUi %tmp.61 174 8 15 ];
+        %tmp.61 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.62 174 16 29 ];
+        %tmp.62 = getv function %tmp.61 :requestUpdate;
+        invoke %tmp.61 %tmp.62();
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_164_31_175_4_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 177; @symbol_functiondef = [finish,177,13,19]; ]
+    function finish() {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_177_22_187_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 178 8 ]
+        symbol [ step %tmp.2 178 8 12 ];
+        %tmp.2 = getv ? :step;
+        symbol [ stop %tmp.3 178 13 17 ];
+        %tmp.3 = getv function %tmp.2 :stop;
+        invoke %tmp.2 %tmp.3();
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 179 8 ]
+        %tmp.4 = self;
+        symbol [ sensorsOff %tmp.5 179 8 18 ];
+        %tmp.5 = getv function %tmp.4 :sensorsOff;
+        invoke %tmp.4 %tmp.5();
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 180 8 ]
+        %tmp.6 = "done";
+        symbol [ phase ? 180 8 13 ];
+        putv self :phase %tmp.6;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 181 8 ]
+        symbol [ U %tmp.8 181 8 9 ];
+        %tmp.8 = getv ? :U;
+        symbol [ vibe %tmp.9 181 10 14 ];
+        %tmp.9 = getv function %tmp.8 :vibe;
+        %tmp.10 = newa 10;
+        %tmp.11 = 100;
+        %tmp.12 = dup %tmp.10;
+        %tmp.13 = aputv %tmp.12 0 %tmp.11;
+        %tmp.14 = 300;
+        %tmp.15 = dup %tmp.13;
+        %tmp.16 = aputv %tmp.15 1 %tmp.14;
+        %tmp.17 = 0;
+        %tmp.18 = dup %tmp.16;
+        %tmp.19 = aputv %tmp.18 2 %tmp.17;
+        %tmp.20 = 150;
+        %tmp.21 = dup %tmp.19;
+        %tmp.22 = aputv %tmp.21 3 %tmp.20;
+        %tmp.23 = 100;
+        %tmp.24 = dup %tmp.22;
+        %tmp.25 = aputv %tmp.24 4 %tmp.23;
+        %tmp.26 = 300;
+        %tmp.27 = dup %tmp.25;
+        %tmp.28 = aputv %tmp.27 5 %tmp.26;
+        %tmp.29 = 0;
+        %tmp.30 = dup %tmp.28;
+        %tmp.31 = aputv %tmp.30 6 %tmp.29;
+        %tmp.32 = 150;
+        %tmp.33 = dup %tmp.31;
+        %tmp.34 = aputv %tmp.33 7 %tmp.32;
+        %tmp.35 = 100;
+        %tmp.36 = dup %tmp.34;
+        %tmp.37 = aputv %tmp.36 8 %tmp.35;
+        %tmp.38 = 700;
+        %tmp.39 = dup %tmp.37;
+        %tmp.40 = aputv %tmp.39 9 %tmp.38;
+        invoke %tmp.8 %tmp.9(%tmp.40);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 182 8 ]
+        symbol [ Live %tmp.41 182 8 12 ];
+        %tmp.41 = getv self :Live;
+        %tmp.42 = false;
+        symbol [ busy ? 182 13 17 ];
+        putv %tmp.41 :busy %tmp.42;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 183 8 ]
+        %tmp.43 = self;
+        symbol [ mirror %tmp.44 183 8 14 ];
+        %tmp.44 = getv function %tmp.43 :mirror;
+        %tmp.45 = "done";
+        invoke %tmp.43 %tmp.44(%tmp.45);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 184 8 ]
+        %tmp.46 = 0;
+        symbol [ sid ? 184 8 11 ];
+        putv self :sid %tmp.46;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 185 8 ]
+        %tmp.47 = self;
+        symbol [ save %tmp.48 185 8 12 ];
+        %tmp.48 = getv function %tmp.47 :save;
+        invoke %tmp.47 %tmp.48();
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 186 8 ]
+        symbol [ WatchUi %tmp.49 186 8 15 ];
+        %tmp.49 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.50 186 16 29 ];
+        %tmp.50 = getv function %tmp.49 :requestUpdate;
+        invoke %tmp.49 %tmp.50();
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_177_22_187_4_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 190; @symbol_functiondef = [stop,190,13,17]; ]
+    function stop() {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_190_20_208_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 191 8 ]
+        symbol [ step %tmp.2 191 8 12 ];
+        %tmp.2 = getv ? :step;
+        symbol [ stop %tmp.3 191 13 17 ];
+        %tmp.3 = getv function %tmp.2 :stop;
+        invoke %tmp.2 %tmp.3();
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 192 8 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_192_8_195_8_if_stmt:
+        symbol [ phase %tmp.5 192 12 17 ];
+        %tmp.5 = getv ? :phase;
+        symbol [ equals %tmp.6 192 18 24 ];
+        %tmp.6 = getv function %tmp.5 :equals;
+        %tmp.7 = "hold";
+        %tmp.8 = invoke %tmp.5 %tmp.6(%tmp.7);
+        bf %tmp.8 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_192_8_195_8_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_192_8_195_8_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_192_34_195_8_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 193 12 ]
+        symbol [ holds %tmp.10 193 12 17 ];
+        %tmp.10 = getv ? :holds;
+        symbol [ add %tmp.11 193 18 21 ];
+        %tmp.11 = getv function %tmp.10 :add;
+        symbol [ System %tmp.12 193 23 29 ];
+        %tmp.12 = getm $.Toybox.System;
+        symbol [ getTimer %tmp.13 193 30 38 ];
+        %tmp.13 = getv function %tmp.12 :getTimer;
+        %tmp.14 = invoke %tmp.12 %tmp.13();
+        symbol [ phaseAt %tmp.16 193 43 50 ];
+        %tmp.16 = getv ? :phaseAt;
+        %tmp.17 = sub %tmp.14 %tmp.16;
+        %tmp.18 = 1000;
+        %tmp.19 = div %tmp.17 %tmp.18;
+        invoke %tmp.10 %tmp.11(%tmp.19);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 194 12 ]
+        symbol [ hrHolds %tmp.21 194 12 19 ];
+        %tmp.21 = getv ? :hrHolds;
+        symbol [ add %tmp.22 194 20 23 ];
+        %tmp.22 = getv function %tmp.21 :add;
+        symbol [ hrHoldMin %tmp.24 194 24 33 ];
+        %tmp.24 = getv ? :hrHoldMin;
+        invoke %tmp.21 %tmp.22(%tmp.24);
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_192_34_195_8_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_192_8_195_8_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_192_8_195_8_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 196 8 ]
+        %tmp.25 = self;
+        symbol [ sensorsOff %tmp.26 196 8 18 ];
+        %tmp.26 = getv function %tmp.25 :sensorsOff;
+        invoke %tmp.25 %tmp.26();
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 197 8 ]
+        symbol [ Live %tmp.27 197 8 12 ];
+        %tmp.27 = getv self :Live;
+        %tmp.28 = false;
+        symbol [ busy ? 197 13 17 ];
+        putv %tmp.27 :busy %tmp.28;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 198 8 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_198_8_205_8_if_stmt:
+        symbol [ holds %tmp.30 198 12 17 ];
+        %tmp.30 = getv ? :holds;
+        symbol [ size %tmp.31 198 18 22 ];
+        %tmp.31 = getv function %tmp.30 :size;
+        %tmp.32 = invoke %tmp.30 %tmp.31();
+        %tmp.33 = 0;
+        %tmp.34 = gt %tmp.32 %tmp.33;
+        bf %tmp.34 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_198_8_205_8_if_else_false;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_198_8_205_8_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_198_30_202_8_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 199 12 ]
+        %tmp.35 = "done";
+        symbol [ phase ? 199 12 17 ];
+        putv self :phase %tmp.35;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 200 12 ]
+        %tmp.36 = self;
+        symbol [ mirror %tmp.37 200 12 18 ];
+        %tmp.37 = getv function %tmp.36 :mirror;
+        %tmp.38 = "done";
+        invoke %tmp.36 %tmp.37(%tmp.38);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 201 12 ]
+        %tmp.39 = self;
+        symbol [ save %tmp.40 201 12 16 ];
+        %tmp.40 = getv function %tmp.39 :save;
+        invoke %tmp.39 %tmp.40();
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_198_30_202_8_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_198_8_205_8_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_198_8_205_8_if_else_false:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_202_15_205_8_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 203 12 ]
+        %tmp.41 = "setup";
+        symbol [ phase ? 203 12 17 ];
+        putv self :phase %tmp.41;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 204 12 ]
+        %tmp.42 = self;
+        symbol [ mirror %tmp.43 204 12 18 ];
+        %tmp.43 = getv function %tmp.42 :mirror;
+        %tmp.44 = "stop";
+        invoke %tmp.42 %tmp.43(%tmp.44);
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_202_15_205_8_stop:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_198_8_205_8_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 206 8 ]
+        %tmp.45 = 0;
+        symbol [ sid ? 206 8 11 ];
+        putv self :sid %tmp.45;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 207 8 ]
+        symbol [ WatchUi %tmp.46 207 8 15 ];
+        %tmp.46 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.47 207 16 29 ];
+        %tmp.47 = getv function %tmp.46 :requestUpdate;
+        invoke %tmp.46 %tmp.47();
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_190_20_208_4_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 211; @symbol_functiondef = [hrSummary,211,13,22]; ]
+    function hrSummary() {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_211_25_223_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 212 8 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_212_8_212_46_if_stmt:
+        symbol [ hrAll %tmp.2 212 12 17 ];
+        %tmp.2 = getv ? :hrAll;
+        symbol [ size %tmp.3 212 18 22 ];
+        %tmp.3 = getv function %tmp.2 :size;
+        %tmp.4 = invoke %tmp.2 %tmp.3();
+        %tmp.5 = 0;
+        %tmp.6 = eq %tmp.4 %tmp.5;
+        bf %tmp.6 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_212_8_212_46_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_212_8_212_46_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_212_31_212_46_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 212 33 ]
+        %tmp.7 = null;
+        ret %tmp.7;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_212_31_212_46_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_212_8_212_46_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_212_8_212_46_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 213 8 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_211_25_223_4_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_211_25_223_4_stop" ]
+        %sum.1 = local;
+        symbol [ sum %sum.1 213 12 15 ];
+        %tmp.8 = 0;
+        lputv %sum.1 %tmp.8;
+        symbol [ sum %sum.1 213 12 15 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 214 8 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_211_25_223_4_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_211_25_223_4_stop" ]
+        %mn.2 = local;
+        symbol [ mn %mn.2 214 12 14 ];
+        %tmp.9 = 999;
+        lputv %mn.2 %tmp.9;
+        symbol [ mn %mn.2 214 12 14 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 215 8 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_211_25_223_4_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_211_25_223_4_stop" ]
+        %mx.3 = local;
+        symbol [ mx %mx.3 215 12 14 ];
+        %tmp.10 = 0;
+        lputv %mx.3 %tmp.10;
+        symbol [ mx %mx.3 215 12 14 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 216 8 ]
+        for @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_216_8_221_8_for_test @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_216_8_221_8_for_incr @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_216_8_221_8_for_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_216_8_221_8_for_init:
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_216_8_221_8_for_begin" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_216_8_221_8_for_end" ]
+        %i.4 = local;
+        symbol [ i %i.4 216 17 18 ];
+        %tmp.11 = 0;
+        lputv %i.4 %tmp.11;
+        symbol [ i %i.4 216 17 18 ];
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_216_8_221_8_for_test:
+        %tmp.12 = lgetv %i.4;
+        symbol [ i %tmp.12 216 24 25 ];
+        symbol [ hrAll %tmp.14 216 28 33 ];
+        %tmp.14 = getv ? :hrAll;
+        symbol [ size %tmp.15 216 34 38 ];
+        %tmp.15 = getv function %tmp.14 :size;
+        %tmp.16 = invoke %tmp.14 %tmp.15();
+        %tmp.17 = lt %tmp.12 %tmp.16;
+        bf %tmp.17 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_216_8_221_8_for_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_216_8_221_8_for_begin:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_216_47_221_8_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 217 12 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_216_47_221_8_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_216_47_221_8_stop" ]
+        %v.5 = local;
+        symbol [ v %v.5 217 16 17 ];
+        symbol [ hrAll %tmp.19 217 20 25 ];
+        %tmp.19 = getv ? :hrAll;
+        %tmp.20 = lgetv %i.4;
+        symbol [ i %tmp.20 217 26 27 ];
+        %tmp.21 = agetv %tmp.19 %tmp.20;
+        lputv %v.5 %tmp.21;
+        symbol [ v %v.5 217 16 17 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 218 12 ]
+        %tmp.22 = lgetv %sum.1;
+        symbol [ sum %tmp.22 218 12 15 ];
+        %tmp.23 = lgetv %v.5;
+        symbol [ v %tmp.23 218 19 20 ];
+        %tmp.24 = add %tmp.22 %tmp.23;
+        lputv %sum.1 %tmp.24;
+        symbol [ sum %sum.1 218 12 15 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 219 12 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_219_12_219_34_if_stmt:
+        %tmp.25 = lgetv %v.5;
+        symbol [ v %tmp.25 219 16 17 ];
+        %tmp.26 = lgetv %mn.2;
+        symbol [ mn %tmp.26 219 20 22 ];
+        %tmp.27 = lt %tmp.25 %tmp.26;
+        bf %tmp.27 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_219_12_219_34_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_219_12_219_34_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_219_24_219_34_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 219 26 ]
+        %tmp.28 = lgetv %v.5;
+        symbol [ v %tmp.28 219 31 32 ];
+        lputv %mn.2 %tmp.28;
+        symbol [ mn %mn.2 219 26 28 ];
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_219_24_219_34_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_219_12_219_34_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_219_12_219_34_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 220 12 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_220_12_220_34_if_stmt:
+        %tmp.29 = lgetv %v.5;
+        symbol [ v %tmp.29 220 16 17 ];
+        %tmp.30 = lgetv %mx.3;
+        symbol [ mx %tmp.30 220 20 22 ];
+        %tmp.31 = gt %tmp.29 %tmp.30;
+        bf %tmp.31 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_220_12_220_34_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_220_12_220_34_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_220_24_220_34_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 220 26 ]
+        %tmp.32 = lgetv %v.5;
+        symbol [ v %tmp.32 220 31 32 ];
+        lputv %mx.3 %tmp.32;
+        symbol [ mx %mx.3 220 26 28 ];
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_220_24_220_34_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_220_12_220_34_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_220_12_220_34_if_end:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_216_47_221_8_stop:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_216_8_221_8_for_incr:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 216 ]
+        %tmp.35 = lgetv %i.4;
+        symbol [ i %tmp.35 216 42 43 ];
+        %tmp.36 = add %tmp.35 1;
+        lputv %i.4 %tmp.36;
+        symbol [ i %i.4 216 42 43 ];
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_216_8_221_8_for_test;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_216_8_221_8_for_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 222 8 ]
+        %tmp.37 = newa 3;
+        %tmp.38 = lgetv %sum.1;
+        symbol [ sum %tmp.38 222 17 20 ];
+        symbol [ hrAll %tmp.40 222 23 28 ];
+        %tmp.40 = getv ? :hrAll;
+        symbol [ size %tmp.41 222 29 33 ];
+        %tmp.41 = getv function %tmp.40 :size;
+        %tmp.42 = invoke %tmp.40 %tmp.41();
+        %tmp.43 = 2;
+        %tmp.44 = div %tmp.42 %tmp.43;
+        %tmp.45 = add %tmp.38 %tmp.44;
+        symbol [ hrAll %tmp.47 222 43 48 ];
+        %tmp.47 = getv ? :hrAll;
+        symbol [ size %tmp.48 222 49 53 ];
+        %tmp.48 = getv function %tmp.47 :size;
+        %tmp.49 = invoke %tmp.47 %tmp.48();
+        %tmp.50 = div %tmp.45 %tmp.49;
+        %tmp.51 = dup %tmp.37;
+        %tmp.52 = aputv %tmp.51 0 %tmp.50;
+        %tmp.53 = lgetv %mn.2;
+        symbol [ mn %tmp.53 222 57 59 ];
+        %tmp.54 = dup %tmp.52;
+        %tmp.55 = aputv %tmp.54 1 %tmp.53;
+        %tmp.56 = lgetv %mx.3;
+        symbol [ mx %tmp.56 222 61 63 ];
+        %tmp.57 = dup %tmp.55;
+        %tmp.58 = aputv %tmp.57 2 %tmp.56;
+        ret %tmp.58;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_211_25_223_4_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 225; @symbol_functiondef = [save,225,13,17]; ]
+    function save() {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_225_20_241_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 226 8 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_225_20_241_4_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_225_20_241_4_stop" ]
+        %rec.1 = local;
+        symbol [ rec %rec.1 226 12 15 ];
+        %tmp.1 = newd 3;
+        %tmp.2 = "holds";
+        symbol [ holds %tmp.4 226 30 35 ];
+        %tmp.4 = getv ? :holds;
+        %tmp.5 = dup %tmp.1;
+        %tmp.6 = aputv %tmp.5 %tmp.2 %tmp.4;
+        %tmp.7 = "rounds";
+        symbol [ holds %tmp.9 226 49 54 ];
+        %tmp.9 = getv ? :holds;
+        symbol [ size %tmp.10 226 55 59 ];
+        %tmp.10 = getv function %tmp.9 :size;
+        %tmp.11 = invoke %tmp.9 %tmp.10();
+        %tmp.12 = dup %tmp.6;
+        %tmp.13 = aputv %tmp.12 %tmp.7 %tmp.11;
+        %tmp.14 = "breaths";
+        %tmp.15 = self;
+        symbol [ breaths %tmp.16 226 76 83 ];
+        %tmp.16 = getv function %tmp.15 :breaths;
+        %tmp.17 = invoke %tmp.15 %tmp.16();
+        %tmp.18 = dup %tmp.13;
+        %tmp.19 = aputv %tmp.18 %tmp.14 %tmp.17;
+        lputv %rec.1 %tmp.19;
+        symbol [ rec %rec.1 226 12 15 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 227 8 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_227_8_238_8_if_stmt:
+        symbol [ hrAll %tmp.21 227 12 17 ];
+        %tmp.21 = getv ? :hrAll;
+        symbol [ size %tmp.22 227 18 22 ];
+        %tmp.22 = getv function %tmp.21 :size;
+        %tmp.23 = invoke %tmp.21 %tmp.22();
+        %tmp.24 = 0;
+        %tmp.25 = gt %tmp.23 %tmp.24;
+        bf %tmp.25 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_227_8_238_8_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_227_8_238_8_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_227_30_238_8_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 228 12 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_227_30_238_8_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_227_30_238_8_stop" ]
+        %sum.2 = local;
+        symbol [ sum %sum.2 228 16 19 ];
+        %tmp.26 = 0;
+        lputv %sum.2 %tmp.26;
+        symbol [ sum %sum.2 228 16 19 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 229 12 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_227_30_238_8_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_227_30_238_8_stop" ]
+        %mn.3 = local;
+        symbol [ mn %mn.3 229 16 18 ];
+        %tmp.27 = 999;
+        lputv %mn.3 %tmp.27;
+        symbol [ mn %mn.3 229 16 18 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 230 12 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_227_30_238_8_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_227_30_238_8_stop" ]
+        %mx.4 = local;
+        symbol [ mx %mx.4 230 16 18 ];
+        %tmp.28 = 0;
+        lputv %mx.4 %tmp.28;
+        symbol [ mx %mx.4 230 16 18 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 231 12 ]
+        for @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_231_12_236_12_for_test @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_231_12_236_12_for_incr @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_231_12_236_12_for_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_231_12_236_12_for_init:
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_231_12_236_12_for_begin" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_231_12_236_12_for_end" ]
+        %i.5 = local;
+        symbol [ i %i.5 231 21 22 ];
+        %tmp.29 = 0;
+        lputv %i.5 %tmp.29;
+        symbol [ i %i.5 231 21 22 ];
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_231_12_236_12_for_test:
+        %tmp.30 = lgetv %i.5;
+        symbol [ i %tmp.30 231 28 29 ];
+        symbol [ hrAll %tmp.32 231 32 37 ];
+        %tmp.32 = getv ? :hrAll;
+        symbol [ size %tmp.33 231 38 42 ];
+        %tmp.33 = getv function %tmp.32 :size;
+        %tmp.34 = invoke %tmp.32 %tmp.33();
+        %tmp.35 = lt %tmp.30 %tmp.34;
+        bf %tmp.35 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_231_12_236_12_for_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_231_12_236_12_for_begin:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_231_51_236_12_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 232 16 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_231_51_236_12_start" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_231_51_236_12_stop" ]
+        %v.6 = local;
+        symbol [ v %v.6 232 20 21 ];
+        symbol [ hrAll %tmp.37 232 24 29 ];
+        %tmp.37 = getv ? :hrAll;
+        %tmp.38 = lgetv %i.5;
+        symbol [ i %tmp.38 232 30 31 ];
+        %tmp.39 = agetv %tmp.37 %tmp.38;
+        lputv %v.6 %tmp.39;
+        symbol [ v %v.6 232 20 21 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 233 16 ]
+        %tmp.40 = lgetv %sum.2;
+        symbol [ sum %tmp.40 233 16 19 ];
+        %tmp.41 = lgetv %v.6;
+        symbol [ v %tmp.41 233 23 24 ];
+        %tmp.42 = add %tmp.40 %tmp.41;
+        lputv %sum.2 %tmp.42;
+        symbol [ sum %sum.2 233 16 19 ];
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 234 16 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_234_16_234_38_if_stmt:
+        %tmp.43 = lgetv %v.6;
+        symbol [ v %tmp.43 234 20 21 ];
+        %tmp.44 = lgetv %mn.3;
+        symbol [ mn %tmp.44 234 24 26 ];
+        %tmp.45 = lt %tmp.43 %tmp.44;
+        bf %tmp.45 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_234_16_234_38_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_234_16_234_38_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_234_28_234_38_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 234 30 ]
+        %tmp.46 = lgetv %v.6;
+        symbol [ v %tmp.46 234 35 36 ];
+        lputv %mn.3 %tmp.46;
+        symbol [ mn %mn.3 234 30 32 ];
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_234_28_234_38_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_234_16_234_38_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_234_16_234_38_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 235 16 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_235_16_235_38_if_stmt:
+        %tmp.47 = lgetv %v.6;
+        symbol [ v %tmp.47 235 20 21 ];
+        %tmp.48 = lgetv %mx.4;
+        symbol [ mx %tmp.48 235 24 26 ];
+        %tmp.49 = gt %tmp.47 %tmp.48;
+        bf %tmp.49 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_235_16_235_38_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_235_16_235_38_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_235_28_235_38_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 235 30 ]
+        %tmp.50 = lgetv %v.6;
+        symbol [ v %tmp.50 235 35 36 ];
+        lputv %mx.4 %tmp.50;
+        symbol [ mx %mx.4 235 30 32 ];
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_235_28_235_38_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_235_16_235_38_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_235_16_235_38_if_end:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_231_51_236_12_stop:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_231_12_236_12_for_incr:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 231 ]
+        %tmp.53 = lgetv %i.5;
+        symbol [ i %tmp.53 231 46 47 ];
+        %tmp.54 = add %tmp.53 1;
+        lputv %i.5 %tmp.54;
+        symbol [ i %i.5 231 46 47 ];
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_231_12_236_12_for_test;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_231_12_236_12_for_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 237 12 ]
+        %tmp.55 = lgetv %rec.1;
+        symbol [ rec %tmp.55 237 12 15 ];
+        %tmp.56 = newd 4;
+        %tmp.57 = "avg";
+        %tmp.58 = lgetv %sum.2;
+        symbol [ sum %tmp.58 237 35 38 ];
+        symbol [ hrAll %tmp.60 237 41 46 ];
+        %tmp.60 = getv ? :hrAll;
+        symbol [ size %tmp.61 237 47 51 ];
+        %tmp.61 = getv function %tmp.60 :size;
+        %tmp.62 = invoke %tmp.60 %tmp.61();
+        %tmp.63 = 2;
+        %tmp.64 = div %tmp.62 %tmp.63;
+        %tmp.65 = add %tmp.58 %tmp.64;
+        symbol [ hrAll %tmp.67 237 61 66 ];
+        %tmp.67 = getv ? :hrAll;
+        symbol [ size %tmp.68 237 67 71 ];
+        %tmp.68 = getv function %tmp.67 :size;
+        %tmp.69 = invoke %tmp.67 %tmp.68();
+        %tmp.70 = div %tmp.65 %tmp.69;
+        %tmp.71 = dup %tmp.56;
+        %tmp.72 = aputv %tmp.71 %tmp.57 %tmp.70;
+        %tmp.73 = "min";
+        %tmp.74 = lgetv %mn.3;
+        symbol [ mn %tmp.74 237 84 86 ];
+        %tmp.75 = dup %tmp.72;
+        %tmp.76 = aputv %tmp.75 %tmp.73 %tmp.74;
+        %tmp.77 = "max";
+        %tmp.78 = lgetv %mx.4;
+        symbol [ mx %tmp.78 237 97 99 ];
+        %tmp.79 = dup %tmp.76;
+        %tmp.80 = aputv %tmp.79 %tmp.77 %tmp.78;
+        %tmp.81 = "holds";
+        symbol [ hrHolds %tmp.83 237 112 119 ];
+        %tmp.83 = getv ? :hrHolds;
+        %tmp.84 = dup %tmp.80;
+        %tmp.85 = aputv %tmp.84 %tmp.81 %tmp.83;
+        %tmp.86 = "hr";
+        aputv %tmp.55 %tmp.86 %tmp.85;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_227_30_238_8_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_227_8_238_8_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_227_8_238_8_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 239 8 ]
+        %tmp.87 = null;
+        symbol [ saved ? 239 8 13 ];
+        putv self :saved %tmp.87;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 240 8 ]
+        symbol [ Net %tmp.89 240 8 11 ];
+        %tmp.89 = getv ? :Net;
+        symbol [ saveBreath %tmp.90 240 12 22 ];
+        %tmp.90 = getv function %tmp.89 :saveBreath;
+        %tmp.91 = lgetv %rec.1;
+        symbol [ rec %tmp.91 240 23 26 ];
+        invoke %tmp.89 %tmp.90(%tmp.91);
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_225_20_241_4_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 245; typecheck = false; @symbol_functiondef = [sensorsOn,245,13,22]; ]
+    function sensorsOn() {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_245_25_250_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 246 8 ]
+        try @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_246_8_249_22_beginTry @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_246_8_249_22_endTry @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_246_8_249_22_catch @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_246_8_249_22_finally;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_246_8_249_22_beginTry:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_246_12_249_8_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 247 12 ]
+        symbol [ Sensor %tmp.1 247 12 18 ];
+        %tmp.1 = getm $.Toybox.Sensor;
+        symbol [ setEnabledSensors %tmp.2 247 19 36 ];
+        %tmp.2 = getv function %tmp.1 :setEnabledSensors;
+        %tmp.3 = newa 1;
+        symbol [ Sensor %tmp.4 247 38 44 ];
+        %tmp.4 = getm $.Toybox.Sensor;
+        symbol [ SENSOR_HEARTRATE %tmp.5 247 45 61 ];
+        %tmp.5 = getv %tmp.4 :SENSOR_HEARTRATE;
+        %tmp.6 = dup %tmp.3;
+        %tmp.7 = aputv %tmp.6 0 %tmp.5;
+        invoke %tmp.1 %tmp.2(%tmp.7);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 248 12 ]
+        symbol [ Sensor %tmp.8 248 12 18 ];
+        %tmp.8 = getm $.Toybox.Sensor;
+        symbol [ enableSensorEvents %tmp.9 248 19 37 ];
+        %tmp.9 = getv function %tmp.8 :enableSensorEvents;
+        %tmp.10 = self;
+        symbol [ method %tmp.11 248 38 44 ];
+        %tmp.11 = getv function %tmp.10 :method;
+        %tmp.13 = const :onSensor;
+        symbol [ onSensor %tmp.13 248 46 54 const ];
+        %tmp.14 = invoke %tmp.10 %tmp.11(%tmp.13);
+        invoke %tmp.8 %tmp.9(%tmp.14);
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_246_12_249_8_stop:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_246_8_249_22_endTry:
+        jsr @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_246_8_249_22_finally;
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_246_8_249_22_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_246_8_249_22_catch:
+        %tmp.15 = exception;
+        push %tmp.15;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 249 10 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_246_8_249_22_catch" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_249_10_249_22_end" ]
+        %e.1 = local;
+        symbol [ e %e.1 249 17 18 ];
+        %tmp.16 = dup %tmp.15;
+        lputv %e.1 %tmp.16;
+        symbol [ e %e.1 249 17 18 ];
+        jsr @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_246_8_249_22_finally;
+        pop;
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_246_8_249_22_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_249_10_249_22_end:
+        try @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_246_8_249_22_catch @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_249_10_249_22_end @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_249_10_249_22_end @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_246_8_249_22_finally;
+        jsr @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_246_8_249_22_finally;
+        throw %tmp.15;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_246_8_249_22_finally:
+        jsrret;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_246_8_249_22_end:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_245_25_250_4_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 252; @symbol_functiondef = [sensorsOff,252,13,23]; ]
+    function sensorsOff() {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_252_26_257_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 253 8 ]
+        try @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_253_8_256_22_beginTry @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_253_8_256_22_endTry @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_253_8_256_22_catch @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_253_8_256_22_finally;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_253_8_256_22_beginTry:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_253_12_256_8_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 254 12 ]
+        symbol [ Sensor %tmp.1 254 12 18 ];
+        %tmp.1 = getm $.Toybox.Sensor;
+        symbol [ enableSensorEvents %tmp.2 254 19 37 ];
+        %tmp.2 = getv function %tmp.1 :enableSensorEvents;
+        %tmp.3 = null;
+        invoke %tmp.1 %tmp.2(%tmp.3);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 255 12 ]
+        symbol [ Sensor %tmp.4 255 12 18 ];
+        %tmp.4 = getm $.Toybox.Sensor;
+        symbol [ setEnabledSensors %tmp.5 255 19 36 ];
+        %tmp.5 = getv function %tmp.4 :setEnabledSensors;
+        %tmp.6 = newa 0;
+        invoke %tmp.4 %tmp.5(%tmp.6);
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_253_12_256_8_stop:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_253_8_256_22_endTry:
+        jsr @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_253_8_256_22_finally;
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_253_8_256_22_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_253_8_256_22_catch:
+        %tmp.7 = exception;
+        push %tmp.7;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 256 10 ]
+        [ "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_253_8_256_22_catch" "C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_256_10_256_22_end" ]
+        %e.1 = local;
+        symbol [ e %e.1 256 17 18 ];
+        %tmp.8 = dup %tmp.7;
+        lputv %e.1 %tmp.8;
+        symbol [ e %e.1 256 17 18 ];
+        jsr @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_253_8_256_22_finally;
+        pop;
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_253_8_256_22_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_256_10_256_22_end:
+        try @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_253_8_256_22_catch @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_256_10_256_22_end @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_256_10_256_22_end @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_253_8_256_22_finally;
+        jsr @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_253_8_256_22_finally;
+        throw %tmp.7;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_253_8_256_22_finally:
+        jsrret;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_253_8_256_22_end:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_252_26_257_4_stop:
+    }
+    [ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 259; @symbol_functiondef = [onSensor,259,13,21]; @symbol_param<0> = [info,259,22,26]; ]
+    function onSensor(info) as Void {
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_259_36_266_4_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 260 8 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_260_8_260_62_if_stmt:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_260_12_260_46_begin:
+        %tmp.1 = lgetv %info;
+        symbol [ info %tmp.1 260 12 16 ];
+        %tmp.2 = null;
+        %tmp.3 = eq %tmp.1 %tmp.2;
+        bt %tmp.3 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_260_8_260_62_if_true;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_260_28_260_46_false:
+        %tmp.4 = lgetv %info;
+        symbol [ info %tmp.4 260 28 32 ];
+        %tmp.5 = as %tmp.4 { (!Null) };
+        symbol [ heartRate %tmp.6 260 33 42 ];
+        %tmp.6 = getv %tmp.5 :heartRate;
+        %tmp.7 = null;
+        %tmp.8 = eq %tmp.6 %tmp.7;
+        push %tmp.8;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_260_28_260_46_end:
+        %tmp.9 = phi [%tmp.3 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_260_12_260_46_begin] [%tmp.8 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_260_28_260_46_false] [%tmp.9 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_260_28_260_46_end];
+        bf %tmp.9 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_260_8_260_62_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_260_8_260_62_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_260_52_260_62_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 260 54 ]
+        ret ?;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_260_52_260_62_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_260_8_260_62_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_260_8_260_62_if_end:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 261 8 ]
+        %tmp.10 = lgetv %info;
+        symbol [ info %tmp.10 261 13 17 ];
+        symbol [ heartRate %tmp.11 261 18 27 ];
+        %tmp.11 = getv %tmp.10 :heartRate;
+        symbol [ hr ? 261 8 10 ];
+        putv self :hr %tmp.11;
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 262 8 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_262_8_265_8_if_stmt:
+        %tmp.12 = self;
+        symbol [ active %tmp.13 262 12 18 ];
+        %tmp.13 = getv function %tmp.12 :active;
+        %tmp.14 = invoke %tmp.12 %tmp.13();
+        bf %tmp.14 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_262_8_265_8_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_262_8_265_8_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_262_22_265_8_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 263 12 ]
+        symbol [ hrAll %tmp.16 263 12 17 ];
+        %tmp.16 = getv ? :hrAll;
+        symbol [ add %tmp.17 263 18 21 ];
+        %tmp.17 = getv function %tmp.16 :add;
+        symbol [ hr %tmp.19 263 22 24 ];
+        %tmp.19 = getv ? :hr;
+        invoke %tmp.16 %tmp.17(%tmp.19);
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 264 12 ]
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_264_12_264_94_if_stmt:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_264_16_264_73_begin:
+        symbol [ phase %tmp.21 264 16 21 ];
+        %tmp.21 = getv ? :phase;
+        symbol [ equals %tmp.22 264 22 28 ];
+        %tmp.22 = getv function %tmp.21 :equals;
+        %tmp.23 = "hold";
+        %tmp.24 = invoke %tmp.21 %tmp.22(%tmp.23);
+        bf %tmp.24 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_264_12_264_94_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_264_40_264_73_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_264_41_264_64_begin:
+        symbol [ hrHoldMin %tmp.26 264 41 50 ];
+        %tmp.26 = getv ? :hrHoldMin;
+        %tmp.27 = 0;
+        %tmp.28 = eq %tmp.26 %tmp.27;
+        bt %tmp.28 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_264_12_264_94_if_true;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_264_59_264_64_false:
+        symbol [ hr %tmp.30 264 59 61 ];
+        %tmp.30 = getv ? :hr;
+        symbol [ hrHoldMin %tmp.32 264 64 73 ];
+        %tmp.32 = getv ? :hrHoldMin;
+        %tmp.33 = lt %tmp.30 %tmp.32;
+        push %tmp.33;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_264_59_264_64_end:
+        %tmp.34 = phi [%tmp.28 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_264_41_264_64_begin] [%tmp.33 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_264_59_264_64_false] [%tmp.34 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_264_59_264_64_end];
+        push %tmp.34;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_264_40_264_73_end:
+        %tmp.35 = phi [%tmp.24 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_264_16_264_73_begin] [%tmp.34 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_264_40_264_73_true] [%tmp.35 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_264_40_264_73_end];
+        bf %tmp.35 @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_264_12_264_94_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_264_12_264_94_if_true:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_264_76_264_94_start:
+[ "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc" 264 78 ]
+        symbol [ hr %tmp.37 264 90 92 ];
+        %tmp.37 = getv ? :hr;
+        symbol [ hrHoldMin ? 264 78 87 ];
+        putv self :hrHoldMin %tmp.37;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_264_76_264_94_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_264_12_264_94_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_264_12_264_94_if_end:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_262_22_265_8_stop:
+        goto @C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_262_8_265_8_if_end;
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_262_8_265_8_if_end:
+C__Users_Douglas_Documents_CapiFoco_Capifoco_cf_garmin_source_Breath_mc_259_36_266_4_stop:
+    }
+}
+[ @file = "C:\Users\Douglas\Documents\CapiFoco\Capifoco\cf\garmin\source\Breath.mc"; @line = 1; ]
+<init> {
+}

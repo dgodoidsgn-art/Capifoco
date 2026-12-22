@@ -6,12 +6,17 @@ import Toybox.Time;
 import Toybox.Time.Gregorian;
 
 module U {
-    // preto, branco e verde (paleta da tela MIP do Forerunner: cores puras, sem pontilhado)
+    // preto, branco, verde no foco e azul nas pausas, como no app novo
+    // (paleta da tela MIP do Forerunner: só cores puras, sem degradê nem transparência)
     const FOCUS = 0x00AA55;     // verde do foco, do arco e dos botões
-    const CYAN = 0xAAFFAA;      // verde-claro: pausas e retenção
-    const DEEP = 0x005500;      // verde escuro (fundo da esfera)
-    const SHORT = 0xAAFFAA;     // pausa
-    const LONG = 0xAAFFAA;      // pausa longa
+    const LIGHT = 0x55FFAA;     // verde-claro (camada de dentro dos hexágonos, textos de apoio)
+    const CYAN = 0xAAFFAA;      // verde bem claro (foco ao vivo na linha do dia)
+    const DEEP = 0x005500;      // verde escuro: trilho dos anéis e camada de fora
+    const BLUE = 0x55AAFF;      // azul das pausas e da retenção
+    const BLUE2 = 0x0055AA;
+    const BLUE_DEEP = 0x000055; // trilho azul
+    const SHORT = 0x55AAFF;     // pausa
+    const LONG = 0x55AAFF;      // pausa longa
     const GRAY = 0xAAAAAA;
     const DARK = 0x555555;
     const RED = 0xFF5555;       // só erros e coração
@@ -31,6 +36,23 @@ module U {
 
     function eq(a, b) {
         return a != null && a.equals(b);
+    }
+
+    // marcos da Nova fase (dias), os mesmos do app
+    const MILES = [1, 3, 7, 14, 21, 30, 45, 60, 90, 120, 180, 270, 365, 500, 730, 1000, 1095, 1825];
+
+    function mileTxt(n) {
+        if (n == 365) { return "1 ano"; }
+        if (n == 730) { return "2 anos"; }
+        if (n == 1095) { return "3 anos"; }
+        if (n == 1825) { return "5 anos"; }
+        return "dia " + n;
+    }
+
+    // trilho escuro do anel, no tom da cor do arco
+    function trackOf(col) {
+        if (col == BLUE) { return BLUE_DEEP; }
+        return DEEP;
     }
 
     function modeColor(m) {
@@ -96,7 +118,7 @@ module U {
 
     // pontinhos da direita mostrando a tela atual
     function dots(dc, cur, n) {
-        var x = dc.getWidth() - 30;
+        var x = dc.getWidth() - 33;
         var y0 = dc.getHeight() / 2 - (n - 1) * 7;
         for (var i = 0; i < n; i++) {
             dc.setColor(i == cur ? Graphics.COLOR_WHITE : DARK, Graphics.COLOR_TRANSPARENT);

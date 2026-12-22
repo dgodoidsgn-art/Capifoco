@@ -35,7 +35,7 @@ class SummaryView extends WatchUi.View {
         U.text(dc, cx, h * 0.64, Graphics.FONT_TINY, Graphics.COLOR_WHITE, full + (full == 1 ? " pomodoro" : " pomodoros"));
         var pd = M.phaseDay();
         if (pd != null) {
-            U.text(dc, cx, h * 0.84, fx, U.LONG, U.fit(dc, fx, pd[2] + " · Dia " + pd[0], U.chord(w, h * 0.84, 30)));
+            U.text(dc, cx, h * 0.84, fx, U.FOCUS, U.fit(dc, fx, pd[2] + " · Dia " + pd[0], U.chord(w, h * 0.84, 30)));
         }
     }
 }

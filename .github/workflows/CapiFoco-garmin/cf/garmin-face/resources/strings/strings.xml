@@ -1,0 +1,5 @@
+<strings>
+    <string id="AppName">CapiFoco Mostrador</string>
+    <string id="CodeTitle">Código de conexão</string>
+    <string id="CodePrompt">Código de 6 dígitos do site (Ajustes > Relógios)</string>
+</strings>

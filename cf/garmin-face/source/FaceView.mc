@@ -10,12 +10,13 @@ import Toybox.WatchUi;
 // Mostrador do CapiFoco: hora grande, o pomodoro atual, a tarefa e o dia da fase.
 // Anel = pomodoro. Atualiza uma vez por minuto.
 class FaceView extends WatchUi.WatchFace {
-    // dois tons de azul (igual ao app)
-    const FOCUS = 0x48A47B;
-    const SHORT = 0x60AE95;
-    const LONG = 0x60AE95;
+    // as cores do app novo: verde no foco, azul nas pausas (cores puras da tela do Forerunner)
+    const FOCUS = 0x00AA55;
+    const SHORT = 0x55AAFF;
+    const LONG = 0x55AAFF;
     const GRAY = 0xAAAAAA;
-    const TRACK = 0x00170E;
+    const TRACK = 0x005500;
+    const TRACK_B = 0x000055;
     const WD = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
     const MO = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 
@@ -59,7 +60,7 @@ class FaceView extends WatchUi.WatchFace {
         var bat = System.getSystemStats().battery.toNumber();
 
         if (tk == null || d == null) {
-            ring(dc, cx, cy, cx - 5, 5, TRACK, FOCUS, 0);
+            ring(dc, cx, cy, TRACK, FOCUS, 0.0);
             var msg = bad ? "código inválido" : "conectando...";
             text(dc, cx, h * 0.64, fx, bad ? 0xFF5555 : GRAY, fit(dc, fx, msg, chord(w, h * 0.64, 22)));
             text(dc, cx, h * 0.82, fx, GRAY, bat + "%");
@@ -77,9 +78,9 @@ class FaceView extends WatchUi.WatchFace {
         var dur = t["dur"] == null || t["dur"] <= 0 ? 1 : t["dur"];
         var col = m != null && m.equals("short") ? SHORT : (m != null && m.equals("long") ? LONG : FOCUS);
 
-        // anel de fora: o pomodoro
-        var frac = 1.0 - left.toFloat() / dur;
-        ring(dc, cx, cy, cx - 5, 5, TRACK, col, frac < 0 ? 0.0 : frac);
+        // anel de fora, igual ao do app: começa cheio e vai abrindo com o tempo, bolinha branca na ponta
+        var frac = left.toFloat() / dur;
+        ring(dc, cx, cy, col == FOCUS ? TRACK : TRACK_B, col, frac < 0 ? 0.0 : frac);
 
         // modo e minutos que faltam
         var label = m != null && m.equals("short") ? "Pausa" : (m != null && m.equals("long") ? "Pausa longa" : "Foco");
@@ -117,17 +118,31 @@ class FaceView extends WatchUi.WatchFace {
         text(dc, cx, h * 0.82, fx, GRAY, fit(dc, fx, foot, chord(w, h * 0.82, 30)));
     }
 
-    // anel com abertura no topo (igual ao app)
-    hidden function ring(dc, cx, cy, r, pen, track, col, frac) {
-        dc.setPenWidth(pen);
+    // anel grosso igual ao do app: trilho escuro, arco do topo no sentido do relógio e a bolinha branca na ponta
+    hidden function ring(dc, cx, cy, track, col, frac) {
+        var r = cx - 10;
+        var pw = 8;
+        dc.setPenWidth(pw);
         dc.setColor(track, Graphics.COLOR_TRANSPARENT);
-        dc.drawArc(cx, cy, r, Graphics.ARC_CLOCKWISE, 70, 110);
-        if (frac > 0.01) {
+        dc.drawCircle(cx, cy, r);
+        if (frac > 0.005) {
             if (frac > 1) { frac = 1.0; }
-            var endDeg = 70 - (frac * 320).toNumber();
-            if (endDeg < 0) { endDeg += 360; }
             dc.setColor(col, Graphics.COLOR_TRANSPARENT);
-            dc.drawArc(cx, cy, r, Graphics.ARC_CLOCKWISE, 70, endDeg);
+            if (frac >= 0.997) {
+                dc.drawCircle(cx, cy, r);
+            } else {
+                var endDeg = 90 - (frac * 360).toNumber();
+                if (endDeg < 0) { endDeg += 360; }
+                dc.drawArc(cx, cy, r, Graphics.ARC_CLOCKWISE, 90, endDeg);
+                dc.fillCircle(cx, cy - r, pw / 2);
+            }
+            var a = Math.toRadians(90 - frac * 360);
+            var kx = (cx + r * Math.cos(a)).toNumber();
+            var ky = (cy - r * Math.sin(a)).toNumber();
+            dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+            dc.fillCircle(kx, ky, 8);
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+            dc.fillCircle(kx, ky, 6);
         }
         dc.setPenWidth(1);
     }

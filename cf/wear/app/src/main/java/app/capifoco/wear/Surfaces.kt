@@ -68,7 +68,7 @@ object Surfaces {
         val end = t.optLong("endsAt") - Api.skew
         val open = openApp(ctx)
         val b = NotificationCompat.Builder(ctx, CH)
-            .setSmallIcon(R.drawable.ic_stat).setColor(0xFF24926C.toInt())
+            .setSmallIcon(R.drawable.ic_stat).setColor(0xFF12A46C.toInt())
             .setContentTitle("${label(mode)} até ${hhmm(end)}")
             .setContentText(taskTitle ?: "CapiFoco")
             .setOngoing(true)

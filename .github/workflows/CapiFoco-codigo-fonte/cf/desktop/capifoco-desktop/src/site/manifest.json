@@ -1,0 +1,72 @@
+{
+  "name": "CapiFoco",
+  "short_name": "CapiFoco",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EBF3F0",
+  "theme_color": "#EBF3F0",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "description": "Foco, saúde e alma num só app.",
+  "orientation": "any",
+  "shortcuts": [
+    {
+      "name": "Entrar no Flow",
+      "short_name": "Flow",
+      "url": "./?cmd=flow",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Respirar",
+      "short_name": "Respirar",
+      "url": "./?cmd=breath",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Nova tarefa",
+      "short_name": "Tarefa",
+      "url": "./?cmd=task",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

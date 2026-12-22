@@ -1,0 +1,112 @@
+# Gera o CapiFoco para Windows a cada mudança e publica num "Release" do GitHub.
+# (PC + relógios: o iPad e o celular ficam no projeto, mas não são mais montados aqui.
+#  O Garmin e o Galaxy Watch são montados no seu PC: VS Code / Android Studio.)
+# Link fixo da última versão:
+#   https://github.com/<você>/<repositório>/releases/latest/download/CapiFoco-Setup.exe
+name: Apps do CapiFoco
+
+on:
+  push:
+    branches: [main]
+    paths: ["cf/web/**", "cf/desktop/**", "cf/wear/**", "tools/**", ".github/workflows/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apps-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: Windows
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: cf/desktop/capifoco-desktop/package-lock.json
+
+      - name: Dependências
+        working-directory: cf/desktop/capifoco-desktop
+        run: npm ci --no-audit --no-fund
+
+      - name: Site dentro do app (funciona sem internet)
+        run: |
+          D=cf/desktop/capifoco-desktop/src/site
+          rm -rf "$D" && cp -R cf/web "$D"
+          python tools/manifest.py "$D"
+
+      - name: Gerar instalador
+        working-directory: cf/desktop/capifoco-desktop
+        run: |
+          npm version "2.1.${{ github.run_number }}" --no-git-tag-version --allow-same-version
+          npx electron-builder --win nsis --x64 --publish never
+          cp dist/*.exe CapiFoco-Setup.exe
+          ls -la CapiFoco-Setup.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: cf/desktop/capifoco-desktop/CapiFoco-Setup.exe
+
+  watch:
+    # confere se o app do Galaxy Watch compila (para instalar, use o Android Studio: Run no relógio)
+    name: Galaxy Watch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+          validate-wrappers: false
+
+      - name: Compilar
+        working-directory: cf/wear
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          gradle --no-daemon assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk CapiFoco-Watch.apk
+          ls -la CapiFoco-Watch.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: galaxy-watch
+          path: cf/wear/CapiFoco-Watch.apk
+
+  publicar:
+    name: Publicar
+    needs: [windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows
+          path: out
+
+      - run: ls -la out
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: CapiFoco ${{ github.run_number }}
+          make_latest: true
+          body: |
+            **Windows:** baixe e rode o CapiFoco-Setup.exe (instala por cima da versão anterior).
+          files: |
+            out/CapiFoco-Setup.exe

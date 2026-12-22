@@ -70,12 +70,17 @@ class Breath {
     }
 
     function animating() {
-        return System.getTimer() - aAt < aDur + 100;
+        return System.getTimer() - aAt < aDur + 300;   // + o atraso da camada de fora
     }
 
-    // tamanho atual do círculo (ease-in-out)
+    // tamanho atual (ease-in-out)
     function scale() {
-        var p = (System.getTimer() - aAt).toFloat() / aDur;
+        return scaleAt(0);
+    }
+
+    // tamanho de "lag" ms atrás: cada camada dos hexágonos segue a de dentro com um pequeno atraso
+    function scaleAt(lag) {
+        var p = (System.getTimer() - lag - aAt).toFloat() / aDur;
         if (p < 0) { p = 0.0; }
         if (p > 1) { p = 1.0; }
         var e = p < 0.5 ? 2 * p * p : 1 - (2 - 2 * p) * (2 - 2 * p) / 2;

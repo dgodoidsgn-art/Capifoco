@@ -116,18 +116,19 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.Dp
 
 // v25 · verde jade sobre o preto (OLED), no mesmo desenho do relógio do PC: disco escuro, 12 marcas, arco que esvazia
+// visual do app novo: preto puro (AMOLED), verde no foco, azul nas pausas e na retenção, letra Poppins
 private val BG = Color(0xFF000000)
-private val DIAL = Color(0xFF081C14)
-private val TRACK = Color(0xFF262626)
-private val INTER = FontFamily(
-    Font(R.font.intertight_regular, FontWeight.Normal),
-    Font(R.font.intertight_medium, FontWeight.Medium),
-    Font(R.font.intertight_semibold, FontWeight.SemiBold),
-    Font(R.font.intertight_semibold, FontWeight.Bold)
+private val DIAL = Color(0xFF0B0B0C)
+private val TRACK = Color(0xFF1C1C20)
+private val POPPINS = FontFamily(
+    Font(R.font.poppins_regular, FontWeight.Normal),
+    Font(R.font.poppins_medium, FontWeight.Medium),
+    Font(R.font.poppins_semibold, FontWeight.SemiBold),
+    Font(R.font.poppins_semibold, FontWeight.Bold)
 )
-private val POPPINS = INTER
-private val INK = Color(0xFFEFF8F4)
-private val MUTED = Color(0xFF8E9491)
+private val INTER = POPPINS
+private val INK = Color(0xFFF3F4F6)
+private val MUTED = Color(0xFF8D929E)
 
 /** dia da fase pelo calendário: o dia em que começou é o Dia 1 e vira à meia-noite */
 private fun phaseDay(startMs: Long, nowMs: Long): Long {
@@ -136,17 +137,19 @@ private fun phaseDay(startMs: Long, nowMs: Long): Long {
     val b = java.time.Instant.ofEpochMilli(nowMs).atZone(z).toLocalDate()
     return maxOf(1L, java.time.temporal.ChronoUnit.DAYS.between(a, b) + 1)
 }
-// foco em jade, pausas em verde-sálvia claro
+// foco em verde, pausas em azul (igual ao app)
 private fun modeColor(m: String) = when (m) { "short" -> CY; "long" -> CY; else -> BRAND }
-private val CY = Color(0xFF7CC79A)
-private val VIOLET = Color(0xFF12906F)
-private val BRAND = Color(0xFF22A67D)
-private val LILAC = Color(0xFFA9DCC0)
-private val SURF = Color(0xFF171717)
-private val SURF2 = Color(0xFF262626)
-private fun gradOf(c: Color): Brush =
-    if (c == BRAND) Brush.linearGradient(listOf(Color(0xFF3DBE93), BRAND, VIOLET))
-    else Brush.linearGradient(listOf(androidx.compose.ui.graphics.lerp(c, Color.White, .15f), c))
+private val CY = Color(0xFF9DBBFF)
+private val VIOLET = Color(0xFF0B8457)
+private val BRAND = Color(0xFF12A46C)
+private val LILAC = Color(0xFF7CE3B6)
+private val SURF = Color(0xFF161618)
+private val SURF2 = Color(0xFF222226)
+private fun gradOf(c: Color): Brush = when (c) {
+    BRAND -> Brush.linearGradient(listOf(Color(0xFF3ED598), VIOLET))
+    CY -> Brush.linearGradient(listOf(CY, Color(0xFF2F5FD0)))
+    else -> Brush.linearGradient(listOf(androidx.compose.ui.graphics.lerp(c, Color.White, .15f), c))
+}
 private fun modeLabel(m: String) = when (m) { "short" -> "Pausa"; "long" -> "Pausa longa"; else -> "Foco" }
 
 class MainActivity : ComponentActivity() {
@@ -838,14 +841,15 @@ class MainActivity : ComponentActivity() {
         val tot = maxOf(Logic.total(), full)
         Row(verticalAlignment = Alignment.CenterVertically) {
             for (i in 0 until tot) {
-                val sz = if (i == full) 6.dp else 5.dp
-                Box(Modifier.size(sz).clip(CircleShape).then(
+                val bar = RoundedCornerShape(3.dp)
+                Box(Modifier.size(width = 9.dp, height = 5.dp).clip(bar).then(
                     when {
                         // modo ambiente: só cinza e contorno, quase sem brilho
                         dim && i < full -> Modifier.background(Color(0xFF8A8A8A))
-                        dim -> Modifier.border(1.dp, Color(0xFF4A4A4A), CircleShape)
+                        dim -> Modifier.border(1.dp, Color(0xFF4A4A4A), bar)
                         i < full -> Modifier.background(gradOf(BRAND))
-                        i == full -> Modifier.border(1.5.dp, if (live) LILAC else INK.copy(alpha = .8f), CircleShape)
+                        i == full && live -> Modifier.background(LILAC)
+                        i == full -> Modifier.border(1.5.dp, INK.copy(alpha = .8f), bar)
                         else -> Modifier.background(SURF2)
                     }))
                 // depois do foco que abre uma pausa longa, um espaço maior
@@ -855,8 +859,8 @@ class MainActivity : ComponentActivity() {
     }
 
     /**
-     * mostrador igual ao do PC: disco escuro, 12 marcas (as de 3 em 3 h mais fortes),
-     * arco verde que começa fechado e vai abrindo com o tempo, e a bolinha na ponta
+     * anel igual ao do app: trilho escuro, arco grosso em degradê (verde no foco, azul nas pausas)
+     * que começa cheio e vai abrindo com o tempo, brilho suave atrás enquanto roda e a bolinha branca na ponta
      */
     @Composable
     private fun LagoRing(progress: Float, running: Boolean, mode: String) {
@@ -864,30 +868,87 @@ class MainActivity : ComponentActivity() {
         val sweepT = 360f * (1f - progress).coerceIn(0f, 1f)
         // o arco anda suave entre um segundo e outro
         val sweep by androidx.compose.animation.core.animateFloatAsState(sweepT, tween(if (running) 950 else 400), label = "arc")
-        val trig = remember { FloatArray(24).also { a -> for (i in 0 until 12) { val g = Math.toRadians(i * 30.0 - 90.0); a[i * 2] = Math.cos(g).toFloat(); a[i * 2 + 1] = Math.sin(g).toFloat() } } }
+        RingArc(sweep, col, running)
+    }
+
+    @Composable
+    private fun RingArc(sweep: Float, col: Color, running: Boolean) {
+        // o brilho só respira com o timer rodando (parado, nada anima e o relógio economiza)
+        val glowState: State<Float>? = if (running) {
+            val inf = rememberInfiniteTransition(label = "glow")
+            inf.animateFloat(.35f, 1f, infiniteRepeatable(tween(1800), RepeatMode.Reverse), label = "g")
+        } else null
+        val brush = gradOf(col)
         Canvas(Modifier.fillMaxSize()) {
             val c = center
-            val outer = size.minDimension / 2f - 2.dp.toPx()
-            // 12 marcas na borda
-            for (i in 0 until 12) {
-                val major = i % 3 == 0
-                val r2 = outer - 5.dp.toPx(); val r1 = r2 - (if (major) 7.dp else 4.dp).toPx()
-                val cx = trig[i * 2]; val cy = trig[i * 2 + 1]
-                drawLine(Color.White.copy(alpha = if (major) .42f else .2f), Offset(c.x + cx * r1, c.y + cy * r1), Offset(c.x + cx * r2, c.y + cy * r2),
-                    (if (major) 2.2.dp else 1.4.dp).toPx(), StrokeCap.Round)
-            }
-            // trilho e arco
-            val r = outer - 20.dp.toPx()
-            val sw = 6.dp.toPx()
-            drawCircle(Color.White.copy(alpha = .06f), r, c, style = Stroke(sw))
+            val sw = 10.dp.toPx()
+            val r = size.minDimension / 2f - 7.dp.toPx() - sw / 2f
+            drawCircle(TRACK, r, c, style = Stroke(sw))
             if (sweep > .3f) {
                 val tl = Offset(c.x - r, c.y - r); val sz = Size(r * 2, r * 2)
-                drawArc(col, -90f, sweep, false, tl, sz, style = Stroke(sw, cap = StrokeCap.Round))
+                val g = glowState?.value
+                if (g != null) drawArc(col.copy(alpha = .16f * g), -90f, sweep, false, tl, sz, style = Stroke(sw * 2.6f, cap = StrokeCap.Round))
+                drawArc(brush, -90f, sweep, false, tl, sz, style = Stroke(sw, cap = StrokeCap.Round))
+                // bolinha branca na ponta, com um respiro preto em volta
                 val a = Math.toRadians((sweep - 90f).toDouble())
                 val p = Offset(c.x + r * Math.cos(a).toFloat(), c.y + r * Math.sin(a).toFloat())
-                drawCircle(Color.White, 5.5.dp.toPx(), p)
-                drawCircle(col, 5.5.dp.toPx(), p, style = Stroke(2.dp.toPx()))
+                drawCircle(Color.Black, 9.dp.toPx(), p)
+                drawCircle(Color.White, 7.dp.toPx(), p)
             }
+        }
+    }
+
+    /** hexágono de cantos arredondados (o mesmo do app), centrado em [c] com "raio" [r] até a ponta */
+    private fun hexPath(c: Offset, r: Float): Path {
+        val vx = FloatArray(6); val vy = FloatArray(6)
+        for (i in 0 until 6) {
+            val a = Math.toRadians(i * 60.0)
+            vx[i] = c.x + r * Math.cos(a).toFloat(); vy[i] = c.y + r * Math.sin(a).toFloat()
+        }
+        val p = Path()
+        for (i in 0 until 6) {
+            val pr = (i + 5) % 6; val nx = (i + 1) % 6
+            val sx = vx[i] + (vx[pr] - vx[i]) * .22f; val sy = vy[i] + (vy[pr] - vy[i]) * .22f
+            val ex = vx[i] + (vx[nx] - vx[i]) * .22f; val ey = vy[i] + (vy[nx] - vy[i]) * .22f
+            if (i == 0) p.moveTo(sx, sy) else p.lineTo(sx, sy)
+            p.quadraticBezierTo(vx[i], vy[i], ex, ey)
+        }
+        p.close()
+        return p
+    }
+
+    /**
+     * os 4 hexágonos do Wim Hof, iguais aos do app: 3 camadas que abrem e fecham com a respiração
+     * (a de fora vem um pouquinho depois, em onda) e a face preta fixa no meio.
+     * Verde respirando, azul na retenção. [open]: 0 = ar solto, 1 = pulmão cheio. [dur] 0 = sem animar (segue o valor).
+     */
+    @Composable
+    private fun HexStack(open: Float, dur: Int, hold: Boolean, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+        val a1 = remember { Animatable(open) }; val a2 = remember { Animatable(open) }; val a3 = remember { Animatable(open) }
+        if (dur > 0) {
+            LaunchedEffect(open, dur) {
+                val ease = androidx.compose.animation.core.FastOutSlowInEasing
+                launch { a3.animateTo(open, tween(dur, easing = ease)) }
+                launch { delay(70); a2.animateTo(open, tween(dur, easing = ease)) }
+                launch { delay(140); a1.animateTo(open, tween(dur, easing = ease)) }
+            }
+        }
+        val c1 by androidx.compose.animation.animateColorAsState(if (hold) Color(0xFF0A1F55) else Color(0xFF0E3B27), tween(800), label = "c1")
+        val c2 by androidx.compose.animation.animateColorAsState(if (hold) Color(0xFF2F5FD0) else BRAND, tween(800), label = "c2")
+        val c3 by androidx.compose.animation.animateColorAsState(if (hold) CY else Color(0xFF3ED598), tween(800), label = "c3")
+        Box(modifier, contentAlignment = Alignment.Center) {
+            Canvas(Modifier.fillMaxSize()) {
+                val rr = size.minDimension / 2f
+                val cc = center
+                val o1 = if (dur > 0) a1.value else open
+                val o2 = if (dur > 0) a2.value else open
+                val o3 = if (dur > 0) a3.value else open
+                drawPath(hexPath(cc, rr * (.70f + .30f * o1)), c1)
+                drawPath(hexPath(cc, rr * .86f * (.767f + .233f * o2)), c2)
+                drawPath(hexPath(cc, rr * .72f * (.861f + .139f * o3)), c3)
+                drawPath(hexPath(cc, rr * .58f), Color.Black)
+            }
+            content()
         }
     }
 
@@ -1038,7 +1099,7 @@ class MainActivity : ComponentActivity() {
         val top = byTask.entries.sortedByDescending { it.value }.take(2)
 
         CircleFit(14.dp) {
-            Text("Relatório · hoje", color = BRAND, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+            Text("Hoje", color = BRAND, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
             Text(buildAnnotatedString {
                 val big = SpanStyle(fontSize = 38.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
                 val small = SpanStyle(fontSize = 15.sp, fontWeight = FontWeight.Medium, color = MUTED)
@@ -1051,7 +1112,7 @@ class MainActivity : ComponentActivity() {
             }, letterSpacing = (-0.5).sp)
             // pomodoros do dia em pontinhos (até 10; depois disso vira número)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                if (poms in 1..10) repeat(poms) { Box(Modifier.size(6.dp).clip(CircleShape).background(gradOf(BRAND))) }
+                if (poms in 1..10) repeat(poms) { Box(Modifier.size(width = 9.dp, height = 5.dp).clip(RoundedCornerShape(3.dp)).background(gradOf(BRAND))) }
                 Text(" $poms de ${Logic.total()} pomodoros", color = BRAND, fontSize = 11.sp, fontWeight = FontWeight.Medium)
             }
             Spacer(Modifier.height(12.dp))
@@ -1409,21 +1470,20 @@ class MainActivity : ComponentActivity() {
             "setup" -> {
                 // tudo numa tela só, sem rolar (assim o deslizar leva direto para a próxima tela)
                 val ctx = this@MainActivity
-                Column(Modifier.fillMaxSize().padding(horizontal = 22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                    Text("Respiração", color = BRAND, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
-                    Spacer(Modifier.height(6.dp))
-                    Button(onClick = { Haptics.click(ctx); S.start(ctx, cfg) },
-                        modifier = Modifier.size(72.dp), colors = ButtonDefaults.buttonColors(backgroundColor = breathCol)) {
-                        LungsIcon(Color.White)
+                // os hexágonos respirando devagar; tocar neles começa (só Wim Hof, 3 rodadas de 30)
+                val idleT = rememberInfiniteTransition(label = "idle")
+                val idle by idleT.animateFloat(.45f, 1f, infiniteRepeatable(tween(3200), RepeatMode.Reverse), label = "i")
+                Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                    Text("Wim Hof", color = BRAND, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                    Spacer(Modifier.height(4.dp))
+                    HexStack(idle, 0, false, Modifier.size(132.dp).clip(CircleShape).clickable { Haptics.click(ctx); S.start(ctx, cfg) }) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text("${cfg.breaths}", color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.SemiBold)
+                            Text("toque", color = Color(0xFF3ED598), fontSize = 10.sp, fontWeight = FontWeight.Medium)
+                        }
                     }
-                    Spacer(Modifier.height(8.dp))
-                    Text("Wim Hof · ${cfg.rounds}×${cfg.breaths}", color = INK, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     Spacer(Modifier.height(6.dp))
-                    // o ritmo escolhido no PC/celular (Box, 5×5, 4-7-8 ou o seu), com um toque
-                    Box(Modifier.clip(CircleShape).background(SURF).clickable { Haptics.click(ctx); f78 = "run"; f78Cycle = 0; f78Run = (System.currentTimeMillis() % 100000).toInt() + 1 }
-                        .padding(horizontal = 14.dp, vertical = 7.dp)) {
-                        Text(breathPat.name + " · " + breathPat.cycles + "×", color = INK, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                    }
+                    Text("${cfg.rounds} rodadas de ${cfg.breaths}", color = MUTED, fontSize = 11.sp)
                     if (!hrAllowed) {
                         Spacer(Modifier.height(6.dp))
                         Text("Permitir batimentos", color = Color(0xFFF2867E), fontSize = 11.sp,
@@ -1455,11 +1515,8 @@ class MainActivity : ComponentActivity() {
             else -> {
                 val target = when (phase) { "hold" -> 0.56f; "recover" -> if (inhaling) 1f else 0.62f; else -> if (inhaling) 1f else 0.62f }
                 val dur = when (phase) { "hold" -> 1200; "recover" -> 1500; else -> if (inhaling) inMs.toInt() else exMs.toInt() }
-                // começa pequeno para a primeira inspiração também animar
-                val anim = remember { Animatable(0.62f) }
-                LaunchedEffect(target, dur) { anim.animateTo(target, tween(dur)) }
-                val scale = anim.value
-                val col = if (phase == "hold") holdCol else breathCol
+                val open = ((target - .56f) / .44f).coerceIn(0f, 1f)
+                val col = if (phase == "hold") CY else Color(0xFF3ED598)
                 Box(
                     Modifier.fillMaxSize().combinedClickable(
                         onClick = { if (phase == "hold") S.release() },
@@ -1468,26 +1525,18 @@ class MainActivity : ComponentActivity() {
                     ),
                     contentAlignment = Alignment.Center
                 ) {
-                    // esfera que enche e esvazia: cor cheia, com luz no centro; o aro fino mostra até onde encher
-                    Canvas(Modifier.size(160.dp)) {
-                        val maxR = size.minDimension / 2f
-                        drawCircle(color = SURF2, radius = maxR - 1.dp.toPx(), style = Stroke(width = 1.5.dp.toPx()))
-                        val rr = maxR * scale
-                        drawCircle(
-                            brush = Brush.radialGradient(listOf(if (phase == "hold") Color(0xFF284136) else Color(0xFF59A284), if (phase == "hold") Color(0xFF15261F) else Color(0xFF0A8762)), center = center, radius = rr.coerceAtLeast(1f)),
-                            radius = rr
-                        )
-                        drawCircle(color = col, radius = rr, style = Stroke(width = 1.5.dp.toPx()))
-                    }
+                    // os 4 hexágonos: abrem ao inspirar, fecham ao soltar, ficam azuis segurando
+                    HexStack(open, dur, phase == "hold", Modifier.size(170.dp)) {}
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         val big = when (phase) {
                             "hold" -> mmss((nowMs - holdT0).coerceAtLeast(0) / 1000)
                             "recover" -> if (count > 0) "$count" else ""
                             else -> "$count"
                         }
-                        Text(big, color = Color.White, fontSize = if (phase == "hold") 30.sp else 44.sp, fontWeight = FontWeight.SemiBold)
-                        // o que fazer agora: uma palavra, logo abaixo do número
-                        Text(label, color = Color.White.copy(alpha = .92f), fontSize = 14.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center)
+                        Text(big, color = Color.White, fontSize = if (phase == "hold") 28.sp else 40.sp, fontWeight = FontWeight.SemiBold)
+                        // o que fazer agora: uma palavra, logo abaixo do número, na cor da fase
+                        Text(label, color = col, fontSize = 12.sp, fontWeight = FontWeight.Medium, textAlign = TextAlign.Center,
+                            maxLines = 1, modifier = Modifier.widthIn(max = 96.dp))
                     }
                     // batimentos: discreto, embaixo, com o coração pulsando no ritmo
                     if (hrAllowed) HeartBadge(hrNow, hrStatus)
@@ -1627,49 +1676,21 @@ class MainActivity : ComponentActivity() {
         val nx = miles.firstOrNull { it > day }
         val pv = miles.lastOrNull { it <= day } ?: 0L
         val prog = if (nx == null) 1f else ((el / 86_400f - pv).coerceAtLeast(0f) / (nx - pv).toFloat()).coerceIn(0f, 1f)
-        val secA by androidx.compose.animation.core.animateFloatAsState(ss * 6f, tween(if (ss == 0L) 0 else 900), label = "sec")
+        val nxTxt = when (nx) { null -> "todos os marcos"; 365L -> "próximo: 1 ano"; 730L -> "próximo: 2 anos"; 1095L -> "próximo: 3 anos"; 1825L -> "próximo: 5 anos"; else -> "próximo: dia $nx" }
 
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Canvas(Modifier.fillMaxSize()) {
-                val cc = center
-                val outer = size.minDimension / 2f - 2.dp.toPx()
-                // 60 marquinhas dos segundos; as já passadas acendem
-                val r2 = outer - 5.dp.toPx()
-                for (i in 0 until 60) {
-                    val g = Math.toRadians(i * 6.0 - 90.0); val cx = Math.cos(g).toFloat(); val cy = Math.sin(g).toFloat()
-                    val major = i % 5 == 0
-                    val r1 = r2 - (if (major) 6.dp else 3.dp).toPx()
-                    val lit = i <= ss
-                    drawLine(if (lit) col.copy(alpha = if (major) .95f else .7f) else Color.White.copy(alpha = if (major) .28f else .12f),
-                        Offset(cc.x + cx * r1, cc.y + cy * r1), Offset(cc.x + cx * r2, cc.y + cy * r2), (if (major) 2.dp else 1.3.dp).toPx(), StrokeCap.Round)
-                }
-                // arco do marco
-                val r = outer - 20.dp.toPx(); val sw = 4.dp.toPx()
-                drawCircle(Color.White.copy(alpha = .06f), r, cc, style = Stroke(sw))
-                if (prog > 0.002f) drawArc(col, -90f, 360f * prog, false, Offset(cc.x - r, cc.y - r), Size(r * 2, r * 2), style = Stroke(sw, cap = StrokeCap.Round))
-                // ponteiro dos segundos: bolinha branca na borda
-                val a = Math.toRadians((secA - 90f).toDouble())
-                val rp = r2 - 10.dp.toPx()
-                drawCircle(Color.White, 2.6.dp.toPx(), Offset(cc.x + rp * Math.cos(a).toFloat(), cc.y + rp * Math.sin(a).toFloat()))
-            }
+            // como no app: o anel mostra quanto falta para o próximo marco
+            RingArc(360f * prog, col, false)
             CircleFit(31.dp) {
                 Text(name, color = col, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 110.dp))
-                Text("$dd", color = Color.White, fontSize = 50.sp, fontWeight = FontWeight.SemiBold, lineHeight = 52.sp, letterSpacing = (-1).sp,
+                Text("DIA", color = MUTED, fontSize = 10.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp)
+                Text("$day", color = Color.White, fontSize = 52.sp, fontWeight = FontWeight.SemiBold, lineHeight = 54.sp, letterSpacing = (-1).sp,
                     style = androidx.wear.compose.material.LocalTextStyle.current.copy(fontFeatureSettings = "tnum"))
-                Text(if (dd == 1L) "dia" else "dias", color = MUTED, fontSize = 11.sp, fontWeight = FontWeight.Medium)
-                Spacer(Modifier.height(6.dp))
-                // horas · minutos · segundos
-                Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf(hh to "h", mm to "min", ss to "s").forEach { (v, u) ->
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(String.format("%02d", v), color = INK, fontSize = 18.sp, fontWeight = FontWeight.SemiBold,
-                                style = androidx.wear.compose.material.LocalTextStyle.current.copy(fontFeatureSettings = "tnum"))
-                            Text(u, color = MUTED, fontSize = 9.sp)
-                        }
-                    }
-                }
+                // o tempo exato, contando ao vivo
+                Text(String.format("%dd %02dh %02dm %02ds", dd, hh, mm, ss), color = INK, fontSize = 13.sp, fontWeight = FontWeight.Medium,
+                    style = androidx.wear.compose.material.LocalTextStyle.current.copy(fontFeatureSettings = "tnum"))
                 Spacer(Modifier.height(4.dp))
-                Text(since, color = MUTED, fontSize = 9.sp, maxLines = 1)
+                Text(nxTxt, color = MUTED, fontSize = 10.sp, maxLines = 1)
             }
         }
     }
