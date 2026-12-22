@@ -34,6 +34,9 @@ jobs:
           xcodebuild -version
 
       - name: Ferramentas
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
         run: brew install xcodegen
 
       - name: Lista de arquivos do site (para o app saber a versão)
@@ -110,14 +113,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
 
-      - uses: android-actions/setup-android@v3
-
+      # Gradle 8.11.1 oficial (não depende do gradle-wrapper.jar do repositório); o SDK do Android já vem no runner
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+          validate-wrappers: false
 
       - name: Site dentro do app (funciona sem internet)
         run: |
@@ -129,8 +134,8 @@ jobs:
       - name: Compilar APK
         working-directory: cf/celular
         run: |
-          chmod +x gradlew
-          ./gradlew --no-daemon assembleRelease \
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          gradle --no-daemon assembleRelease \
             -PcapiCode=$((100 + ${{ github.run_number }})) -PcapiName="2.7.${{ github.run_number }}"
           cp app/build/outputs/apk/release/app-release.apk CapiFoco.apk
           ls -la CapiFoco.apk
